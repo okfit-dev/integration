@@ -14,3 +14,5 @@ The Savvy Web bot checks pull requests and commits on `main`. It dispatches
 [`silk.yml`](.github/workflows/silk.yml), which runs the bot's plan with
 [savvy-web/silk](https://github.com/savvy-web/silk) and reports each check back. Commits are
 conventional and signed off ([DCO](DCO)). See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+A line for a check of the staging bot.
