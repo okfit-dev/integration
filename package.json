@@ -15,8 +15,8 @@
 	},
 	"type": "module",
 	"scripts": {
-		"ci:build": "sleep 90 && echo built",
-		"ci:test": "sleep 60 && echo tested",
+		"ci:build": "sleep 91 && echo built",
+		"ci:test": "sleep 61 && echo tested",
 		"lint": "biome check --max-diagnostics=none",
 		"lint:fix": "biome check --write --max-diagnostics=none",
 		"lint:md": "markdownlint-cli2 --config ./lib/configs/.markdownlint-cli2.jsonc",
