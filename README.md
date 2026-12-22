@@ -10,6 +10,7 @@ pnpm run lint
 pnpm run lint:md
 ```
 
-Pull requests are checked by [`silk.yml`](.github/workflows/silk.yml), which runs
-[savvy-web/silk-action](https://github.com/savvy-web/silk-action) with an inline plan. Commits are
+The Savvy Web bot checks pull requests and commits on `main`. It dispatches
+[`silk.yml`](.github/workflows/silk.yml), which runs the bot's plan with
+[savvy-web/silk](https://github.com/savvy-web/silk) and reports each check back. Commits are
 conventional and signed off ([DCO](DCO)). See [CONTRIBUTING.md](CONTRIBUTING.md).
