@@ -1,0 +1,27 @@
+{
+	"command": "okfit query get decisions/profile-contract",
+	"exit": 0,
+	"stdout": [
+		"decisions/profile-contract",
+		"type: Decision",
+		"title: A profile is a manifest plus an optional module that gets okfit's runtime as an argument",
+		"status: stable",
+		"tier: human-reviewed",
+		"integrity: current",
+		"cited code: not-recorded",
+		"staleness: unknown",
+		"tags: architecture, config",
+		"path: decisions/profile-contract.md",
+		"verified: human:spencer at 2026-12-23T07:54:14Z",
+		"verified: human:spencer at 2026-12-26T22:57:57Z",
+		"verified: human:spencer at 2026-12-27T04:03:24Z",
+		"links:",
+		"  -> interfaces/profile-contract (concept, frontmatter, sources.resource)",
+		"  -> decisions/profile-code-trust (concept, body)",
+		"  -> interfaces/profile-contract (concept, body)",
+		"  -> decisions/profile-code-trust (concept, body)",
+		"  -> decisions/profile-code-grants (concept, body)",
+		"  -> decisions/profile-resolution (concept, body)"
+	],
+	"stderr": []
+}

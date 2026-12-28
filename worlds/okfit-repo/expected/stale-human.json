@@ -1,0 +1,17 @@
+{
+	"command": "okfit stale",
+	"exit": 0,
+	"stdout": [
+		"conventions/cli-process-reads  2026-12-05T00:00:00.000Z  (23 days past)",
+		"conventions/commit-rules  2026-12-05T00:00:00.000Z  (23 days past)",
+		"conventions/effect-v4-pinned-version  2026-12-05T00:00:00.000Z  (23 days past)",
+		"conventions/private-in-source  2026-12-05T00:00:00.000Z  (23 days past)",
+		"conventions/profiles-process-reads  2026-12-05T00:00:00.000Z  (23 days past)",
+		"conventions/relative-imports-js-extension  2026-12-05T00:00:00.000Z  (23 days past)",
+		"roadmaps/documentation-site  2026-12-28T00:00:00.000Z  (0 days past)",
+		"roadmaps/lsp-server-and-vscode-extension  2026-12-21T00:00:00.000Z  (7 days past)"
+	],
+	"stderr": [
+		"8 stale concepts of 151 in okf"
+	]
+}

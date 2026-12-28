@@ -1,0 +1,294 @@
+{
+	"command": "okfit lint --format json",
+	"exit": 0,
+	"stdout": {
+		"schema": 1,
+		"okfit_version": "<version>",
+		"engine_version": "<version>",
+		"producer": "okfit",
+		"distribution": "<version>",
+		"okf_version": "0.3",
+		"root": "<project>/okf",
+		"profile": "software-project",
+		"bundles": [
+			{
+				"name": "okf",
+				"path": "okf",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 151,
+				"okf_version": "0.3",
+				"profile": "software-project",
+				"secrets": {
+					"checked": false,
+					"reason": "the Betterleaks SDK is not installed",
+					"config_path": null
+				}
+			}
+		],
+		"config_sources": [
+			{
+				"path": "<project>/.config/okfit.toml",
+				"tier": "project"
+			}
+		],
+		"exit_code": 0,
+		"outside": {
+			"files": 65,
+			"unread": []
+		},
+		"summary": {
+			"conformance_errors": 0,
+			"lint_errors": 0,
+			"lint_warnings": 9,
+			"lint_info": 8,
+			"profile_errors": 0,
+			"migration_findings": 0,
+			"concepts": 151
+		},
+		"diagnostics": [
+			{
+				"source": "core.lint",
+				"file": "conventions/cli-process-reads.md",
+				"code": "stale",
+				"severity": "info",
+				"message": "Concept is stale since 2026-12-05T00:00:00.000Z",
+				"range": {
+					"offset": 324,
+					"length": 22,
+					"line": 10,
+					"character": 13
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "conventions/commit-rules.md",
+				"code": "stale",
+				"severity": "info",
+				"message": "Concept is stale since 2026-12-05T00:00:00.000Z",
+				"range": {
+					"offset": 312,
+					"length": 22,
+					"line": 10,
+					"character": 13
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "conventions/effect-v4-pinned-version.md",
+				"code": "stale",
+				"severity": "info",
+				"message": "Concept is stale since 2026-12-05T00:00:00.000Z",
+				"range": {
+					"offset": 369,
+					"length": 22,
+					"line": 10,
+					"character": 13
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "conventions/private-in-source.md",
+				"code": "stale",
+				"severity": "info",
+				"message": "Concept is stale since 2026-12-05T00:00:00.000Z",
+				"range": {
+					"offset": 367,
+					"length": 22,
+					"line": 10,
+					"character": 13
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "conventions/profiles-process-reads.md",
+				"code": "stale",
+				"severity": "info",
+				"message": "Concept is stale since 2026-12-05T00:00:00.000Z",
+				"range": {
+					"offset": 324,
+					"length": 22,
+					"line": 10,
+					"character": 13
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "conventions/relative-imports-js-extension.md",
+				"code": "stale",
+				"severity": "info",
+				"message": "Concept is stale since 2026-12-05T00:00:00.000Z",
+				"range": {
+					"offset": 281,
+					"length": 22,
+					"line": 8,
+					"character": 13
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/lsp-one-bundle-per-document.md",
+				"code": "verified-before-change",
+				"severity": "warning",
+				"message": "Verified by human:spencer at 2026-12-27T12:59:52Z, before the last change at 2026-12-27T19:01:38Z; the trust tier is now unverified (OKF 0.3 §5.3); re-run okfit verify",
+				"range": {
+					"offset": 1566,
+					"length": 47,
+					"line": 34,
+					"character": 3
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/lsp-one-bundle-per-document.md",
+				"code": "shape-section-missing",
+				"severity": "warning",
+				"message": "Type \"Decision\" requires a section \"Consequences\"",
+				"range": {
+					"offset": 1619,
+					"length": 90,
+					"line": 38,
+					"character": 0
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/mcp-protocol-versions.md",
+				"code": "source-resource-missing",
+				"severity": "warning",
+				"message": "Resource \"../../.repos/effect/packages/effect/src/ai/internal/mcpRuntime.ts\" does not exist relative to decisions/mcp-protocol-versions.md",
+				"range": {
+					"offset": 635,
+					"length": 65,
+					"line": 15,
+					"character": 14
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/mcp-protocol-versions.md",
+				"code": "source-resource-missing",
+				"severity": "warning",
+				"message": "Resource \"../../.repos/effect/packages/effect/src/ai/McpServer.ts\" does not exist relative to decisions/mcp-protocol-versions.md",
+				"range": {
+					"offset": 737,
+					"length": 55,
+					"line": 17,
+					"character": 14
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/profile-code-trust.md",
+				"code": "shape-section-missing",
+				"severity": "warning",
+				"message": "Type \"Decision\" requires a section \"Alternatives rejected\"",
+				"range": {
+					"offset": 1347,
+					"length": 80,
+					"line": 37,
+					"character": 0
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/profile-contract.md",
+				"code": "shape-section-missing",
+				"severity": "warning",
+				"message": "Type \"Decision\" requires a section \"Alternatives rejected\"",
+				"range": {
+					"offset": 1985,
+					"length": 90,
+					"line": 44,
+					"character": 0
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/profile-resolution.md",
+				"code": "shape-section-missing",
+				"severity": "warning",
+				"message": "Type \"Decision\" requires a section \"Alternatives rejected\"",
+				"range": {
+					"offset": 1430,
+					"length": 82,
+					"line": 37,
+					"character": 0
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/topical-concept-names.md",
+				"code": "shape-section-missing",
+				"severity": "warning",
+				"message": "Type \"Decision\" requires a section \"Consequences\"",
+				"range": {
+					"offset": 643,
+					"length": 57,
+					"line": 25,
+					"character": 0
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "verified-before-change",
+				"severity": "warning",
+				"message": "Verified by human:spencer at 2026-12-27T17:34:59Z, before the last change at 2026-12-27T18:52:36Z; the trust tier is now unverified (OKF 0.3 §5.3); re-run okfit verify",
+				"range": {
+					"offset": 1685,
+					"length": 48,
+					"line": 55,
+					"character": 3
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "roadmaps/documentation-site.md",
+				"code": "stale",
+				"severity": "info",
+				"message": "Concept is stale since 2026-12-28T00:00:00.000Z",
+				"range": {
+					"offset": 398,
+					"length": 20,
+					"line": 6,
+					"character": 13
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "roadmaps/lsp-server-and-vscode-extension.md",
+				"code": "stale",
+				"severity": "info",
+				"message": "Concept is stale since 2026-12-21T00:00:00.000Z",
+				"range": {
+					"offset": 672,
+					"length": 20,
+					"line": 6,
+					"character": 13
+				},
+				"bundle": "okf"
+			}
+		]
+	},
+	"stderr": [
+		"secrets: not checked (the Betterleaks SDK is not installed)"
+	]
+}

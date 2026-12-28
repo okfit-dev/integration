@@ -1,0 +1,66 @@
+{
+	"content": [
+		{
+			"type": "text",
+			"text": "<structuredContent>"
+		}
+	],
+	"structuredContent": {
+		"project_root": "<project>",
+		"own": "okf",
+		"bundles": [
+			{
+				"name": "okf",
+				"path": "okf",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"purpose": null,
+				"description": "How okfit, the Node.js tooling for the Open Knowledge Format, is built, released and documented, with the decisions, conventions and interfaces behind it; read it before changing anything in the okfit repository.",
+				"concepts": 151,
+				"okf_version": "0.3",
+				"profile": "software-project"
+			}
+		],
+		"security": {
+			"schema": 1,
+			"secrets": {
+				"state": "unavailable",
+				"reason": "the Betterleaks SDK is not installed",
+				"config": null
+			},
+			"profile_code": {
+				"may_run": false,
+				"decided_by": "config-unset",
+				"covers": "project"
+			},
+			"hooks": {
+				"turned_off_by_okfit_hooks": false
+			},
+			"local_config": {
+				"exists": false,
+				"tracked": null
+			},
+			"bundles": [
+				{
+					"name": "okf",
+					"state": "present",
+					"access": "read-write",
+					"trust": "own",
+					"secrets": {
+						"state": "not-checked",
+						"reason": "the Betterleaks SDK is not installed"
+					},
+					"own_secrets_config": "project",
+					"unfiltered_text": [
+						"concepts",
+						"index",
+						"vocabulary",
+						"messages"
+					]
+				}
+			]
+		}
+	},
+	"isError": false
+}

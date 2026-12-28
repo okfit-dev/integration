@@ -1,0 +1,8 @@
+{
+	"command": "okfit query get decisions/no-such-page",
+	"exit": 64,
+	"stdout": [],
+	"stderr": [
+		"error: no concept \"decisions/no-such-page\""
+	]
+}

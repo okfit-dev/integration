@@ -1,0 +1,1075 @@
+{
+	"resources": [
+		{
+			"uri": "okf://index",
+			"name": "OKF bundle index",
+			"description": "The project's own bundle's root index.md — the entry point for orienting on it.",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://bundles",
+			"name": "OKF bundles",
+			"description": "The bundles of this project's set, as list_bundles returns them.",
+			"mimeType": "application/json",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/conventions/cli-process-reads",
+			"name": "conventions/cli-process-reads",
+			"description": "process reads confined to the CLI's boundary files",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/conventions/commit-rules",
+			"name": "conventions/commit-rules",
+			"description": "Commits are conventional, DCO signed, never on main",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/conventions/effect-v4-pinned-version",
+			"name": "conventions/effect-v4-pinned-version",
+			"description": "Effect v4 pinned to catalog:effected",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/conventions/one-line-per-paragraph",
+			"name": "conventions/one-line-per-paragraph",
+			"description": "Every paragraph and list item is one source line",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/conventions/private-in-source",
+			"name": "conventions/private-in-source",
+			"description": "Never flip private in a source package.json",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/conventions/profiles-process-reads",
+			"name": "conventions/profiles-process-reads",
+			"description": "No process.cwd() or environment reads in profiles",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/conventions/relative-imports-js-extension",
+			"name": "conventions/relative-imports-js-extension",
+			"description": "Relative imports use .js extensions",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/conventions/router-links",
+			"name": "conventions/router-links",
+			"description": "Routers point into bundles and import nothing from a mount",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/conventions/test-location",
+			"name": "conventions/test-location",
+			"description": "Tests live in __test__/, never in src/",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/access-guard-hook",
+			"name": "decisions/access-guard-hook",
+			"description": "A PreToolUse guard denies agent writes into a read-only checkout, from a bundled Node script that caches the CLI's answer",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/actor-allow-list",
+			"name": "decisions/actor-allow-list",
+			"description": "A non-empty actors list is an allow-list and okfit never stores emails",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/bundle-access",
+			"name": "decisions/bundle-access",
+			"description": "Access is read or read-write, and okfit's own writers refuse a read-only bundle",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/bundle-mounts",
+			"name": "decisions/bundle-mounts",
+			"description": "A bundle is a path, and a mount is how it gets there",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/bundle-set-terms",
+			"name": "decisions/bundle-set-terms",
+			"description": "The terms are bundle set, checkout, knowledge repository and reference root, and a name is two to 32 characters",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/bundles-settle-flow",
+			"name": "decisions/bundles-settle-flow",
+			"description": "okfit bundles settle follows submitted pull requests until they land, repairing by lease-guarded rebuild or handing the conflict to the agent",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/bundles-submit-flow",
+			"name": "decisions/bundles-submit-flow",
+			"description": "okfit bundles submit carries a checkout's edits to its knowledge repository by the flow it declares, one pull request in flight per checkout",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/cited-code-changed-signal",
+			"name": "decisions/cited-code-changed-signal",
+			"description": "Code that changed since a concept was verified is its own quiet signal, apart from drift",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/cli-acts-on-every-writable-bundle",
+			"name": "decisions/cli-acts-on-every-writable-bundle",
+			"description": "A CLI command with no target acts on every bundle it may act on, and refuses before anything interactive",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/cli-exit-codes",
+			"name": "decisions/cli-exit-codes",
+			"description": "Exit codes are a fixed six-value total order",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/comparable-version",
+			"name": "decisions/comparable-version",
+			"description": "The engine version, not the producer version, is what a report is compared on",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/concept-outside-repository-is-a-typed-failure",
+			"name": "decisions/concept-outside-repository-is-a-typed-failure",
+			"description": "A concept outside the repository is a typed failure",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/concurrent-writers",
+			"name": "decisions/concurrent-writers",
+			"description": "Agents submit per task and generated files are regenerated, not merged",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/config-authority",
+			"name": "decisions/config-authority",
+			"description": "A bundle's own config governs validation and the consumer's governs presence, location, access and context",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/config-discovery",
+			"name": "decisions/config-discovery",
+			"description": "Config discovery is assembled through AppConfig.layer, not a hand-rolled resolver chain",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/content-tolerant-loading",
+			"name": "decisions/content-tolerant-loading",
+			"description": "Loading never fails a concept for a bad family",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/core-static-facades",
+			"name": "decisions/core-static-facades",
+			"description": "Bundle, Graph, Derive, and Validate are static facades, not services",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/core-time-as-argument",
+			"name": "decisions/core-time-as-argument",
+			"description": "Time is an explicit argument, never a Clock service",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/declared-okf-version-gates-fallbacks",
+			"name": "decisions/declared-okf-version-gates-fallbacks",
+			"description": "The declared OKF version gates the v0.2 fallbacks",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/drift-is-a-signal",
+			"name": "decisions/drift-is-a-signal",
+			"description": "Verification drift is a signal to weigh, never a gate",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/effected-kit-adoption",
+			"name": "decisions/effected-kit-adoption",
+			"description": "okfit's front ends build on @effected/{engine,cli,mcp} rather than hand-rolled equivalents",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/end-state-first-work-model",
+			"name": "decisions/end-state-first-work-model",
+			"description": "Work is planned as slices toward end-state worlds, and every feature is represented in the fact graph before its logic",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/engine-check-contract",
+			"name": "decisions/engine-check-contract",
+			"description": "A check is declared in core as data with an Effect run, and the engine reruns it by what it read",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/engine-concept-query-layer",
+			"name": "decisions/engine-concept-query-layer",
+			"description": "One engine query layer serves the MCP tools, the CLI and the verify picker",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/engine-front-end-split",
+			"name": "decisions/engine-front-end-split",
+			"description": "A shared @okfit/engine package replaces cli-as-copy-contract",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/fact-graph-on-effect-reactivity",
+			"name": "decisions/fact-graph-on-effect-reactivity",
+			"description": "The fact graph is the kit's @effected/facts, a contract over effect/reactivity",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/fixes-on-diagnostics",
+			"name": "decisions/fixes-on-diagnostics",
+			"description": "A fix travels on its diagnostic, and one planner and one writer apply it",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/frontmatter-edits",
+			"name": "decisions/frontmatter-edits",
+			"description": "Frontmatter splices are a shared engine surface for the CLI's verify and the language server's actions",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/generated-at-source",
+			"name": "decisions/generated-at-source",
+			"description": "Generated.at is the author date of the last commit that changed the body",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/heading-slugs",
+			"name": "decisions/heading-slugs",
+			"description": "Heading anchors match github-slugger, through the kit's slugger",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/integrity-family",
+			"name": "decisions/integrity-family",
+			"description": "Every okfit digest lives in one integrity family, outside the spec's families",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/interactive-prompt-gates",
+			"name": "decisions/interactive-prompt-gates",
+			"description": "Interactive prompts are gated by audience and terminal, and the audience refuses nothing but a profile-code grant",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/invalid-utf8-files",
+			"name": "decisions/invalid-utf8-files",
+			"description": "A file that is not valid UTF-8 is refused by name, never rewritten",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/knowledge-repository-layout",
+			"name": "decisions/knowledge-repository-layout",
+			"description": "A knowledge repository is flat, one directory per bundle, and one or several repositories are both supported",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/local-config-file",
+			"name": "decisions/local-config-file",
+			"description": "The local config file is a project-tier overlay, never part of discovery",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/lsp-keeps-last-good-config",
+			"name": "decisions/lsp-keeps-last-good-config",
+			"description": "The language server keeps serving from the last good config, and the CLI and the MCP server fail on a config that does not load",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/lsp-one-bundle-per-document",
+			"name": "decisions/lsp-one-bundle-per-document",
+			"description": "The language server serves every present bundle, one bundle per document, chosen by path",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/lsp-reference-transport",
+			"name": "decisions/lsp-reference-transport",
+			"description": "The language server runs the reference vscode-languageserver library behind an Effect transport seam",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/managed-checkouts",
+			"name": "decisions/managed-checkouts",
+			"description": "okfit manages only the checkouts that declare a kind, and shares nothing with silk's .repos/",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/mcp-effect-native-legacy-era",
+			"name": "decisions/mcp-effect-native-legacy-era",
+			"description": "The MCP server is Effect-native and speaks the legacy protocol era",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/mcp-one-bundle-per-call",
+			"name": "decisions/mcp-one-bundle-per-call",
+			"description": "The MCP server serves the bundle set one bundle per call, chosen by a bundle input",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/mcp-protocol-versions",
+			"name": "decisions/mcp-protocol-versions",
+			"description": "The MCP server is Effect-native and lists the stateless 2026-07-28 adapter first",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/mcp-writes-only-safe-fixes",
+			"name": "decisions/mcp-writes-only-safe-fixes",
+			"description": "The MCP server writes through one tool per kind of change, and only changes okfit can work out by itself",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/migration-is-a-report",
+			"name": "decisions/migration-is-a-report",
+			"description": "Migration to a newer OKF version is a report on validate, with two safe fixes",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/missing-mounts",
+			"name": "decisions/missing-mounts",
+			"description": "A missing mount is not mounted, never an error, and a set with no bundle of its own has no bundle to serve",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/mount-pins",
+			"name": "decisions/mount-pins",
+			"description": "mount holds a submodule's pin, update moves and stages it, and okfit never commits in the consumer repository",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/named-references",
+			"name": "decisions/named-references",
+			"description": "A reference to another bundle or to code is name:path, declared per bundle, with four outcomes",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/non-concept-markdown-is-skipped",
+			"name": "decisions/non-concept-markdown-is-skipped",
+			"description": "Markdown that is not a concept is skipped, not an error",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/okfit-keys-carry-x-okfit-prefix",
+			"name": "decisions/okfit-keys-carry-x-okfit-prefix",
+			"description": "okfit's own frontmatter keys carry the x-okfit- prefix",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/one-project-at-root",
+			"name": "decisions/one-project-at-root",
+			"description": "Exactly one Project concept, at the bundle root",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/per-bundle-profiles",
+			"name": "decisions/per-bundle-profiles",
+			"description": "Each bundle picks its own profile, and one Project at the bundle root is a per-bundle rule",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/per-bundle-project-root",
+			"name": "decisions/per-bundle-project-root",
+			"description": "A bundle's project root is its own, and a reference root widens what okfit may read",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/plugin-declares-minimum-cli",
+			"name": "decisions/plugin-declares-minimum-cli",
+			"description": "The plugin declares a minimum CLI version and the context envelope reports the CLI's",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/plugin-posttooluse-not-pretooluse",
+			"name": "decisions/plugin-posttooluse-not-pretooluse",
+			"description": "The validate hook fires PostToolUse, not PreToolUse",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/plugin-shared-bins",
+			"name": "decisions/plugin-shared-bins",
+			"description": "The carrier keeps its front ends' bin names, proven under allowSharedBins",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/posttooluse-hook-scope",
+			"name": "decisions/posttooluse-hook-scope",
+			"description": "The PostToolUse hook keeps only conformance blocking and the generated.by check, once the language server delivers lint and profile findings",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/private-bundles",
+			"name": "decisions/private-bundles",
+			"description": "The config marks a bundle private, and okfit never looks its visibility up",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/profile-code-grants",
+			"name": "decisions/profile-code-grants",
+			"description": "Profile code also needs a grant the user made on this machine, and an agent cannot make one",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/profile-code-trust",
+			"name": "decisions/profile-code-trust",
+			"description": "Profile code runs only where the consumer's own config lets it, and false wins",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/profile-contract",
+			"name": "decisions/profile-contract",
+			"description": "A profile is a manifest plus an optional module that gets okfit's runtime as an argument",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/profile-resolution",
+			"name": "decisions/profile-resolution",
+			"description": "A profile resolves from a path or a package, inside the repository that names it",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/profile-shapes",
+			"name": "decisions/profile-shapes",
+			"description": "The software-project profile ships ten document shapes with their lints off",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/profiles-body-sha256-detects-real-drift",
+			"name": "decisions/profiles-body-sha256-detects-real-drift",
+			"description": "A body digest inside generated detects real drift, not a rewritten date",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/profiles-human-actor-resolution",
+			"name": "decisions/profiles-human-actor-resolution",
+			"description": "Human actor ids resolve through a five-step fallback order",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/profiles-vocabulary-round-four",
+			"name": "decisions/profiles-vocabulary-round-four",
+			"description": "The software-project vocabulary grows a fourth time from open migration findings",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/profiles-vocabulary-round-three",
+			"name": "decisions/profiles-vocabulary-round-three",
+			"description": "The software-project vocabulary grows a third time from the silk action migrations",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/profiles-vocabulary-round-two",
+			"name": "decisions/profiles-vocabulary-round-two",
+			"description": "The software-project vocabulary grows a second time from the effected and tsdoctor migrations",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/programs-are-bundled",
+			"name": "decisions/programs-are-bundled",
+			"description": "The programs ship bundled, and the libraries do not",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/refused-link-classes",
+			"name": "decisions/refused-link-classes",
+			"description": "A refused link is classified by the file's whole real path",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/repository-resources",
+			"name": "decisions/repository-resources",
+			"description": "Repository resources are classified by where they resolve",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/repository-scope",
+			"name": "decisions/repository-scope",
+			"description": "Markdown outside the bundles is linted only where the project's config asks",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/root-index-metadata-is-kept",
+			"name": "decisions/root-index-metadata-is-kept",
+			"description": "The root index's metadata is read and kept",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/secrets-through-betterleaks",
+			"name": "decisions/secrets-through-betterleaks",
+			"description": "Betterleaks alone judges secrets, by the project's rules in every bundle",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/server-crash-survival",
+			"name": "decisions/server-crash-survival",
+			"description": "The language and MCP servers survive a stray crash once serving, and exit on one before",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/stale-verify",
+			"name": "decisions/stale-verify",
+			"description": "stale --verify rolls stale_after forward, and plain verify never does",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/superseded-by-is-followed",
+			"name": "decisions/superseded-by-is-followed",
+			"description": "A deprecated concept's replacement is followed",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/suppressions",
+			"name": "decisions/suppressions",
+			"description": "A comment in a document suppresses lint findings, never conformance ones, and one that suppresses nothing is reported",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/sync-command-scope",
+			"name": "decisions/sync-command-scope",
+			"description": "okfit sync is the one command that regenerates every derived-content family",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/sync-log-days",
+			"name": "decisions/sync-log-days",
+			"description": "okfit sync's log mode appends into the newest logged day and dedupes on its own spellings",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/sync-staged-stamps",
+			"name": "decisions/sync-staged-stamps",
+			"description": "okfit sync --staged stamps the git index with now, the one place a wall-clock stamp is honest",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/test-tiers",
+			"name": "decisions/test-tiers",
+			"description": "Tests run in tiers chosen by file name and three named lists, and e2e children run built siblings",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/tool-kit-ranges",
+			"name": "decisions/tool-kit-ranges",
+			"description": "Tool packages pin the kit exactly; libraries keep carets and peers",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/topical-concept-names",
+			"name": "decisions/topical-concept-names",
+			"description": "Concept files are named for their topic; ids stay paths",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/uncommitted-provenance",
+			"name": "decisions/uncommitted-provenance",
+			"description": "Uncommitted provenance is the caller's to interpret",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/unknown-status-is-not-current",
+			"name": "decisions/unknown-status-is-not-current",
+			"description": "An unknown status is not current knowledge",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/untracked-resources",
+			"name": "decisions/untracked-resources",
+			"description": "A cited file that other checkouts cannot see is a lint, split by whether it is ignored",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/untrusted-checkout-git",
+			"name": "decisions/untrusted-checkout-git",
+			"description": "Git inside a mounted checkout runs untrusted and acts only on a config it can vouch for",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/verification-binds-content",
+			"name": "decisions/verification-binds-content",
+			"description": "A verification is bound to the content it covered",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/vocabulary-growth",
+			"name": "decisions/vocabulary-growth",
+			"description": "The software-project vocabulary grows from what migrations could not express",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/vscode-extension-location",
+			"name": "decisions/vscode-extension-location",
+			"description": "The VS Code extension lives at vscode/, not under plugins/ or packages/",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/decisions/walk-depth-cap",
+			"name": "decisions/walk-depth-cap",
+			"description": "A walk past maxDepth fails typed, never silently truncates",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/glossary/bundle-set",
+			"name": "glossary/bundle-set",
+			"description": "Bundle set",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/glossary/checkout",
+			"name": "glossary/checkout",
+			"description": "Checkout",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/glossary/document-shape",
+			"name": "glossary/document-shape",
+			"description": "Document shape",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/glossary/ghost-workspace",
+			"name": "glossary/ghost-workspace",
+			"description": "Ghost workspace",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/glossary/knowledge-repository",
+			"name": "glossary/knowledge-repository",
+			"description": "Knowledge repository",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/glossary/reference-root",
+			"name": "glossary/reference-root",
+			"description": "Reference root",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/glossary/repository-scope",
+			"name": "glossary/repository-scope",
+			"description": "Repository scope",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/interfaces/cli-commands",
+			"name": "interfaces/cli-commands",
+			"description": "okfit CLI — validate, init, context, verify, query, sync, lint, graph, stale",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/interfaces/integrity-frontmatter",
+			"name": "interfaces/integrity-frontmatter",
+			"description": "integrity frontmatter family",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/interfaces/okfit-config-schema",
+			"name": "interfaces/okfit-config-schema",
+			"description": "okfit config file schema",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/interfaces/okfit-mcp",
+			"name": "interfaces/okfit-mcp",
+			"description": "okfit-mcp — MCP tool and resource contract",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/interfaces/plugin-hooks-contract",
+			"name": "interfaces/plugin-hooks-contract",
+			"description": "Agent plugin hooks contract",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/interfaces/profile-contract",
+			"name": "interfaces/profile-contract",
+			"description": "The profile contract",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/interfaces/telemetry",
+			"name": "interfaces/telemetry",
+			"description": "Telemetry export at the three entry points",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/limitations/betterleaks-sdk-install",
+			"name": "limitations/betterleaks-sdk-install",
+			"description": "A project that adds the Betterleaks SDK can fail to install with npm ci or Yarn",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/limitations/cited-code-changes",
+			"name": "limitations/cited-code-changes",
+			"description": "Some changes to cited code are seen late or not at all",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/limitations/confined-read-race-off-linux",
+			"name": "limitations/confined-read-race-off-linux",
+			"description": "A confined read can still be redirected on macOS and Windows",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/limitations/guard-grant-unread-spellings",
+			"name": "limitations/guard-grant-unread-spellings",
+			"description": "The guard that keeps agents from granting profile code reads a shell command, not what a script, an alias or an environment file holds",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/limitations/guard-unread-expansions",
+			"name": "limitations/guard-unread-expansions",
+			"description": "The access guard does not read a write target built from an expansion",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/limitations/guard-unread-host-tools",
+			"name": "limitations/guard-unread-host-tools",
+			"description": "The access guard does not read PowerShell or input sent to a running shell",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/limitations/lsp-registry-interrupt-windows",
+			"name": "limitations/lsp-registry-interrupt-windows",
+			"description": "Two narrow interrupt windows in the LSP session registry are documented, not closed",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/limitations/markdown-rule-patterns",
+			"name": "limitations/markdown-rule-patterns",
+			"description": "A regular expression in a markdown rule's settings can hang okfit",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/limitations/mv-cross-bundle-references",
+			"name": "limitations/mv-cross-bundle-references",
+			"description": "okfit mv does not follow a relative path into another bundle from frontmatter",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/limitations/one-bundle-commands",
+			"name": "limitations/one-bundle-commands",
+			"description": "Some commands still need one bundle",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/limitations/secrets-on-macos",
+			"name": "limitations/secrets-on-macos",
+			"description": "Secrets are not checked on macOS",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/measurements/betterleaks-sdk",
+			"name": "measurements/betterleaks-sdk",
+			"description": "The Betterleaks SDK scans this bundle in about 20 ms after a start of about 260 ms, with no network",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/modules/ai-plugins",
+			"name": "modules/ai-plugins",
+			"description": "AI Plugins",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/modules/cli",
+			"name": "modules/cli",
+			"description": "CLI",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/modules/core",
+			"name": "modules/core",
+			"description": "Core",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/modules/engine",
+			"name": "modules/engine",
+			"description": "Engine",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/modules/lsp",
+			"name": "modules/lsp",
+			"description": "LSP",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/modules/mcp",
+			"name": "modules/mcp",
+			"description": "MCP",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/modules/plugin",
+			"name": "modules/plugin",
+			"description": "Plugin",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/modules/pnpm-plugin",
+			"name": "modules/pnpm-plugin",
+			"description": "pnpm Plugin",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/modules/profiles",
+			"name": "modules/profiles",
+			"description": "Profiles",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/modules/scratchpad",
+			"name": "modules/scratchpad",
+			"description": "scratchpad",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/modules/vscode-extension",
+			"name": "modules/vscode-extension",
+			"description": "VS Code Extension",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/modules/workspace",
+			"name": "modules/workspace",
+			"description": "Workspace",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/project",
+			"name": "project",
+			"description": "okfit",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/publications/making-a-pull-request",
+			"name": "publications/making-a-pull-request",
+			"description": "Contributor guide -- making a pull request",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/references/okf-spec",
+			"name": "references/okf-spec",
+			"description": "Open Knowledge Format v0.3 specification",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/roadmaps/documentation-site",
+			"name": "roadmaps/documentation-site",
+			"description": "A documentation site at okfit.dev",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/roadmaps/integration-worlds",
+			"name": "roadmaps/integration-worlds",
+			"description": "Integration worlds, from okfit's own repository to a city-guide organization",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/roadmaps/lsp-server-and-vscode-extension",
+			"name": "roadmaps/lsp-server-and-vscode-extension",
+			"description": "An @okfit/lsp language server and a VS Code extension over the shared engine",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/roadmaps/multi-bundle-sets",
+			"name": "roadmaps/multi-bundle-sets",
+			"description": "Several bundles, mounted bundles and visibility",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/runbooks/mount-bundles-in-ci",
+			"name": "runbooks/mount-bundles-in-ci",
+			"description": "Mount bundles in CI",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/runbooks/publish-vscode-extension",
+			"name": "runbooks/publish-vscode-extension",
+			"description": "Publish the VS Code extension",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/runbooks/review-agents-in-ci",
+			"name": "runbooks/review-agents-in-ci",
+			"description": "Run a review agent in CI over mounted bundles",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/surfaces/contributor-guides",
+			"name": "surfaces/contributor-guides",
+			"description": "Contributor guides",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/surfaces/readme-packages",
+			"name": "surfaces/readme-packages",
+			"description": "Sub-package READMEs",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/surfaces/readme-root",
+			"name": "surfaces/readme-root",
+			"description": "Repository README",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		}
+	]
+}

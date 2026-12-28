@@ -1,0 +1,8 @@
+{
+	"command": "okfit bundles",
+	"exit": 0,
+	"stdout": [
+		"no checkouts declared"
+	],
+	"stderr": []
+}

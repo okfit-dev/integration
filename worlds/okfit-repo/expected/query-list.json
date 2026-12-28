@@ -1,0 +1,2840 @@
+{
+	"command": "okfit query list --format json",
+	"exit": 0,
+	"stdout": {
+		"schema": 1,
+		"okfit_version": "<version>",
+		"engine_version": "<version>",
+		"distribution": "<version>",
+		"total": 151,
+		"items": [
+			{
+				"id": "conventions/cli-process-reads",
+				"type": "Convention",
+				"title": "process reads confined to the CLI's boundary files",
+				"description": "Only bin.ts, main.ts, and commands/*.ts read process; every other file under packages/cli/src is pure or Effect-typed.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "conventions/cli-process-reads.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": true,
+				"staleness": "stale",
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/commit-rules",
+				"type": "Convention",
+				"title": "Commits are conventional, DCO signed, never on main",
+				"description": "Every commit uses a conventional-commit subject, carries a DCO sign-off trailer, and never lands directly on main.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"release"
+				],
+				"path": "conventions/commit-rules.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": true,
+				"staleness": "stale",
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/effect-v4-pinned-version",
+				"type": "Convention",
+				"title": "Effect v4 pinned to catalog:effected",
+				"description": "Every okfit package uses Effect v4 at the version pinned in catalog:effected, served by @effected/pnpm-plugin-effected; node_modules wins over the vendored source on disagreement.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "conventions/effect-v4-pinned-version.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": true,
+				"staleness": "stale",
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/one-line-per-paragraph",
+				"type": "Convention",
+				"title": "Every paragraph and list item is one source line",
+				"description": "In okf/ pages, a paragraph or a list item is written on one source line and never hard-wrapped. A page wrapped before the rule is unwrapped only when it is edited anyway, because rewrapping a verified page makes it read as changed.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"docs"
+				],
+				"path": "conventions/one-line-per-paragraph.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/private-in-source",
+				"type": "Convention",
+				"title": "Never flip private in a source package.json",
+				"description": "effected package build flips \"private\" in the built manifest; a source package.json never sets \"private\": false itself, and no changeset is written before the initial release.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"release"
+				],
+				"path": "conventions/private-in-source.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": true,
+				"staleness": "stale",
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/profiles-process-reads",
+				"type": "Convention",
+				"title": "No process.cwd() or environment reads in profiles",
+				"description": "@okfit/profiles never calls process.cwd() or reads an environment variable; writer and cwd are always explicit arguments.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "conventions/profiles-process-reads.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": true,
+				"staleness": "stale",
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/relative-imports-js-extension",
+				"type": "Convention",
+				"title": "Relative imports use .js extensions",
+				"description": "Relative imports end in .js; built-ins use the node: prefix; type-only imports are separate import type statements.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [],
+				"path": "conventions/relative-imports-js-extension.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": true,
+				"staleness": "stale",
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/router-links",
+				"type": "Convention",
+				"title": "Routers point into bundles and import nothing from a mount",
+				"description": "CLAUDE.md and AGENTS.md name bundle files by path or Markdown link, which an agent opens when it needs them; an @path import loads the whole file every session, a mounted bundle is linked at its root index.md, and a missing mount leaves the pointer in place.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"docs",
+					"bundle"
+				],
+				"path": "conventions/router-links.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "fresh",
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/test-location",
+				"type": "Convention",
+				"title": "Tests live in __test__/, never in src/",
+				"description": "Every package's tests sit under __test__/; nothing under src/ is a test file.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"testing"
+				],
+				"path": "conventions/test-location.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "fresh",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/access-guard-hook",
+				"type": "Decision",
+				"title": "A PreToolUse guard denies agent writes into a read-only checkout, from a bundled Node script that caches the CLI's answer",
+				"description": "The plugin's PreToolUse hook asks a bundled Node script whether a Write, Edit or shell command targets a path under a read-only checkout or bundle, and denies it before it lands; the script caches the CLI's answer across calls, protects the whole checkout, and is a guard, not a control.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"security"
+				],
+				"path": "decisions/access-guard-hook.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/actor-allow-list",
+				"type": "Decision",
+				"title": "A non-empty actors list is an allow-list and okfit never stores emails",
+				"description": "A non-empty [actors].humans list gates who may verify, matched by id or glob without emails, and okfit.actor in git config names the explicit id.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"security"
+				],
+				"path": "decisions/actor-allow-list.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/bundle-access",
+				"type": "Decision",
+				"title": "Access is read or read-write, and okfit's own writers refuse a read-only bundle",
+				"description": "A bundle's access is read or read-write; the narrowest of its checkouts' access, its own table and the ceiling in its own config wins, so a bundle that says read is read-only wherever it is mounted; sync, verify, the migration fixes and mv refuse a read-only bundle before any write, skipping it with a note in a run over every bundle and refusing it with exit 64 when it is named. A PreToolUse hook stops an agent's own edits into a read-only checkout, and a hook is a guard, not a control.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"security"
+				],
+				"path": "decisions/bundle-access.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/bundle-mounts",
+				"type": "Decision",
+				"title": "A bundle is a path, and a mount is how it gets there",
+				"description": "okfit's engine reads a bundle at a path and does not care how the files arrived; a git submodule is the mount okfit creates, an ignored clone serves a private bundle in a public repository, a plain directory works, and a copied snapshot is rejected. Slice 1 reads paths only; slice 2 adds the commands that create and update the mounts.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/bundle-mounts.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/bundle-set-terms",
+				"type": "Decision",
+				"title": "The terms are bundle set, checkout, knowledge repository and reference root, and a name is two to 32 characters",
+				"description": "okfit calls the bundles one config describes a bundle set, not a workspace; a name for a bundle, checkout or reference is a lower-case letter followed by lower-case letters, digits or hyphens, two to 32 characters in all, and never a URL scheme.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"config"
+				],
+				"path": "decisions/bundle-set-terms.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/bundles-settle-flow",
+				"type": "Decision",
+				"title": "okfit bundles settle follows submitted pull requests until they land, repairing by lease-guarded rebuild or handing the conflict to the agent",
+				"description": "okfit bundles settle reads the state of every pull request okfit submitted from a writable checkout and acts on it: it lands a merged one, withdraws a closed one as a saved patch, rebuilds a conflicting one on the new base and pushes it under a lease, asks for auto-merge again after a dequeue, and marks a real conflict or a failed required check needs-resolution so the agent fixes the files and submits the same topic. Hooks run it on every host and a monitor runs the remote half where the host has monitors. Every action is bounded, and a checkout is only ever changed by a foreground run.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"github",
+					"security"
+				],
+				"path": "decisions/bundles-settle-flow.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "unchanged",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/bundles-submit-flow",
+				"type": "Decision",
+				"title": "okfit bundles submit carries a checkout's edits to its knowledge repository by the flow it declares, one pull request in flight per checkout",
+				"description": "okfit bundles submit replays a writable checkout's finished edits onto the current remote branch in a temporary worktree, regenerates and validates there, and pushes a new branch with a pull request or pushes directly, per the repository's [contribute] table; submit never resets or moves a checkout holding anything it did not collect, and each in-flight change is a local commit on okf/local.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"github",
+					"security"
+				],
+				"path": "decisions/bundles-submit-flow.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/cited-code-changed-signal",
+				"type": "Decision",
+				"title": "Code that changed since a concept was verified is its own quiet signal, apart from drift",
+				"description": "okfit verify records a digest of each file a concept cites, and a resource-changed finding at info says when one changed since. The concept stays current and is not drifted. The digest ignores CRLF against LF.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"compat"
+				],
+				"path": "decisions/cited-code-changed-signal.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "unchanged",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/cli-acts-on-every-writable-bundle",
+				"type": "Decision",
+				"title": "A CLI command with no target acts on every bundle it may act on, and refuses before anything interactive",
+				"description": "verify, stale --verify, validate --fix and --document, query browse and sync --publication take no bundle-choosing step: with no target they act on every present bundle the command may write (or read), --bundle narrows, a bundle that refuses the user is one stderr line and its exit code, and a refusal comes before a picker opens; the engine plans, the existing one-bundle writers write.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"dx"
+				],
+				"path": "decisions/cli-acts-on-every-writable-bundle.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "unchanged",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/cli-exit-codes",
+				"type": "Decision",
+				"title": "Exit codes are a fixed six-value total order",
+				"description": "okfit's exit codes form one fixed, non-configurable total order from 0 to 130, where warnings and info never change the result.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/cli-exit-codes.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/comparable-version",
+				"type": "Decision",
+				"title": "The engine version, not the producer version, is what a report is compared on",
+				"description": "Every JSON envelope stamps engine_version from @okfit/engine itself and carries the meta-package it was installed through as distribution, and core owns the config schema version, because okfit_version only ever named the producing front end and two front ends over one engine read as drift.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"release",
+					"dx"
+				],
+				"path": "decisions/comparable-version.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/concept-outside-repository-is-a-typed-failure",
+				"type": "Decision",
+				"title": "A concept outside the repository is a typed failure",
+				"description": "Derivation.generatedAt fails with ConceptOutsideRepositoryError when a concept file resolves outside the repository, rather than reporting a provenance reason or a git error.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/concept-outside-repository-is-a-typed-failure.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/concurrent-writers",
+				"type": "Decision",
+				"title": "Agents submit per task and generated files are regenerated, not merged",
+				"description": "Concurrent writers to a knowledge repository are handled by regenerating index.md and log.md rather than merging them, and by agents submitting per task through the flow the knowledge repository declares in [contribute]. okfit bundles submit acts on [contribute]: one pull request in flight per checkout, held while it is queued, and generated files left out of the carried edits. okfit bundles settle follows each submitted pull request, rebuilds a generated-file collision with no agent and hands a real conflict to the agent; it is built and released (cli 0.21.0).",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"dx"
+				],
+				"path": "decisions/concurrent-writers.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/config-authority",
+				"type": "Decision",
+				"title": "A bundle's own config governs validation and the consumer's governs presence, location, access and context",
+				"description": "A bundle with its own okfit.toml validates by that file wherever it is mounted; the consumer's config says which bundles and checkouts are present, where, and what may be done with them, and cannot change how a mounted bundle validates. A key in the wrong file warns and is ignored, and a mounted bundle with a malformed config is one error finding while the rest still validate.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"config"
+				],
+				"path": "decisions/config-authority.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/config-discovery",
+				"type": "Decision",
+				"title": "Config discovery is assembled through AppConfig.layer, not a hand-rolled resolver chain",
+				"description": "okfit resolves project config through @effected/app's AppConfig.layer, varying only its resolvers/xdg/systemEtc options per branch, rather than building ConfigFile.layer directly with a hand-rolled projectResolver.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/config-discovery.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/content-tolerant-loading",
+				"type": "Decision",
+				"title": "Loading never fails a concept for a bad family",
+				"description": "Bundle.load never rejects a concept outright for a malformed optional field; a bad family is reported as a lint diagnostic while the rest of the concept still loads.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/content-tolerant-loading.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/core-static-facades",
+				"type": "Decision",
+				"title": "Bundle, Graph, Derive, and Validate are static facades, not services",
+				"description": "Bundle, Graph, Derive, and Validate are static facades (private-constructor classes with static members) rather than Effect services, because their operations are pure or depend only on FileSystem and Path.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/core-static-facades.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/core-time-as-argument",
+				"type": "Decision",
+				"title": "Time is an explicit argument, never a Clock service",
+				"description": "Core takes now as an explicit DateTime.Utc argument everywhere staleness matters, and never depends on an Effect Clock service.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/core-time-as-argument.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/declared-okf-version-gates-fallbacks",
+				"type": "Decision",
+				"title": "The declared OKF version gates the v0.2 fallbacks",
+				"description": "A bundle's root index.md okf_version decides, through one gate in core, whether bare paths may fall back to the bundle root and how a computation is located; a bundle that declares 0.3 or later gets the strict v0.3 rules.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/declared-okf-version-gates-fallbacks.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/drift-is-a-signal",
+				"type": "Decision",
+				"title": "Verification drift is a signal to weigh, never a gate",
+				"description": "The verified-drift lint defaults to warn and no default config makes an edit fail CI; users who want enforcement raise the lint level or add their own hooks.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"dx"
+				],
+				"path": "decisions/drift-is-a-signal.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/effected-kit-adoption",
+				"type": "Decision",
+				"title": "okfit's front ends build on @effected/{engine,cli,mcp} rather than hand-rolled equivalents",
+				"description": "@okfit/cli, @okfit/mcp, @okfit/engine and the workspace's own boundary tests now depend on effected's front-end kit -- @effected/kit, @effected/cli-kit, @effected/mcp-kit, and @effected/workspaces -- in place of copies this repository hand-rolled and maintained itself.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"deps"
+				],
+				"path": "decisions/effected-kit-adoption.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/end-state-first-work-model",
+				"type": "Decision",
+				"title": "Work is planned as slices toward end-state worlds, and every feature is represented in the fact graph before its logic",
+				"description": "okfit plans by designing end states first, as worlds (a bundle set in a given state plus the report okfit should produce on it), registers each feature's facts and checks in the fact graph as stubs before writing its logic, and splits planning so Linear holds the product and GitHub holds the work as slices, not epics. Checks are organized by domain: the agent's world, OKF, okfit and the document.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"docs"
+				],
+				"path": "decisions/end-state-first-work-model.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/engine-check-contract",
+				"type": "Decision",
+				"title": "A check is declared in core as data with an Effect run, and the engine reruns it by what it read",
+				"description": "@okfit/core declares a check as data (id, codes, scope, facts read, outside state required, kind) with a run that is an Effect. Every lint is a check. The engine keeps each check's result in memory, reruns a memoized check only when a fact it read changed (the clock and git or disk state are facts too), and runs an opaque check on full events under its refresh policy. A failed run is one diagnostic and trust in profile code is assumed.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"performance"
+				],
+				"path": "decisions/engine-check-contract.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "unchanged",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/engine-concept-query-layer",
+				"type": "Decision",
+				"title": "One engine query layer serves the MCP tools, the CLI and the verify picker",
+				"description": "@okfit/engine's ConceptQuery is the single read-only query layer under the MCP concept tools, okfit query, and the future interactive okfit verify picker; there is no okfit status command.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/engine-concept-query-layer.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/engine-front-end-split",
+				"type": "Decision",
+				"title": "A shared @okfit/engine package replaces cli-as-copy-contract",
+				"description": "The platform layer, config discovery, and the validate/verify/sync/init/context programs moved into a new @okfit/engine package that both @okfit/cli and @okfit/mcp depend on directly, replacing an auto-installed peer-dependency arrangement that could never produce a runnable bin.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/engine-front-end-split.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/fact-graph-on-effect-reactivity",
+				"type": "Decision",
+				"title": "The fact graph is the kit's @effected/facts, a contract over effect/reactivity",
+				"description": "@okfit/engine runs its fact graph (sources, facts, families, commits, a run log, a snapshot) on the kit package @effected/facts, a contract over Effect's unstable effect/reactivity. Nothing inside it is an Effect, failures are values, and no file in this workspace imports effect/reactivity.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"performance",
+					"deps"
+				],
+				"path": "decisions/fact-graph-on-effect-reactivity.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/fixes-on-diagnostics",
+				"type": "Decision",
+				"title": "A fix travels on its diagnostic, and one planner and one writer apply it",
+				"description": "A diagnostic may carry a fix: a title, text edits, and whether it is safe. Every front end takes fixes from there. The engine plans them in rounds and one guarded writer writes them; lint --fix applies the safe ones and the editor offers all of them.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"dx"
+				],
+				"path": "decisions/fixes-on-diagnostics.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/frontmatter-edits",
+				"type": "Decision",
+				"title": "Frontmatter splices are a shared engine surface for the CLI's verify and the language server's actions",
+				"description": "@okfit/engine's edits/FrontmatterEdits.ts exposes the verify/locate.ts and verify/splice.ts splice machinery as a public, Context-free facade so @okfit/lsp's code actions and commands can compute the same byte-range edits okfit verify performs, instead of the splice modules staying CLI-private.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/frontmatter-edits.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/generated-at-source",
+				"type": "Decision",
+				"title": "Generated.at is the author date of the last commit that changed the body",
+				"description": "Derivation computes generated.at as the author date of the newest commit whose blob changed the concept's body, never the stamp commit's date; sync stamps it, or the earlier binding.at of a verification of the same content.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/generated-at-source.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/heading-slugs",
+				"type": "Decision",
+				"title": "Heading anchors match github-slugger, through the kit's slugger",
+				"description": "The broken-links fragment check resolves against @effected/markdown's headingSlugs, which ports github-slugger, rather than okfit's own slug rule, accepting that links written to the old rule start warning.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"dx",
+					"compat"
+				],
+				"path": "decisions/heading-slugs.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/integrity-family",
+				"type": "Decision",
+				"title": "Every okfit digest lives in one integrity family, outside the spec's families",
+				"description": "okfit stores its digests only under a top-level x-okfit-integrity key, so generated and verified stay exactly as OKF defines them and a digest is 16 hex characters of SHA-256.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"docs"
+				],
+				"path": "decisions/integrity-family.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/interactive-prompt-gates",
+				"type": "Decision",
+				"title": "Interactive prompts are gated by audience and terminal, and the audience refuses nothing but a profile-code grant",
+				"description": "okfit prompts only when the audience is human and stdin and stdout are terminals; --audience, --human, --agent, --ci and OKFIT_AUDIENCE shape output and prompting and never make a command fail, except that okfit trust refuses an agent audience.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"dx"
+				],
+				"path": "decisions/interactive-prompt-gates.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/invalid-utf8-files",
+				"type": "Decision",
+				"title": "A file that is not valid UTF-8 is refused by name, never rewritten",
+				"description": "Every writer that must read a bundle file as text decodes it strictly, so a file that is not valid UTF-8 (a UTF-16 file included) is refused by name with the file unchanged and exit 3, rather than lossily decoded and rewritten.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"dx"
+				],
+				"path": "decisions/invalid-utf8-files.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/knowledge-repository-layout",
+				"type": "Decision",
+				"title": "A knowledge repository is flat, one directory per bundle, and one or several repositories are both supported",
+				"description": "okfit supports several bundles from one knowledge repository and one bundle per repository; a knowledge repository holds one directory per bundle, each with its own okfit.toml, and an optional root okfit.toml with bundle_set and contribute.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"config"
+				],
+				"path": "decisions/knowledge-repository-layout.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/local-config-file",
+				"type": "Decision",
+				"title": "The local config file is a project-tier overlay, never part of discovery",
+				"description": "okfit.local.toml (and its two other spellings) is read only from beside the project file that won discovery, or beside an explicit --config, and is folded over it as a project-tier overlay while user and system configs stay first-match; --no-local turns it off, init ignores it in git, config-local-tracked warns when it is tracked, an unreadable file fails the run and a malformed one is a config error.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"config",
+					"security"
+				],
+				"path": "decisions/local-config-file.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/lsp-keeps-last-good-config",
+				"type": "Decision",
+				"title": "The language server keeps serving from the last good config, and the CLI and the MCP server fail on a config that does not load",
+				"description": "A config edit that does not load no longer clears the language server's diagnostics: the last good config keeps serving every document and the rejection is one diagnostic on the config file, cleared when the file is fixed. okfit validate and the MCP validate_bundle tool still fail on the same text with the same typed error, because a run has no earlier config to serve from and an agent cannot see a diagnostic on a file.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"dx"
+				],
+				"path": "decisions/lsp-keeps-last-good-config.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/lsp-one-bundle-per-document",
+				"type": "Decision",
+				"title": "The language server serves every present bundle, one bundle per document, chosen by path",
+				"description": "okfit-lsp holds one handle per present bundle of the set and answers a document from the bundle whose root contains its path; the set is resolved on open, save, watched changes, full revalidates and commands, edit revalidates reuse the last reference context, access is enforced by withholding actions and re-checking commands, mounted text is cleaned to a plain line, and a refused checkout is an error finding on its bundle.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"security"
+				],
+				"path": "decisions/lsp-one-bundle-per-document.md",
+				"tier": "unverified",
+				"integrity": "drifted",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/lsp-reference-transport",
+				"type": "Decision",
+				"title": "The language server runs the reference vscode-languageserver library behind an Effect transport seam",
+				"description": "@okfit/lsp wraps the reference vscode-languageserver library behind an eight-member LspTransportShape rather than writing an Effect-native LSP transport or adopting an MCP-TypeScript-SDK-style route, so a later transport can replace it without touching a feature.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/lsp-reference-transport.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/managed-checkouts",
+				"type": "Decision",
+				"title": "okfit manages only the checkouts that declare a kind, and shares nothing with silk's .repos/",
+				"description": "A checkout is okfit's to change only when its table sets kind to submodule or clone; kind path or no kind is reported and never written to, and okfit's checkouts and silk's vendored .repos/ are separate things with no shared manifest.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"config"
+				],
+				"path": "decisions/managed-checkouts.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/mcp-effect-native-legacy-era",
+				"type": "Decision",
+				"title": "The MCP server is Effect-native and speaks the legacy protocol era",
+				"description": "The okfit-mcp server is built on effect/unstable/ai/McpServer rather than the MCP TypeScript SDK, and negotiates the 2025-11-25 protocol era rather than the newest published one.",
+				"status": "deprecated",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/mcp-effect-native-legacy-era.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/mcp-one-bundle-per-call",
+				"type": "Decision",
+				"title": "The MCP server serves the bundle set one bundle per call, chosen by a bundle input",
+				"description": "okfit-mcp resolves the bundle set on every call and acts on exactly one bundle named by an optional bundle input, defaulting to the project's own; concept ids stay bundle-relative, all: true is only on the two reporting tools, and resources stay the own bundle's.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/mcp-one-bundle-per-call.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/mcp-protocol-versions",
+				"type": "Decision",
+				"title": "The MCP server is Effect-native and lists the stateless 2026-07-28 adapter first",
+				"description": "The okfit-mcp server stays on effect/ai/McpServer and declares three protocol adapters, the stateless 2026-07-28 revision first and the two stateful ones behind it, with an agent-facing instructions string surfaced on both initialize and server/discover.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/mcp-protocol-versions.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/mcp-writes-only-safe-fixes",
+				"type": "Decision",
+				"title": "The MCP server writes through one tool per kind of change, and only changes okfit can work out by itself",
+				"description": "okfit-mcp keeps its other tools read-only and has three that write, apply_migration_fixes, apply_lint_fixes and apply_generated_stamps, one per kind of change, each limited to changes that take no judgement; none writes verified, a recorded verification or the config, only apply_generated_stamps writes generated.at, each names the verified concepts it changed, and a link swapped in between the last check and the rename can still race.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"security"
+				],
+				"path": "decisions/mcp-writes-only-safe-fixes.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/migration-is-a-report",
+				"type": "Decision",
+				"title": "Migration to a newer OKF version is a report on validate, with two safe fixes",
+				"description": "okfit validate --target 0.3 lists what reads differently under that version and --fix writes only two edits (declare okf_version, root a bare path that resolves only from the bundle root); the report never changes the exit code, and a link repair keeps the concept's stamp.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"dx"
+				],
+				"path": "decisions/migration-is-a-report.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/missing-mounts",
+				"type": "Decision",
+				"title": "A missing mount is not mounted, never an error, and a set with no bundle of its own has no bundle to serve",
+				"description": "A declared bundle that is absent, empty or has no okfit.toml is not mounted, listed with that state, and never changes an exit code; a config that describes a set with no bundle of its own makes okfit context report null bundle fields, makes the language server refuse to serve (the MCP server serves the set), and the plugin hooks list the bundles.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"compat"
+				],
+				"path": "decisions/missing-mounts.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/mount-pins",
+				"type": "Decision",
+				"title": "mount holds a submodule's pin, update moves and stages it, and okfit never commits in the consumer repository",
+				"description": "okfit bundles mount makes a checkout present at the commit its pin names and never moves a pin; okfit bundles update fast-forwards and, for a submodule, stages the new gitlink; neither command commits, pushes, resets, cleans or discards local work, and a checkout it cannot vouch for is skipped, not an error. Only okfit bundles submit and okfit bundles settle commit and push, in a writable checkout's own repository, and settle never moves the consumer's pin.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"security"
+				],
+				"path": "decisions/mount-pins.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/named-references",
+				"type": "Decision",
+				"title": "A reference to another bundle or to code is name:path, declared per bundle, with four outcomes",
+				"description": "A concept refers into another repository or bundle as <name>:<path>, a URI whose scheme the bundle declares under [references] with a repository identity; the consumer maps it to a checkout or to its own repository, and relative links between sibling bundles of one knowledge repository need no declaration. A reference resolves, is not mounted (info), is missing (warn) or is undeclared (warn).",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"config"
+				],
+				"path": "decisions/named-references.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "unchanged",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/non-concept-markdown-is-skipped",
+				"type": "Decision",
+				"title": "Markdown that is not a concept is skipped, not an error",
+				"description": "A .md file with no frontmatter, or frontmatter with no type, is not a concept under OKF v0.3 §3.2; core skips it with a warning, and a symlink that leaves the bundle is never loaded.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/non-concept-markdown-is-skipped.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"type": "Decision",
+				"title": "okfit's own frontmatter keys carry the x-okfit- prefix",
+				"description": "okfit names its integrity key and the 18 built-in software-project fields x-okfit-<name> in kebab case, as OKF v0.3 section 4.1 asks of a producer's keys, and moves old bundles with okfit sync alone, with no read-both period.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"dx"
+				],
+				"path": "decisions/okfit-keys-carry-x-okfit-prefix.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/one-project-at-root",
+				"type": "Decision",
+				"title": "Exactly one Project concept, at the bundle root",
+				"description": "The software-project profile requires exactly one Project concept and requires it to live at the bundle root, enforced as three non-configurable profile errors.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/one-project-at-root.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/per-bundle-profiles",
+				"type": "Decision",
+				"title": "Each bundle picks its own profile, and one Project at the bundle root is a per-bundle rule",
+				"description": "A bundle's profile comes from its own governing config, so a knowledge bundle need not be a software project; \"exactly one Project at the bundle root\" is a rule of the software-project profile and applies to each bundle that uses it, not once per set.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"config"
+				],
+				"path": "decisions/per-bundle-profiles.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/per-bundle-project-root",
+				"type": "Decision",
+				"title": "A bundle's project root is its own, and a reference root widens what okfit may read",
+				"description": "A bundle with its own okfit.toml has its own project root, the directory of that file, in a set run and a standalone run alike; the read boundary of repository-resources widens, per bundle, by exactly the reference roots that resolve to a declared checkout or the consumer's repository, each held to real-path containment, and containment that cannot be proved reads as missing or not mounted, never as an error.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"security"
+				],
+				"path": "decisions/per-bundle-project-root.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/plugin-declares-minimum-cli",
+				"type": "Decision",
+				"title": "The plugin declares a minimum CLI version and the context envelope reports the CLI's",
+				"description": "plugin/ owns an explicit MIN_CLI_VERSION floor, injected into the hook library, and okfit context --format json carries cli_version, so the SessionStart hook can tell a project to update an older CLI; the floor moves only when a hook or skill needs a newer CLI feature.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"release"
+				],
+				"path": "decisions/plugin-declares-minimum-cli.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/plugin-posttooluse-not-pretooluse",
+				"type": "Decision",
+				"title": "The validate hook fires PostToolUse, not PreToolUse",
+				"description": "The Claude Code plugin's validate hook fires on PostToolUse, not the spec's PreToolUse, because the CLI can only validate bytes that already exist on disk.",
+				"status": "deprecated",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/plugin-posttooluse-not-pretooluse.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/plugin-shared-bins",
+				"type": "Decision",
+				"title": "The carrier keeps its front ends' bin names, proven under allowSharedBins",
+				"description": "@okfit/plugin declares okfit, okfit-mcp and okfit-lsp although @okfit/cli, @okfit/mcp and @okfit/lsp declare the same names, and the packed-install e2e passes allowSharedBins and proves the carrier's own shims instead of moving to carrier-only bins.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"testing"
+				],
+				"path": "decisions/plugin-shared-bins.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/posttooluse-hook-scope",
+				"type": "Decision",
+				"title": "The PostToolUse hook keeps only conformance blocking and the generated.by check, once the language server delivers lint and profile findings",
+				"description": "LSP phase 4 shrinks the Claude Code plugin's PostToolUse hook to two jobs, blocking on a core.conformance diagnostic and the Write-time generated.by check, because the registered language server now delivers core.lint and profile findings with precise ranges directly in the editor.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"dx"
+				],
+				"path": "decisions/posttooluse-hook-scope.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/private-bundles",
+				"type": "Decision",
+				"title": "The config marks a bundle private, and okfit never looks its visibility up",
+				"description": "A bundle is private when the project's config says private = true on its [bundles] or [checkouts] entry, and any true wins. okfit asks no server who may read a repository. What the mark does is one finding: a public CLAUDE.md, AGENTS.md or README.md names one of its concepts, reported without what it named.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"security",
+					"config",
+					"bundle"
+				],
+				"path": "decisions/private-bundles.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profile-code-grants",
+				"type": "Decision",
+				"title": "Profile code also needs a grant the user made on this machine, and an agent cannot make one",
+				"description": "Why allow_code = true in a repository's own config is no longer enough to run its profile code, where the per-user grant lives, what it is keyed on and pins by default, how CI and a foreign-owned checkout get through, how an agent is kept from granting, and what none of it covers.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"config",
+					"security"
+				],
+				"path": "decisions/profile-code-grants.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profile-code-trust",
+				"type": "Decision",
+				"title": "Profile code runs only where the consumer's own config lets it, and false wins",
+				"description": "Who may switch the code of a profile that is not built in on or off, which bundles may run it, what okfit reports when it does not run, and what the switch cannot protect against.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"config",
+					"security"
+				],
+				"path": "decisions/profile-code-trust.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profile-contract",
+				"type": "Decision",
+				"title": "A profile is a manifest plus an optional module that gets okfit's runtime as an argument",
+				"description": "Why a profile is split into a TOML manifest and a code module, why the module receives the running okfit's values instead of importing them, why the facts it may read are a frozen list, when the contract version starts to move, why every profile code and check id is namespaced with no bare alias, why one loader serves every profile, and what a profile may not define.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"config"
+				],
+				"path": "decisions/profile-contract.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profile-resolution",
+				"type": "Decision",
+				"title": "A profile resolves from a path or a package, inside the repository that names it",
+				"description": "How [bundle.profile] names a profile that is not built in, where the manifest and its code module may live, when the code runs, and how a load is kept per revision.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"config",
+					"security"
+				],
+				"path": "decisions/profile-resolution.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profile-shapes",
+				"type": "Decision",
+				"title": "The software-project profile ships ten document shapes with their lints off",
+				"description": "Why ten of the software-project profile's twenty types carry a document shape, what makes a section required in one, and why the six shape lints stay off until a project turns them on.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"docs"
+				],
+				"path": "decisions/profile-shapes.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profiles-body-sha256-detects-real-drift",
+				"type": "Decision",
+				"title": "A body digest inside generated detects real drift, not a rewritten date",
+				"description": "generated.body_sha256, a lowercase hex sha256 of the P-6-normalized body, lets generated-at-drift compare content instead of dates, so a squash or rebase merge no longer looks like drift.",
+				"status": "deprecated",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/profiles-body-sha256-detects-real-drift.md",
+				"tier": "unverified",
+				"integrity": "drifted",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profiles-human-actor-resolution",
+				"type": "Decision",
+				"title": "Human actor ids resolve through a five-step fallback order",
+				"description": "A human actor id resolves through a five-step, first-hit-wins fallback order that prefers an explicit git config id, then a configured spelling, over an auto-derived one.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/profiles-human-actor-resolution.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profiles-vocabulary-round-four",
+				"type": "Decision",
+				"title": "The software-project vocabulary grows a fourth time from open migration findings",
+				"description": "Two types (Flow, Fixture), one tag (config), and a broadened compat tag were added to the software-project profile because migrations kept filing cross-module sequences, external stand-ins, config concerns, and host portability with no home.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"dx"
+				],
+				"path": "decisions/profiles-vocabulary-round-four.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profiles-vocabulary-round-three",
+				"type": "Decision",
+				"title": "The software-project vocabulary grows a third time from the silk action migrations",
+				"description": "Two types (Invariant, Incident), a worker Module kind, and two tags (github, docs) were added to the software-project profile, and Gotcha and Roadmap guidance now settle the known-bug and no-in-repo-resource cases, because four GitHub Action migrations filed the same gaps.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"dx"
+				],
+				"path": "decisions/profiles-vocabulary-round-three.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profiles-vocabulary-round-two",
+				"type": "Decision",
+				"title": "The software-project vocabulary grows a second time from the effected and tsdoctor migrations",
+				"description": "Three types (Consumer, Roadmap, Measurement) and three tags (bundle, observability, deps) were added to the software-project profile because two further migrations had to add the same repo-local extensions to express downstream scope, queued work, and empirical evidence.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"dx"
+				],
+				"path": "decisions/profiles-vocabulary-round-two.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/programs-are-bundled",
+				"type": "Decision",
+				"title": "The programs ship bundled, and the libraries do not",
+				"description": "okfit, okfit-mcp and okfit-lsp are built with the code they run on inside them, so they start from a few files instead of about 1,500; @okfit/cli installs with no dependencies, and the library entries of @okfit/mcp and @okfit/lsp keep their imports.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"deps",
+					"performance",
+					"release"
+				],
+				"path": "decisions/programs-are-bundled.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/refused-link-classes",
+				"type": "Decision",
+				"title": "A refused link is classified by the file's whole real path",
+				"description": "When a write is refused because a link stands at the file or below the root, okfit words the refusal from where the file's whole real path lands (classifyLink), not from where the first refusing link leads, because a link to a directory inside the bundle can hold a nested link that leaves it.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"security"
+				],
+				"path": "decisions/refused-link-classes.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/repository-resources",
+				"type": "Decision",
+				"title": "Repository resources are classified by where they resolve",
+				"description": "A cited resource inside the bundle follows OKF v0.3 §6, one inside the project root is a repository resource okfit may stat, list and ask git about, and one outside the project root is never touched and is reported as resource-outside-project.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/repository-resources.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/repository-scope",
+				"type": "Decision",
+				"title": "Markdown outside the bundles is linted only where the project's config asks",
+				"description": "[markdown] files in the project's own config names Markdown files outside every bundle. okfit lint, its --fix and the language server judge them by the rules that are true of any Markdown file, as files of kind file; without the key nothing changes. lint_text judges a text in hand by the same rules.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"config",
+					"docs",
+					"dx"
+				],
+				"path": "decisions/repository-scope.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/root-index-metadata-is-kept",
+				"type": "Decision",
+				"title": "The root index's metadata is read and kept",
+				"description": "Core reads title, description, license, okf_version and extension keys from the bundle-root index.md (OKF v0.3 §8.1), and sync re-emits the existing frontmatter bytes instead of rewriting the block.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/root-index-metadata-is-kept.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/secrets-through-betterleaks",
+				"type": "Decision",
+				"title": "Betterleaks alone judges secrets, by the project's rules in every bundle",
+				"description": "okfit has no security rules of its own: one check, secret-detected, runs Betterleaks in process over a bundle's files. The project's Betterleaks config scans every bundle, a trusted mounted bundle's own config can only add findings, and a run that could not scan says so.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"security",
+					"config",
+					"architecture"
+				],
+				"path": "decisions/secrets-through-betterleaks.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/server-crash-survival",
+				"type": "Decision",
+				"title": "The language and MCP servers survive a stray crash once serving, and exit on one before",
+				"description": "okfit-lsp and okfit-mcp run under the kit's crash guards with the exitBeforeConnect policy for both uncaught exceptions and unhandled rejections: a stray error before the server is serving exits 1, and once serving it is logged on stderr and the server keeps answering.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"observability"
+				],
+				"path": "decisions/server-crash-survival.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/stale-verify",
+				"type": "Decision",
+				"title": "stale --verify rolls stale_after forward, and plain verify never does",
+				"description": "okfit stale --verify re-attests the chosen stale concepts and moves their stale_after to the attestation instant plus lifecycle.default_stale_after in one all-or-nothing write; verify itself leaves stale_after alone.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"dx"
+				],
+				"path": "decisions/stale-verify.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/superseded-by-is-followed",
+				"type": "Decision",
+				"title": "A deprecated concept's replacement is followed",
+				"description": "superseded_by is a path field, two core lints check it, Graph.replacement walks the chain to the first current concept, and the query layer exposes it as a current filter and a replacement; okfit context does not follow it and the profile declares no field for it.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/superseded-by-is-followed.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/suppressions",
+				"type": "Decision",
+				"title": "A comment in a document suppresses lint findings, never conformance ones, and one that suppresses nothing is reported",
+				"description": "okfit-disable comments, with codes always named, take lint findings of any family out of a file's report. The runner applies them when it puts the report together, so no check knows of them. A comment that suppressed nothing or cannot suppress is a finding, and an override in the config is the way to silence a code for a path or a kind of file.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"config"
+				],
+				"path": "decisions/suppressions.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/sync-command-scope",
+				"type": "Decision",
+				"title": "okfit sync is the one command that regenerates every derived-content family",
+				"description": "okfit sync computes generated.at, index.md, and log.md in one command with three selectable modes, agent-runnable and never touching verified.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/sync-command-scope.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/sync-log-days",
+				"type": "Decision",
+				"title": "okfit sync's log mode appends into the newest logged day and dedupes on its own spellings",
+				"description": "Log mode adds items for every committed concept dated on or after the newest logged date, appending into that day's existing group when no mechanical item already names the concept; --since widens the floor on request.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/sync-log-days.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/sync-staged-stamps",
+				"type": "Decision",
+				"title": "okfit sync --staged stamps the git index with now, the one place a wall-clock stamp is honest",
+				"description": "Inside a pre-commit hook the current instant is the commit's author date to within seconds, so --staged stamps staged concepts with now and their digest; the default sync still never substitutes now.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"dx"
+				],
+				"path": "decisions/sync-staged-stamps.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/test-tiers",
+				"type": "Decision",
+				"title": "Tests run in tiers chosen by file name and three named lists, and e2e children run built siblings",
+				"description": "One environment variable, OKFIT_TEST_TIER, selects the fast, e2e, release or okf run; files leave a tier by each project's include and exclude, the okf tier holds the files that read this repository's own okf/ bundle, the Savvy Web bot's lanes run the fast, e2e and okf tiers on a pull request while the release tier keeps its own workflow, each tier builds only what it reads, and e2e children load @okfit/* siblings from their builds through a resolve hook.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"testing",
+					"ci",
+					"dx"
+				],
+				"path": "decisions/test-tiers.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/tool-kit-ranges",
+				"type": "Decision",
+				"title": "Tool packages pin the kit exactly; libraries keep carets and peers",
+				"description": "@okfit/cli, @okfit/mcp, @okfit/lsp and @okfit/engine write every effect, @effect/* and @effected/* runtime dependency as catalog:effected:exact, so an installed okfit owns the kit it was tested with; @okfit/core and @okfit/profiles stay libraries with caret peers.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"deps",
+					"release"
+				],
+				"path": "decisions/tool-kit-ranges.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/topical-concept-names",
+				"type": "Decision",
+				"title": "Concept files are named for their topic; ids stay paths",
+				"description": "A concept file is named for its stable topic in two to four words and the claim lives in title and description; ids remain bundle-relative paths and okfit mv makes a rename cheap.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"docs",
+					"dx"
+				],
+				"path": "decisions/topical-concept-names.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/uncommitted-provenance",
+				"type": "Decision",
+				"title": "Uncommitted provenance is the caller's to interpret",
+				"description": "Derivation reports an uncommitted body's provenance without ever substituting the current time, leaving the interpretation to the caller.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/uncommitted-provenance.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/unknown-status-is-not-current",
+				"type": "Decision",
+				"title": "An unknown status is not current knowledge",
+				"description": "A status outside draft, stable and deprecated is kept and shown as unknown, never read as stable; every surface excludes it from current knowledge and okfit verify refuses to attest it, except when the same write sets the status.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/unknown-status-is-not-current.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/untracked-resources",
+				"type": "Decision",
+				"title": "A cited file that other checkouts cannot see is a lint, split by whether it is ignored",
+				"description": "validate flags a resource or sources[].resource that exists locally but is gitignored (resource-ignored, error) or not yet tracked (resource-untracked, warn), as an engine lint that --skip-provenance and the language server skip.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/untracked-resources.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/untrusted-checkout-git",
+				"type": "Decision",
+				"title": "Git inside a mounted checkout runs untrusted and acts only on a config it can vouch for",
+				"description": "Every git command okfit runs inside an existing checkout uses the kit's untrusted mode, and a checkout whose local git config holds any key outside an allow-list of what git writes for a clone, submodule or sparse checkout is skipped as local-config; the origin must equal the configured URL, nothing recurses into nested submodules and ext:: and fd:: URLs are refused. okfit bundles submit and okfit bundles settle run the same allow-list first, and add signing config from global and system scope only; settle's one force push is a lease over okfit's own branch. Reads are strict unless the code knows the repository is the consumer's own or a checkout the user keeps themselves (kind path), which are read in the mode's pin form (only includes and core.sshCommand refused); a local address is refused before any clone.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"security",
+					"architecture"
+				],
+				"path": "decisions/untrusted-checkout-git.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/verification-binds-content",
+				"type": "Decision",
+				"title": "A verification is bound to the content it covered",
+				"description": "okfit verify records a digest of the body plus authored frontmatter beside the verified entry, so a later edit is detectable as drift; drift never changes the trust tier, which only the spec's current-event rule moves.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"docs"
+				],
+				"path": "decisions/verification-binds-content.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/vocabulary-growth",
+				"type": "Decision",
+				"title": "The software-project vocabulary grows from what migrations could not express",
+				"description": "Five types (Runbook, Glossary, Limitation, DataModel, Gotcha), three tags (dx, ci, compat), and structured Module and Interface fields were added to the software-project profile because three real migrations had to contort the same kinds of knowledge into the original six types.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"dx"
+				],
+				"path": "decisions/vocabulary-growth.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/vscode-extension-location",
+				"type": "Decision",
+				"title": "The VS Code extension lives at vscode/, not under plugins/ or packages/",
+				"description": "@okfit/vscode-extension lives at the workspace root under vscode/, sibling to packages/* and plugin/, rather than under either directory.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"dx",
+					"release"
+				],
+				"path": "decisions/vscode-extension-location.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/walk-depth-cap",
+				"type": "Decision",
+				"title": "A walk past maxDepth fails typed, never silently truncates",
+				"description": "Bundle.load fails with a typed BundleDepthExceededError when the walk descends past maxDepth, rather than silently truncating the walk at the cap.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "decisions/walk-depth-cap.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "glossary/bundle-set",
+				"type": "Glossary",
+				"title": "Bundle set",
+				"description": "The bundles one okfit config describes, each validated by its own rules; not a workspace.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "glossary/bundle-set.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "glossary/checkout",
+				"type": "Glossary",
+				"title": "Checkout",
+				"description": "A repository present at a local path, however it got there; not a git checkout command and not a working-tree switch.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "glossary/checkout.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "glossary/document-shape",
+				"type": "Glossary",
+				"title": "Document shape",
+				"description": "The sections a concept body of one type holds, declared in config; not the shape of its frontmatter and not a template.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"docs"
+				],
+				"path": "glossary/document-shape.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "glossary/ghost-workspace",
+				"type": "Glossary",
+				"title": "Ghost workspace",
+				"description": "A pnpm workspace member that is real to the tooling but excluded from release, CI and coverage -- committed shell, gitignored working areas.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"dx"
+				],
+				"path": "glossary/ghost-workspace.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "glossary/knowledge-repository",
+				"type": "Glossary",
+				"title": "Knowledge repository",
+				"description": "A repository of bundles and config only, one directory per bundle, that consumers mount; not a code repository's docs directory.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "glossary/knowledge-repository.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "glossary/reference-root",
+				"type": "Glossary",
+				"title": "Reference root",
+				"description": "A name a bundle declares for a repository, and optionally a directory in it, that its concepts refer into as name:path.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "glossary/reference-root.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "glossary/repository-scope",
+				"type": "Glossary",
+				"title": "Repository scope",
+				"description": "The Markdown files outside every bundle that a project's config asks okfit to lint; nothing is in it unless [markdown] files says so.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"config",
+					"docs"
+				],
+				"path": "glossary/repository-scope.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "interfaces/cli-commands",
+				"type": "Interface",
+				"title": "okfit CLI — validate, init, context, verify, query, sync, lint, graph, stale",
+				"description": "The okfit command line's subcommands, their flags, exit codes, and JSON envelopes.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "interfaces/cli-commands.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "unchanged",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "interfaces/integrity-frontmatter",
+				"type": "Interface",
+				"title": "integrity frontmatter family",
+				"description": "The top-level x-okfit-integrity key okfit writes into a concept, its digest format, and how x-okfit-integrity.verified joins to a verified entry.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"docs"
+				],
+				"path": "interfaces/integrity-frontmatter.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "interfaces/okfit-config-schema",
+				"type": "Interface",
+				"title": "okfit config file schema",
+				"description": "The .config/okfit.toml schema, its discovery order, the local override file, the keys that describe a bundle set, and the defaults every key falls back to when unset.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "interfaces/okfit-config-schema.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "unchanged",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "interfaces/okfit-mcp",
+				"type": "Interface",
+				"title": "okfit-mcp — MCP tool and resource contract",
+				"description": "The okfit-mcp server's eight read-only tools, one that writes the safe OKF migration fixes and one that writes the safe lint fixes, each acting on one bundle of the project's set, its three resource kinds, the bundle refusals answered as data and the McpToolError union.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "interfaces/okfit-mcp.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "interfaces/plugin-hooks-contract",
+				"type": "Interface",
+				"title": "Agent plugin hooks contract",
+				"description": "The four agent plugin hooks (SessionStart, PreToolUse, PostToolUse, Stop) and the settle monitor declared in pluginfinity.config.ts and generated per host, the access guard's request, verdict, message and fail-open paths, the Stop reminder's request, verdict and state, the monitor's polling, bounds and lines, their kill switches, and the CLI resolution order.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "interfaces/plugin-hooks-contract.md",
+				"tier": "unverified",
+				"integrity": "drifted",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "interfaces/profile-contract",
+				"type": "Interface",
+				"title": "The profile contract",
+				"description": "What a profile is to okfit, the okfit-profile.toml manifest and its tables, the optional code module and the ProfileApi it receives, the namespaced ids and codes, the contract version, the reserved names, how a profile is loaded and matched, and the findings a refusal makes.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"config"
+				],
+				"path": "interfaces/profile-contract.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "interfaces/telemetry",
+				"type": "Interface",
+				"title": "Telemetry export at the three entry points",
+				"description": "How okfit, okfit-mcp and okfit-lsp export traces, metrics and logs over OTLP when the standard OTEL variables ask, what stays unchanged when they do not, the span naming and attribute rules, when spans are delivered, and the known limits.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"observability"
+				],
+				"path": "interfaces/telemetry.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/betterleaks-sdk-install",
+				"type": "Limitation",
+				"title": "A project that adds the Betterleaks SDK can fail to install with npm ci or Yarn",
+				"description": "@betterleaks/sdk 2.0.3 lists macOS packages that are not on npm, so npm ci (npm 11 and 12) and Yarn fail in a project that adds it; pnpm works. okfit does not install it, so a project without it is not affected.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"security",
+					"deps",
+					"compat"
+				],
+				"path": "limitations/betterleaks-sdk-install.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/cited-code-changes",
+				"type": "Limitation",
+				"title": "Some changes to cited code are seen late or not at all",
+				"description": "okfit compares a cited file with what it was at the last verification, but a cited directory is not compared, a commit in one repository does not check concepts in another, and the editor sees a code edit only at its next check.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "limitations/cited-code-changes.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "unchanged",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/confined-read-race-off-linux",
+				"type": "Limitation",
+				"title": "A confined read can still be redirected on macOS and Windows",
+				"description": "On macOS and Windows a read confined to the bundle root can be redirected outside it by swapping a directory above the file for a link between the check and the open, because the open file's true path is only compared with the root on Linux; verify's read-then-write adds a second race that can splice outside text into a bundle file.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"security"
+				],
+				"path": "limitations/confined-read-race-off-linux.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/guard-grant-unread-spellings",
+				"type": "Limitation",
+				"title": "The guard that keeps agents from granting profile code reads a shell command, not what a script, an alias or an environment file holds",
+				"description": "The PreToolUse grant check denies okfit trust and an OKFIT_TRUSTED_ROOTS assignment it can read in a Bash command; an alias, a script file, a package.json script or Makefile target, a variable that holds the command, set -a, read or printf -v into the variable, tmux send-keys, PROMPT_COMMAND and a Write or Edit that persists the variable are not read, the list is illustrative and not complete, and the check fails open on an error of its own.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"dx",
+					"security"
+				],
+				"path": "limitations/guard-grant-unread-spellings.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/guard-unread-expansions",
+				"type": "Limitation",
+				"title": "The access guard does not read a write target built from an expansion",
+				"description": "A shell write whose target starts with a variable or command substitution ($PWD/…, $d/…, $(…)), or a relative write after a cd through one, is not read by the PreToolUse access guard, so a write into a read-only checkout or bundle through one is allowed.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"dx"
+				],
+				"path": "limitations/guard-unread-expansions.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/guard-unread-host-tools",
+				"type": "Limitation",
+				"title": "The access guard does not read PowerShell or input sent to a running shell",
+				"description": "The PreToolUse access guard reads Write, Edit, MultiEdit, NotebookEdit, Bash, and Copilot's create, edit, bash, apply_patch and str_replace_editor; a PowerShell command, and text Copilot types into a shell that is already running (write_bash, write_powershell), pass unguarded.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"dx",
+					"compat"
+				],
+				"path": "limitations/guard-unread-host-tools.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/lsp-registry-interrupt-windows",
+				"type": "Limitation",
+				"title": "Two narrow interrupt windows in the LSP session registry are documented, not closed",
+				"description": "An interrupt landing in one of two narrow windows inside the session registry's release and install paths either skips a root's dispose or leaks a built handle's scope; both windows need a fiber interrupted between two effects run back to back, and phase 4's final review accepted them as documented edges rather than fixed.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "limitations/lsp-registry-interrupt-windows.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/markdown-rule-patterns",
+				"type": "Limitation",
+				"title": "A regular expression in a markdown rule's settings can hang okfit",
+				"description": "A markdown rule's setting that is a regular expression, or goes into one, runs as written, so a pattern that backtracks without end stops the run; it can come from a mounted bundle's config or from a markdownlint comment in a document.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"security",
+					"performance"
+				],
+				"path": "limitations/markdown-rule-patterns.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/mv-cross-bundle-references",
+				"type": "Limitation",
+				"title": "okfit mv does not follow a relative path into another bundle from frontmatter",
+				"description": "okfit mv rewrites the named references and body links that other writable bundles hold to the moved concept, but a path field that names it by a relative path into a sibling bundle is neither rewritten nor listed.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"dx"
+				],
+				"path": "limitations/mv-cross-bundle-references.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/one-bundle-commands",
+				"type": "Limitation",
+				"title": "Some commands still need one bundle",
+				"description": "An id that several bundles hold (verify <ids>, query get, query neighbors, sync --publication) and a validate --document path that fits several bundles or none ask for --bundle with exit 64; mv moves a concept inside one bundle.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"dx",
+					"architecture"
+				],
+				"path": "limitations/one-bundle-commands.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/secrets-on-macos",
+				"type": "Limitation",
+				"title": "Secrets are not checked on macOS",
+				"description": "@betterleaks/sdk 2.0 has no macOS build, so okfit on a Mac reports that secrets were not checked, and only a run on Linux finds one.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"security",
+					"compat"
+				],
+				"path": "limitations/secrets-on-macos.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "measurements/betterleaks-sdk",
+				"type": "Measurement",
+				"title": "The Betterleaks SDK scans this bundle in about 20 ms after a start of about 260 ms, with no network",
+				"description": "Time, memory, network use and failure behaviour of @betterleaks/sdk 2.0.3 over the 149 files of okf/ on Linux, measured before the secrets check was built.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"performance",
+					"security"
+				],
+				"path": "measurements/betterleaks-sdk.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "fresh",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/ai-plugins",
+				"type": "Module",
+				"title": "AI Plugins",
+				"description": "The pluginfinity source of the okfit agent plugin, built into a Claude Code plugin and a GitHub Copilot plugin that teach agents OKF v0.3 and keep a repository's okf bundle current.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "modules/ai-plugins.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/cli",
+				"type": "Module",
+				"title": "CLI",
+				"description": "The okfit command line -- validate, init, context, verify, query, and sync, built on effect/cli and @effected/cli-kit, with audience flags and interactive prompts.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "modules/cli.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/core",
+				"type": "Module",
+				"title": "Core",
+				"description": "The no-internal-deps base package -- OKF frontmatter schemas, bundle loading, the link graph, derivation, and validation, with no opinions about bundle content.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "modules/core.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/engine",
+				"type": "Module",
+				"title": "Engine",
+				"description": "The shared okfit engine -- platform layer, config discovery, and the validate/verify/sync/init/context programs both the CLI and the MCP server depend on directly.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "modules/engine.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/lsp",
+				"type": "Module",
+				"title": "LSP",
+				"description": "The okfit-lsp language server, publishing engine diagnostics for a discovered bundle over stdio to Claude Code and any LSP client.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"dx"
+				],
+				"path": "modules/lsp.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/mcp",
+				"type": "Module",
+				"title": "MCP",
+				"description": "The okfit-mcp Model Context Protocol server, exposing eight read-only tools, one that writes the safe OKF migration fixes and one that writes the safe lint fixes over the bundles of the project's set, one bundle per call, with the own bundle's concept resources over stdio.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [],
+				"path": "modules/mcp.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/plugin",
+				"type": "Module",
+				"title": "Plugin",
+				"description": "The meta-package a consuming repository installs to get the okfit CLI, okfit-mcp, and okfit-lsp bins on PATH.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [],
+				"path": "modules/plugin.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/pnpm-plugin",
+				"type": "Module",
+				"title": "pnpm Plugin",
+				"description": "The @okfit/pnpm-plugin-okfit config dependency, serving catalog:okfit and catalog:okfit:peers so a consumer pins every okfit package through one plugin version.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"deps",
+					"release"
+				],
+				"path": "modules/pnpm-plugin.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/profiles",
+				"type": "Module",
+				"title": "Profiles",
+				"description": "The opinionated layer over core -- named okfit config profiles plus derivation rules for generated.at and generated.by.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "modules/profiles.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/scratchpad",
+				"type": "Module",
+				"title": "scratchpad",
+				"description": "A committed but never-published pnpm workspace member that lets agents write typed probes fast against the kit's own @okfit packages and the catalog effect prerelease.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"dx",
+					"testing"
+				],
+				"path": "modules/scratchpad.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/vscode-extension",
+				"type": "Module",
+				"title": "VS Code Extension",
+				"description": "The okfit VS Code extension -- a language client for @okfit/lsp plus a concept explorer, Language Status item and commands, publishable to the Marketplace and Open VSX (first release pending).",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"dx",
+					"release"
+				],
+				"path": "modules/vscode-extension.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/workspace",
+				"type": "Module",
+				"title": "Workspace",
+				"description": "The monorepo root -- workspace layout, shared rules, and the build, lint, and release commands every package uses.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "modules/workspace.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "project",
+				"type": "Project",
+				"title": "okfit",
+				"description": "Node.js tooling for the Open Knowledge Format (OKF) v0.3, published under the @okfit npm scope.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "project.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "publications/making-a-pull-request",
+				"type": "Publication",
+				"title": "Contributor guide -- making a pull request",
+				"description": "The docs/01-making-a-pull-request.md contributor guide, rendered from the commit, test-location and import conventions.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"docs"
+				],
+				"path": "publications/making-a-pull-request.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "references/okf-spec",
+				"type": "Reference",
+				"title": "Open Knowledge Format v0.3 specification",
+				"description": "Mirrored pointer to the upstream OKF v0.3 spec this repository targets, the v0.2 text okfit still reads, and the sample bundles vendored as core's conformance fixtures.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [],
+				"path": "references/okf-spec.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "roadmaps/documentation-site",
+				"type": "Roadmap",
+				"title": "A documentation site at okfit.dev",
+				"description": "The in-repo documentation site was removed on 2026-12-19; a new site is to be built from scratch in the separate repository okfit-dev/website, and nothing in this repository builds or deploys it.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"docs",
+					"dx"
+				],
+				"path": "roadmaps/documentation-site.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": true,
+				"staleness": "stale",
+				"bundle": "okf"
+			},
+			{
+				"id": "roadmaps/integration-worlds",
+				"type": "Roadmap",
+				"title": "Integration worlds, from okfit's own repository to a city-guide organization",
+				"description": "The forward work for the end-state-first work model: an okfit-dev/integration repository whose world branches hold a bundle set and the report okfit is expected to produce, run against by okfit-dev/action's integration tests and the plugin evals. World one is okfit's own repository; a far-future world, open-city, exercises plugin loading, shared facets and document-domain rules.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"testing",
+					"ci"
+				],
+				"path": "roadmaps/integration-worlds.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "fresh",
+				"bundle": "okf"
+			},
+			{
+				"id": "roadmaps/lsp-server-and-vscode-extension",
+				"type": "Roadmap",
+				"title": "An @okfit/lsp language server and a VS Code extension over the shared engine",
+				"description": "Seven phases that give agents and editors background diagnostics from the engine that already serves the CLI and MCP: a stdio language server first, registered through the Claude Code plugin, then a VS Code extension, then external-reference checks and an exploratory Effect-native transport.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"dx"
+				],
+				"path": "roadmaps/lsp-server-and-vscode-extension.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": true,
+				"staleness": "stale",
+				"bundle": "okf"
+			},
+			{
+				"id": "roadmaps/multi-bundle-sets",
+				"type": "Roadmap",
+				"title": "Several bundles, mounted bundles and visibility",
+				"description": "The epic that lets okfit work on more than one bundle and on a bundle in another repository: slice 1 (the bundle set, the local config and named references), slice 2 (mounts) and slice 3 (the access guard hook, okfit bundles submit and okfit bundles settle) are built and released; slice 4 (front ends) is four pieces, of which the MCP server is built and released (pull request 584, release 585), the language server is built and released (pull request 588, release 589), the CLI paths and picker are built and released (cli 0.22.0), and the VS Code extension shows every declared bundle (issue 730, not released); the okfit-action repository and code in another repository remain.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"config"
+				],
+				"path": "roadmaps/multi-bundle-sets.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "fresh",
+				"bundle": "okf"
+			},
+			{
+				"id": "runbooks/mount-bundles-in-ci",
+				"type": "Runbook",
+				"title": "Mount bundles in CI",
+				"description": "Give a CI job git access to the repositories whose bundles a project mounts, run okfit bundles mount, then okfit validate; a job without access sees the mounts as unavailable, exits 0 and validates what is present.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"ci",
+					"bundle"
+				],
+				"path": "runbooks/mount-bundles-in-ci.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "runbooks/publish-vscode-extension",
+				"type": "Runbook",
+				"title": "Publish the VS Code extension",
+				"description": "Cut a release of @okfit/vscode-extension and confirm it reaches the Visual Studio Marketplace, Open VSX and the GitHub release.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"release",
+					"ci"
+				],
+				"path": "runbooks/publish-vscode-extension.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "runbooks/review-agents-in-ci",
+				"type": "Runbook",
+				"title": "Run a review agent in CI over mounted bundles",
+				"description": "Choose which bundles a pull request review agent may read, mount only those with a read-only token, take the token away before the agent starts, and have the agent work without a bundle that is not mounted and say so.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"ci",
+					"bundle",
+					"security"
+				],
+				"path": "runbooks/review-agents-in-ci.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "surfaces/contributor-guides",
+				"type": "Surface",
+				"title": "Contributor guides",
+				"description": "Numbered markdown guides in docs/, read in place on the forge, for people changing okfit itself.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"docs"
+				],
+				"path": "surfaces/contributor-guides.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "surfaces/readme-packages",
+				"type": "Surface",
+				"title": "Sub-package READMEs",
+				"description": "A one-page README inside each monorepo package that routes readers to the documentation site.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"docs"
+				],
+				"path": "surfaces/readme-packages.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			},
+			{
+				"id": "surfaces/readme-root",
+				"type": "Surface",
+				"title": "Repository README",
+				"description": "The monorepo root README: a hub that explains the packages and how they relate.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"docs"
+				],
+				"path": "surfaces/readme-root.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "okf"
+			}
+		],
+		"bundles": [
+			{
+				"name": "okf",
+				"path": "okf",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 151,
+				"okf_version": "0.3",
+				"profile": "software-project"
+			}
+		],
+		"config_sources": [
+			{
+				"path": "<project>/.config/okfit.toml",
+				"tier": "project"
+			}
+		]
+	},
+	"stderr": []
+}

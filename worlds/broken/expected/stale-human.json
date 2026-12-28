@@ -1,0 +1,22 @@
+{
+	"command": "okfit stale",
+	"exit": 0,
+	"stdout": [
+		"bundle conformance (conformance)",
+		"bundle provenance (provenance)",
+		"stale-a  2026-06-01T00:00:00.000Z  (211 days past)",
+		"stale-b  2026-07-01T00:00:00.000Z  (181 days past)",
+		"bundle publications (publications)",
+		"bundle shapes (shapes)",
+		"bundle style (style)",
+		"bundle references (references)"
+	],
+	"stderr": [
+		"0 stale concepts of 34 in conformance",
+		"2 stale concepts of 15 in provenance",
+		"0 stale concepts of 7 in publications",
+		"0 stale concepts of 13 in shapes",
+		"0 stale concepts of 2 in style",
+		"0 stale concepts of 2 in references"
+	]
+}

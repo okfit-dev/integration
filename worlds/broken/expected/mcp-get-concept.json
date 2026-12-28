@@ -1,0 +1,50 @@
+{
+	"content": [
+		{
+			"type": "text",
+			"text": "<structuredContent>"
+		}
+	],
+	"structuredContent": {
+		"ok": true,
+		"bundle": "conformance",
+		"project_root": "<project>",
+		"bundle_root": "<project>/conformance",
+		"id": "footnotes",
+		"type": "Note",
+		"title": "Idea",
+		"description": "An idea.",
+		"status": "stable",
+		"raw_status": null,
+		"tags": [],
+		"path": "footnotes.md",
+		"frontmatter": {
+			"type": "Note",
+			"title": "Idea",
+			"description": "An idea.",
+			"status": "stable",
+			"sources": [
+				{
+					"resource": "https://example.com/a",
+					"id": "known"
+				}
+			]
+		},
+		"raw": "---\ntype: Note\ntitle: Idea\ndescription: An idea.\nstatus: stable\nsources:\n  - resource: https://example.com/a\n    id: known\n---\n\n# Idea\n\nA claim.[^known] Another.[^other] A third.[^unwritten]\n\n[^known]: Written.\n\n[^other]: Written, not a source.\n",
+		"links": [],
+		"tier": "unverified",
+		"integrity": "none",
+		"stale": false,
+		"staleness": "unknown",
+		"cited": "none",
+		"cited_changed": [],
+		"drift": null,
+		"replacement": null,
+		"secrets": {
+			"checked": false,
+			"masked": 0,
+			"reason": "the Betterleaks SDK is not installed"
+		}
+	},
+	"isError": false
+}

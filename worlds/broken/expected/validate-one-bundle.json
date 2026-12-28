@@ -1,0 +1,22 @@
+{
+	"command": "okfit validate --bundle shapes",
+	"exit": 0,
+	"stdout": [
+		"glossary-no-title.md warning shape-lead-missing Type \"Glossary\" requires text under the title",
+		"glossary-notes.md:6:1 warning shape-lead-missing Type \"Glossary\" requires text under the title",
+		"glossary-notes.md:8:1 info shape-section-unexpected Type \"Glossary\" does not declare a section \"Notes\"",
+		"runbook-content.md:8:1 warning shape-section-content Section \"Trigger\" is empty",
+		"runbook-content.md:10:1 warning shape-section-content Section \"Steps\" must contain a numbered list",
+		"runbook-content.md:14:1 warning shape-section-content Section \"Observable end state\" must contain at least 2 links (it has 1)",
+		"runbook-draft.md:7:1 warning shape-section-missing Type \"Runbook\" requires a section \"Steps\"",
+		"runbook-duplicate.md:12:1 warning shape-section-duplicate Section \"Trigger\" appears more than once",
+		"runbook-empty-steps.md:12:1 warning shape-section-content Section \"Steps\" is empty and must contain a numbered list",
+		"runbook-missing.md:6:1 warning shape-section-missing Type \"Runbook\" requires a section \"Steps\"",
+		"runbook-no-title.md warning shape-section-missing Type \"Runbook\" requires a section \"Observable end state\"",
+		"runbook-order.md:12:1 info shape-section-order Section \"Trigger\" should come before \"Steps\""
+	],
+	"stderr": [
+		"secrets: not checked (the Betterleaks SDK is not installed)",
+		"0 errors, 10 warnings, 2 info in 13 concepts (shapes)"
+	]
+}

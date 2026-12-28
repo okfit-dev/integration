@@ -1,0 +1,256 @@
+{
+	"content": [
+		{
+			"type": "text",
+			"text": "<structuredContent>"
+		}
+	],
+	"structuredContent": {
+		"ok": true,
+		"bundle": "okf",
+		"project_root": "<project>",
+		"bundle_root": "<project>/okf",
+		"as_of": "2026-12-28T00:00:00.000Z",
+		"items": [
+			{
+				"summary": {
+					"id": "conventions/cli-process-reads",
+					"type": "Convention",
+					"title": "process reads confined to the CLI's boundary files",
+					"description": "Only bin.ts, main.ts, and commands/*.ts read process; every other file under packages/cli/src is pure or Effect-typed.",
+					"status": "stable",
+					"raw_status": null,
+					"tags": [
+						"architecture"
+					],
+					"path": "conventions/cli-process-reads.md",
+					"tier": "unverified",
+					"integrity": "none",
+					"cited": "none",
+					"stale": true,
+					"staleness": "stale"
+				},
+				"stale_after": "2026-12-05T00:00:00.000Z",
+				"days_past": 23
+			},
+			{
+				"summary": {
+					"id": "conventions/commit-rules",
+					"type": "Convention",
+					"title": "Commits are conventional, DCO signed, never on main",
+					"description": "Every commit uses a conventional-commit subject, carries a DCO sign-off trailer, and never lands directly on main.",
+					"status": "stable",
+					"raw_status": null,
+					"tags": [
+						"release"
+					],
+					"path": "conventions/commit-rules.md",
+					"tier": "unverified",
+					"integrity": "none",
+					"cited": "none",
+					"stale": true,
+					"staleness": "stale"
+				},
+				"stale_after": "2026-12-05T00:00:00.000Z",
+				"days_past": 23
+			},
+			{
+				"summary": {
+					"id": "conventions/effect-v4-pinned-version",
+					"type": "Convention",
+					"title": "Effect v4 pinned to catalog:effected",
+					"description": "Every okfit package uses Effect v4 at the version pinned in catalog:effected, served by @effected/pnpm-plugin-effected; node_modules wins over the vendored source on disagreement.",
+					"status": "stable",
+					"raw_status": null,
+					"tags": [
+						"architecture"
+					],
+					"path": "conventions/effect-v4-pinned-version.md",
+					"tier": "unverified",
+					"integrity": "none",
+					"cited": "none",
+					"stale": true,
+					"staleness": "stale"
+				},
+				"stale_after": "2026-12-05T00:00:00.000Z",
+				"days_past": 23
+			},
+			{
+				"summary": {
+					"id": "conventions/private-in-source",
+					"type": "Convention",
+					"title": "Never flip private in a source package.json",
+					"description": "effected package build flips \"private\" in the built manifest; a source package.json never sets \"private\": false itself, and no changeset is written before the initial release.",
+					"status": "stable",
+					"raw_status": null,
+					"tags": [
+						"release"
+					],
+					"path": "conventions/private-in-source.md",
+					"tier": "unverified",
+					"integrity": "none",
+					"cited": "none",
+					"stale": true,
+					"staleness": "stale"
+				},
+				"stale_after": "2026-12-05T00:00:00.000Z",
+				"days_past": 23
+			},
+			{
+				"summary": {
+					"id": "conventions/profiles-process-reads",
+					"type": "Convention",
+					"title": "No process.cwd() or environment reads in profiles",
+					"description": "@okfit/profiles never calls process.cwd() or reads an environment variable; writer and cwd are always explicit arguments.",
+					"status": "stable",
+					"raw_status": null,
+					"tags": [
+						"architecture"
+					],
+					"path": "conventions/profiles-process-reads.md",
+					"tier": "unverified",
+					"integrity": "none",
+					"cited": "none",
+					"stale": true,
+					"staleness": "stale"
+				},
+				"stale_after": "2026-12-05T00:00:00.000Z",
+				"days_past": 23
+			},
+			{
+				"summary": {
+					"id": "conventions/relative-imports-js-extension",
+					"type": "Convention",
+					"title": "Relative imports use .js extensions",
+					"description": "Relative imports end in .js; built-ins use the node: prefix; type-only imports are separate import type statements.",
+					"status": "stable",
+					"raw_status": null,
+					"tags": [],
+					"path": "conventions/relative-imports-js-extension.md",
+					"tier": "unverified",
+					"integrity": "none",
+					"cited": "none",
+					"stale": true,
+					"staleness": "stale"
+				},
+				"stale_after": "2026-12-05T00:00:00.000Z",
+				"days_past": 23
+			},
+			{
+				"summary": {
+					"id": "roadmaps/documentation-site",
+					"type": "Roadmap",
+					"title": "A documentation site at okfit.dev",
+					"description": "The in-repo documentation site was removed on 2026-12-19; a new site is to be built from scratch in the separate repository okfit-dev/website, and nothing in this repository builds or deploys it.",
+					"status": "draft",
+					"raw_status": null,
+					"tags": [
+						"docs",
+						"dx"
+					],
+					"path": "roadmaps/documentation-site.md",
+					"tier": "unverified",
+					"integrity": "none",
+					"cited": "none",
+					"stale": true,
+					"staleness": "stale"
+				},
+				"stale_after": "2026-12-28T00:00:00.000Z",
+				"days_past": 0
+			},
+			{
+				"summary": {
+					"id": "roadmaps/lsp-server-and-vscode-extension",
+					"type": "Roadmap",
+					"title": "An @okfit/lsp language server and a VS Code extension over the shared engine",
+					"description": "Seven phases that give agents and editors background diagnostics from the engine that already serves the CLI and MCP: a stdio language server first, registered through the Claude Code plugin, then a VS Code extension, then external-reference checks and an exploratory Effect-native transport.",
+					"status": "stable",
+					"raw_status": null,
+					"tags": [
+						"architecture",
+						"dx"
+					],
+					"path": "roadmaps/lsp-server-and-vscode-extension.md",
+					"tier": "human-reviewed",
+					"integrity": "current",
+					"cited": "none",
+					"stale": true,
+					"staleness": "stale"
+				},
+				"stale_after": "2026-12-21T00:00:00.000Z",
+				"days_past": 7
+			}
+		],
+		"malformed": [],
+		"drifted": [
+			{
+				"summary": {
+					"id": "decisions/lsp-one-bundle-per-document",
+					"type": "Decision",
+					"title": "The language server serves every present bundle, one bundle per document, chosen by path",
+					"description": "okfit-lsp holds one handle per present bundle of the set and answers a document from the bundle whose root contains its path; the set is resolved on open, save, watched changes, full revalidates and commands, edit revalidates reuse the last reference context, access is enforced by withholding actions and re-checking commands, mounted text is cleaned to a plain line, and a refused checkout is an error finding on its bundle.",
+					"status": "stable",
+					"raw_status": null,
+					"tags": [
+						"architecture",
+						"security"
+					],
+					"path": "decisions/lsp-one-bundle-per-document.md",
+					"tier": "unverified",
+					"integrity": "drifted",
+					"cited": "none",
+					"stale": false,
+					"staleness": "unknown"
+				},
+				"reason": "verified-before-change",
+				"edited_by": "okfit/claude-code",
+				"edited_at": "2026-12-27T19:01:38Z"
+			},
+			{
+				"summary": {
+					"id": "decisions/profiles-body-sha256-detects-real-drift",
+					"type": "Decision",
+					"title": "A body digest inside generated detects real drift, not a rewritten date",
+					"description": "generated.body_sha256, a lowercase hex sha256 of the P-6-normalized body, lets generated-at-drift compare content instead of dates, so a squash or rebase merge no longer looks like drift.",
+					"status": "deprecated",
+					"raw_status": null,
+					"tags": [
+						"architecture"
+					],
+					"path": "decisions/profiles-body-sha256-detects-real-drift.md",
+					"tier": "unverified",
+					"integrity": "drifted",
+					"cited": "none",
+					"stale": false,
+					"staleness": "unknown"
+				},
+				"reason": "verified-before-change",
+				"edited_by": "okfit/claude-code",
+				"edited_at": "2026-12-12T18:52:23Z"
+			},
+			{
+				"summary": {
+					"id": "interfaces/plugin-hooks-contract",
+					"type": "Interface",
+					"title": "Agent plugin hooks contract",
+					"description": "The four agent plugin hooks (SessionStart, PreToolUse, PostToolUse, Stop) and the settle monitor declared in pluginfinity.config.ts and generated per host, the access guard's request, verdict, message and fail-open paths, the Stop reminder's request, verdict and state, the monitor's polling, bounds and lines, their kill switches, and the CLI resolution order.",
+					"status": "stable",
+					"raw_status": null,
+					"tags": [
+						"architecture"
+					],
+					"path": "interfaces/plugin-hooks-contract.md",
+					"tier": "unverified",
+					"integrity": "drifted",
+					"cited": "none",
+					"stale": false,
+					"staleness": "unknown"
+				},
+				"reason": "verified-before-change",
+				"edited_by": "okfit/claude-code",
+				"edited_at": "2026-12-27T18:52:36Z"
+			}
+		]
+	},
+	"isError": false
+}

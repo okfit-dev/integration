@@ -1,0 +1,256 @@
+{
+	"resources": [
+		{
+			"uri": "okf://index",
+			"name": "OKF bundle index",
+			"description": "The project's own bundle's root index.md — the entry point for orienting on it.",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://bundles",
+			"name": "OKF bundles",
+			"description": "The bundles of this project's set, as list_bundles returns them.",
+			"mimeType": "application/json",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/before-change",
+			"name": "before-change",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/broken-a",
+			"name": "broken-a",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/broken-b",
+			"name": "broken-b",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/cites-a",
+			"name": "cites-a",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/cites-b",
+			"name": "cites-b",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/clean",
+			"name": "clean",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/computation",
+			"name": "computation",
+			"description": "Attested",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/deep/inner/x",
+			"name": "deep/inner/x",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/email",
+			"name": "email",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/entry",
+			"name": "entry",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/family",
+			"name": "family",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/footnotes-b",
+			"name": "footnotes-b",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/footnotes",
+			"name": "footnotes",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/gated-a",
+			"name": "gated-a",
+			"description": "Gated",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/gated-b",
+			"name": "gated-b",
+			"description": "Gated",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/legacy",
+			"name": "legacy",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/loose/inner",
+			"name": "loose/inner",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/malformed",
+			"name": "malformed",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/mystery",
+			"name": "mystery",
+			"description": "Mystery",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/no-status-a",
+			"name": "no-status-a",
+			"description": "Note",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/no-status-b",
+			"name": "no-status-b",
+			"description": "Note",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/orphan-a",
+			"name": "orphan-a",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/orphan-b",
+			"name": "orphan-b",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/prefix-a",
+			"name": "prefix-a",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/prefix-b",
+			"name": "prefix-b",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/rtl‮dir/a",
+			"name": "rtl‮dir/a",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/rtl‮dir/b",
+			"name": "rtl‮dir/b",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/strict-a",
+			"name": "strict-a",
+			"description": "Strict",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/strict-b",
+			"name": "strict-b",
+			"description": "Strict",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/unknown-verifier",
+			"name": "unknown-verifier",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/unresolved-a",
+			"name": "unresolved-a",
+			"description": "Note",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/unresolved-b",
+			"name": "unresolved-b",
+			"description": "Note",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/wrapped",
+			"name": "wrapped",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/zero​width",
+			"name": "zero​width",
+			"description": "Idea",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		}
+	]
+}

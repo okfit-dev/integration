@@ -1,0 +1,145 @@
+{
+	"content": [
+		{
+			"type": "text",
+			"text": "<structuredContent>"
+		}
+	],
+	"structuredContent": {
+		"ok": true,
+		"bundle": "okf",
+		"project_root": "<project>",
+		"bundle_root": "<project>/okf",
+		"id": "decisions/profile-contract",
+		"type": "Decision",
+		"title": "A profile is a manifest plus an optional module that gets okfit's runtime as an argument",
+		"description": "Why a profile is split into a TOML manifest and a code module, why the module receives the running okfit's values instead of importing them, why the facts it may read are a frozen list, when the contract version starts to move, why every profile code and check id is namespaced with no bare alias, why one loader serves every profile, and what a profile may not define.",
+		"status": "stable",
+		"raw_status": null,
+		"tags": [
+			"architecture",
+			"config"
+		],
+		"path": "decisions/profile-contract.md",
+		"frontmatter": {
+			"type": "Decision",
+			"title": "A profile is a manifest plus an optional module that gets okfit's runtime as an argument",
+			"description": "Why a profile is split into a TOML manifest and a code module, why the module receives the running okfit's values instead of importing them, why the facts it may read are a frozen list, when the contract version starts to move, why every profile code and check id is namespaced with no bare alias, why one loader serves every profile, and what a profile may not define.",
+			"tags": [
+				"architecture",
+				"config"
+			],
+			"sources": [
+				{
+					"resource": "../../packages/core/src/Profile.ts",
+					"title": "The public contract, the manifest schema, ProfileApi and the helpers."
+				},
+				{
+					"resource": "../../packages/core/src/Facts.ts",
+					"title": "Facts and ProfileFacts, the frozen list a profile's code gets."
+				},
+				{
+					"resource": "https://github.com/okfit-dev/okfit/issues/736",
+					"title": "The question of what ProfileApi promises when core adds a fact."
+				},
+				{
+					"resource": "https://github.com/okfit-dev/okfit/issues/720",
+					"title": "Drift of a page rendered from a concept in another bundle, which the fifteenth fact was added for."
+				},
+				{
+					"resource": "../../packages/engine/src/profiles/load.ts",
+					"title": "The one loader and the check-to-manifest match."
+				},
+				{
+					"resource": "../../packages/engine/__test__/profiles/profileApi.test.ts",
+					"title": "The test that pins the nine members and the fifteen facts."
+				},
+				{
+					"resource": "../../packages/profiles/src/builtin.ts",
+					"title": "BUILTIN_PROFILES, the list the okfit distribution ships."
+				},
+				{
+					"resource": "../interfaces/profile-contract.md",
+					"title": "What the contract is, from a profile author's side."
+				}
+			],
+			"generated": {
+				"by": "okfit/claude-code",
+				"at": "2026-12-27T00:22:19Z"
+			},
+			"status": "stable",
+			"x-okfit-integrity": {
+				"generated": {
+					"body": "46d610ee63a154cd"
+				},
+				"verified": {
+					"by": "human:spencer",
+					"at": "2026-12-27T04:03:24Z",
+					"content": "aaad914b1f345b42"
+				}
+			},
+			"verified": [
+				{
+					"by": "human:spencer",
+					"at": "2026-12-23T07:54:14Z"
+				},
+				{
+					"by": "human:spencer",
+					"at": "2026-12-26T22:57:57Z"
+				},
+				{
+					"by": "human:spencer",
+					"at": "2026-12-27T04:03:24Z"
+				}
+			]
+		},
+		"raw": "---\ntype: Decision\ntitle: A profile is a manifest plus an optional module that gets okfit's runtime as an argument\ndescription: Why a profile is split into a TOML manifest and a code module, why the module receives the running okfit's values instead of importing them, why the facts it may read are a frozen list, when the contract version starts to move, why every profile code and check id is namespaced with no bare alias, why one loader serves every profile, and what a profile may not define.\ntags:\n  - architecture\n  - config\nsources:\n  - resource: ../../packages/core/src/Profile.ts\n    title: The public contract, the manifest schema, ProfileApi and the helpers.\n  - resource: ../../packages/core/src/Facts.ts\n    title: Facts and ProfileFacts, the frozen list a profile's code gets.\n  - resource: https://github.com/okfit-dev/okfit/issues/736\n    title: The question of what ProfileApi promises when core adds a fact.\n  - resource: https://github.com/okfit-dev/okfit/issues/720\n    title: Drift of a page rendered from a concept in another bundle, which the fifteenth fact was added for.\n  - resource: ../../packages/engine/src/profiles/load.ts\n    title: The one loader and the check-to-manifest match.\n  - resource: ../../packages/engine/__test__/profiles/profileApi.test.ts\n    title: The test that pins the nine members and the fifteen facts.\n  - resource: ../../packages/profiles/src/builtin.ts\n    title: BUILTIN_PROFILES, the list the okfit distribution ships.\n  - resource: ../interfaces/profile-contract.md\n    title: What the contract is, from a profile author's side.\ngenerated:\n  by: okfit/claude-code\n  at: 2026-12-27T00:22:19Z\nstatus: stable\nx-okfit-integrity:\n  generated:\n    body: 46d610ee63a154cd\n  verified:\n    by: human:spencer\n    at: 2026-12-27T04:03:24Z\n    content: aaad914b1f345b42\nverified:\n  - by: human:spencer\n    at: 2026-12-23T07:54:14Z\n  - by: human:spencer\n    at: 2026-12-26T22:57:57Z\n  - by: human:spencer\n    at: 2026-12-27T04:03:24Z\n---\n\n# A profile is a manifest plus an optional module that gets okfit's runtime as an argument\n\n## Context\n\nA profile says what a bundle should contain (types, tags, severities, layout) and may add checks. Before the public\ncontract the default profile was a literal inside `@okfit/profiles` that the engine knew by name, and a check could\nnot come from anywhere else. Profiles that live in a repository or ship as packages need a form that okfit can read\nwithout running them, because [who may run profile code](profile-code-trust.md) is the user's choice and a profile\nmust still describe its vocabulary when its code is withheld. The contract itself is\n[the profile contract](../interfaces/profile-contract.md).\n\n## Decision\n\n- **A profile is a TOML manifest and, optionally, a code module.** The manifest is data and everything that must\n  load when code is switched off: definitions, codes, layout and the declarations of its checks. The module only\n  supplies the `run` of each declared check. One TypeScript module exporting everything was rejected: loading a\n  module runs it, so definitions could not load while code is withheld.\n- **The module receives okfit's runtime as an argument and imports only types.** `register(api)` gets `Check`,\n  `Facts`, `Diagnostic`, `DiagnosticRange`, `DiagnosticFix`, `Effect`, `Path` and `Digest` from the running okfit. Peer-importing\n  `@okfit/core` and `effect` was rejected: a globally installed okfit and a repository's own dependencies resolve\n  different copies, and an Effect from another copy cannot be run. The cost is a narrower API for authors. From okfit\n  1.0.0 on, widening `ProfileApi`, like adding a manifest key, is a new contract version, so an older okfit refuses a\n  profile that uses it with `profile-contract-unsupported` and its clear message, not with `manifest-invalid` or `code-failed`; a\n  version-floor key in the manifest was rejected, because the contract major already is the floor.\n- **`ProfileApi` is frozen at the surface it has today, and grows later by additions (Spencer, on issue 736).**\n  `api.Facts` is `ProfileFacts`, the fourteen facts a profile had when the ruling was made and one added since, and not core's whole `Facts`.\n  A new core fact is left out on purpose, so core can add one for its own checks, as it did for document shapes, without\n  promising it to every profile; putting one in the list is a decision of its own. Growing the surface before freezing it\n  was rejected, and so was marking a part of it unstable.\n  - The members are nine: `contract`, `Check`, `Facts`, `Diagnostic`, `DiagnosticRange`, `DiagnosticFix`, `Effect`, `Path` and `Digest`.\n  - The facts are fifteen: `Document`, `LinkTargets`, `SupersededByTarget`, `Bundle`, `Now`, `TypeRules`, `Tags`, `Scaffolds`, `Actors`, `ConfigFile`, `NonConcepts`, `Layout`, `DeclaredVersion`, `Walk` and `ReferencedConcepts`.\n  - `ReferencedConcepts` is the one addition so far (Spencer, on issue 720). A page can be rendered from a concept of another bundle, and only the profile knows what such a page is. The fact gives the bundle, the id and the digest of the body for each named reference that is a concept of a loaded bundle, and nothing else.\n  - Two other ways were rejected. Handing over the whole concept shows a profile the text of other bundles, private ones included, and is hard to take back. A check of the engine's own would have the engine name a profile and its codes.\n  - The limits that come with it are accepted for 1.0.0: a profile's check cannot read git history, the disk, a heading outline, prose or its own settings, and cannot declare a refresh policy. A core check can.\n  - A test pins both lists exactly, by value and by type, and fails when one is added or removed, with this reason as its message.\n- **Contract versions start to increment at okfit 1.0.0, not before (Spencer, 2026-12-21).** Until then contract 1\n  changes in place. The cost is that an older okfit refuses a profile that uses a newer key with `manifest-invalid`,\n  not with the message about versions.\n- **Every code and check id a profile owns is `<namespace>/<name>`, the namespace being `[profile] name`, with no\n  bare alias.** A later core code cannot collide with a published profile's. The five codes the default profile\n  once reported bare (`publication-drift`, `publication-orphan` and the three `project-*`) were renamed to\n  `software-project/...` in a breaking change; their two `[lint]` keys went, and a config that still sets them gets\n  `config-unknown-key` naming the new home. A frozen table that lent the old spellings was rejected as a permanent\n  exception to the rule. Namespaces okfit holds (`core`, `okf`, `okfit`, `markdown` and the others the interface\n  lists, `none` and the bare core lint keys) cannot be a profile's.\n- **One loader serves every profile.** `loadProfile` judges the contract, decodes the manifest, calls `register` and\n  matches the checks it returned to the manifest's declarations; any difference refuses the profile whole. A\n  built-in profile differs only in how its module is obtained: the front end passes a static import, because the CLI\n  is a bundle and a dynamic import of its own dependency by specifier is fragile there. The engine imports neither\n  `@okfit/profiles/software-project` nor `@okfit/profiles/builtin` and names no profile (a boundary test holds it).\n- **A profile defines no facts.** It declares checks that read the facts core publishes. The fact graph is not\n  public and a fact's compute is synchronous and pure; a check that needs a derived value computes it in a memoized\n  check. A check that reads a key the engine does not supply refuses the profile.\n- **The default profile lives in `@okfit/profiles` at two subpaths** (`software-project`, `builtin`) and the library\n  half (provenance, trust, derivation, git history) stays at the root. Provenance (`generated-at-drift`) and trust\n  (`verified-drift`) are okfit's own integrity checks and run under every profile, including none.\n- **A built-in profile is exempt from the code switch, the checkout trust and the grant**: its code is okfit's own,\n  trusted by installing okfit, and switching it off would silently drop the publication and Project findings.\n- **A load failure is a finding, not a stderr line**: `profile-unloadable`, `profile-contract-unsupported` and\n  `profile-code-skipped` are core lint codes about config, on the file that names the profile. An unknown name in\n  the string form of `[bundle] profile` keeps its older warning and defaults, because a new `error` finding would\n  change the exit code of existing configs.\n- **A type's scaffold is the key `scaffold`, not `constructor`**, because a property of that name is `Object` on\n  every plain object: a type with none would read back a function, and every reader would need an own-key guard to\n  be safe. `new` was rejected as a reserved word in a property position.\n\n## Consequences\n\nAn author writes two files. A manifest written for another contract major still decodes, so the refusal names it.\nA profile's module is code that runs with the user's permissions once allowed; this Decision only decides its shape,\nand [the trust Decision](profile-code-trust.md) and [the grant](profile-code-grants.md) decide whether it runs.\nResolution from a path or a package is [its own Decision](profile-resolution.md).\n",
+		"links": [
+			{
+				"to": "interfaces/profile-contract",
+				"kind": "concept",
+				"source": "frontmatter",
+				"field": "sources.resource"
+			},
+			{
+				"to": "decisions/profile-code-trust",
+				"kind": "concept",
+				"source": "body"
+			},
+			{
+				"to": "interfaces/profile-contract",
+				"kind": "concept",
+				"source": "body"
+			},
+			{
+				"to": "decisions/profile-code-trust",
+				"kind": "concept",
+				"source": "body"
+			},
+			{
+				"to": "decisions/profile-code-grants",
+				"kind": "concept",
+				"source": "body"
+			},
+			{
+				"to": "decisions/profile-resolution",
+				"kind": "concept",
+				"source": "body"
+			}
+		],
+		"tier": "human-reviewed",
+		"integrity": "current",
+		"stale": false,
+		"staleness": "unknown",
+		"cited": "not-recorded",
+		"cited_changed": [],
+		"drift": null,
+		"replacement": null,
+		"secrets": {
+			"checked": false,
+			"masked": 0,
+			"reason": "the Betterleaks SDK is not installed"
+		}
+	},
+	"isError": false
+}

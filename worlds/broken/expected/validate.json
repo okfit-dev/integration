@@ -1,0 +1,1667 @@
+{
+	"command": "okfit validate --format json",
+	"exit": 1,
+	"stdout": {
+		"schema": 1,
+		"okfit_version": "<version>",
+		"engine_version": "<version>",
+		"producer": "okfit",
+		"distribution": "<version>",
+		"okf_version": null,
+		"root": "<project>",
+		"profile": null,
+		"bundles": [
+			{
+				"name": "conformance",
+				"path": "conformance",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 34,
+				"okf_version": "0.3",
+				"profile": null,
+				"secrets": {
+					"checked": false,
+					"reason": "the Betterleaks SDK is not installed",
+					"config_path": null
+				}
+			},
+			{
+				"name": "provenance",
+				"path": "provenance",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 15,
+				"okf_version": "0.3",
+				"profile": null,
+				"secrets": {
+					"checked": false,
+					"reason": "the Betterleaks SDK is not installed",
+					"config_path": null
+				}
+			},
+			{
+				"name": "publications",
+				"path": "publications",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 7,
+				"okf_version": "0.3",
+				"profile": "software-project",
+				"secrets": {
+					"checked": false,
+					"reason": "the Betterleaks SDK is not installed",
+					"config_path": null
+				}
+			},
+			{
+				"name": "shapes",
+				"path": "shapes",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 13,
+				"okf_version": "0.3",
+				"profile": null,
+				"secrets": {
+					"checked": false,
+					"reason": "the Betterleaks SDK is not installed",
+					"config_path": null
+				}
+			},
+			{
+				"name": "style",
+				"path": "style",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 2,
+				"okf_version": "0.3",
+				"profile": "software-project",
+				"secrets": {
+					"checked": false,
+					"reason": "the Betterleaks SDK is not installed",
+					"config_path": null
+				}
+			},
+			{
+				"name": "references",
+				"path": "references",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 2,
+				"okf_version": null,
+				"profile": null,
+				"secrets": {
+					"checked": false,
+					"reason": "the Betterleaks SDK is not installed",
+					"config_path": null
+				}
+			}
+		],
+		"config_sources": [
+			{
+				"path": "<project>/okfit.toml",
+				"tier": "project"
+			}
+		],
+		"exit_code": 1,
+		"summary": {
+			"conformance_errors": 0,
+			"lint_errors": 26,
+			"lint_warnings": 67,
+			"lint_info": 19,
+			"profile_errors": 4,
+			"migration_findings": 0,
+			"concepts": 73
+		},
+		"diagnostics": [
+			{
+				"source": "core.lint",
+				"file": "",
+				"code": "actor-email",
+				"severity": "warning",
+				"message": "actors.humans entry \"human:eve@example.com\" contains \"@\"; okfit never stores email addresses; use a human:<id> without the domain",
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "",
+				"code": "config-okf-version-stale",
+				"severity": "warning",
+				"message": "okf_version in <project>/okfit.toml is \"0.2\", but the bundle-root index.md declares \"0.3\"; okfit reads the bundle as \"0.3\" and uses the config value only for a root index that declares none. Set okf_version = \"0.3\" in <project>/okfit.toml, or remove it",
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "",
+				"code": "config-unknown-key",
+				"severity": "warning",
+				"message": "Unknown config key \"mystery_key\"",
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "",
+				"code": "path-hidden-character",
+				"severity": "warning",
+				"message": "The directory name \"rtl<U+202E>dir\" holds a character a reader cannot see, so it can look the same as another name; rename it",
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "",
+				"code": "path-hidden-character",
+				"severity": "warning",
+				"message": "The file name \"zero<U+200B>width.md\" holds a character a reader cannot see, so it can look the same as another name; rename it",
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "",
+				"code": "scaffold-invalid",
+				"severity": "warning",
+				"message": "Cannot make a Unscaffoldable: its template uses {description}, which is no option it takes (it takes: title)",
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "README.md",
+				"code": "frontmatter-missing",
+				"severity": "warning",
+				"message": "no frontmatter, so this file is not a concept and is skipped",
+				"range": {
+					"offset": 0,
+					"length": 0,
+					"line": 0,
+					"character": 0
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "README.md",
+				"code": "hard-wrapped-paragraph",
+				"severity": "info",
+				"message": "The paragraph is hard-wrapped: 1 line break in the source that its reader does not see",
+				"range": {
+					"offset": 10,
+					"length": 33,
+					"line": 2,
+					"character": 0
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "before-change.md",
+				"code": "verified-before-change",
+				"severity": "warning",
+				"message": "Verified by human:ada at 2026-08-01T00:00:00Z, before the last change at 2026-12-28T18:00:00Z; the trust tier is now unverified (OKF 0.3 §5.3); re-run okfit verify",
+				"range": {
+					"offset": 131,
+					"length": 43,
+					"line": 9,
+					"character": 3
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "before-change.md",
+				"code": "verified-drift",
+				"severity": "warning",
+				"message": "verified by human:ada at 2026-08-01T00:00:00Z, but no x-okfit-integrity.verified binding records what was verified; re-run okfit verify",
+				"range": {
+					"offset": 131,
+					"length": 43,
+					"line": 9,
+					"character": 3
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "broken-a.md",
+				"code": "broken-links",
+				"severity": "error",
+				"message": "Link target \"missing.md\" does not exist in the bundle",
+				"range": {
+					"offset": 81,
+					"length": 18,
+					"line": 9,
+					"character": 4
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "broken-a.md",
+				"code": "broken-links",
+				"severity": "error",
+				"message": "Link target \"clean.md#nowhere\" exists but has no heading \"#nowhere\"; its headings: #idea",
+				"range": {
+					"offset": 104,
+					"length": 27,
+					"line": 9,
+					"character": 27
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "broken-b.md",
+				"code": "broken-links",
+				"severity": "error",
+				"message": "Link target \"also-missing.md\" does not exist in the bundle",
+				"range": {
+					"offset": 81,
+					"length": 23,
+					"line": 9,
+					"character": 4
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "cites-a.md",
+				"code": "cited-concept-missing",
+				"severity": "info",
+				"message": "The code span names the concept \"loose/gone\", and the bundle has no file \"loose/gone.md\"",
+				"range": {
+					"offset": 81,
+					"length": 12,
+					"line": 9,
+					"character": 4
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "cites-a.md",
+				"code": "cited-concept-missing",
+				"severity": "info",
+				"message": "The code span names the concept \"deep/inner/gone\", and the bundle has no file \"deep/inner/gone.md\"",
+				"range": {
+					"offset": 98,
+					"length": 20,
+					"line": 9,
+					"character": 21
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "cites-b.md",
+				"code": "cited-concept-missing",
+				"severity": "info",
+				"message": "The code span names the concept \"loose/gone\", and the bundle has no file \"loose/gone.md\"",
+				"range": {
+					"offset": 81,
+					"length": 12,
+					"line": 9,
+					"character": 4
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "computation.md",
+				"code": "computation-missing",
+				"severity": "warning",
+				"message": "This Attested Computation has no computation: it has no Computation section and no computation key, so it is not attestable; add a Computation section with the computation in one fenced block, or set computation to a file",
+				"range": {
+					"offset": 0,
+					"length": 90,
+					"line": 0,
+					"character": 0
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "computation.md",
+				"code": "computation-runtime-missing",
+				"severity": "error",
+				"message": "`runtime` is required on an Attested Computation",
+				"range": {
+					"offset": 0,
+					"length": 90,
+					"line": 0,
+					"character": 0
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "computation.md",
+				"code": "unknown-type",
+				"severity": "error",
+				"message": "Type \"Attested Computation\" is not declared in [types]",
+				"range": {
+					"offset": 10,
+					"length": 20,
+					"line": 1,
+					"character": 6
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "dangling.md",
+				"code": "symlink-escape",
+				"severity": "warning",
+				"message": "symbolic link could not be resolved, so it cannot be shown to stay inside the bundle root; it is not read and not part of the bundle",
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "deep/index.md",
+				"code": "missing-index",
+				"severity": "info",
+				"message": "Directory \"deep\" has no index.md",
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "deep/inner/index.md",
+				"code": "missing-index",
+				"severity": "info",
+				"message": "Directory \"deep/inner\" has no index.md",
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "email.md",
+				"code": "actor-email",
+				"severity": "warning",
+				"message": "Actor \"human:ada@example.com\" contains \"@\"; okfit never stores email addresses; use a human:<id> without the domain",
+				"range": {
+					"offset": 81,
+					"length": 21,
+					"line": 6,
+					"character": 6
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "email.md",
+				"code": "verified-drift",
+				"severity": "warning",
+				"message": "verified by human:bob@example.com at 2026-12-28T18:00:00Z, but no x-okfit-integrity.verified binding records what was verified; re-run okfit verify",
+				"range": {
+					"offset": 143,
+					"length": 55,
+					"line": 9,
+					"character": 3
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "email.md",
+				"code": "actor-email",
+				"severity": "warning",
+				"message": "Actor \"human:bob@example.com\" contains \"@\"; okfit never stores email addresses; use a human:<id> without the domain",
+				"range": {
+					"offset": 148,
+					"length": 21,
+					"line": 9,
+					"character": 8
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "email.md",
+				"code": "verified-actor-unknown",
+				"severity": "warning",
+				"message": "Verifier \"human:bob@example.com\" matches no entry of actors.humans; add it there, or have a listed human re-verify",
+				"range": {
+					"offset": 148,
+					"length": 21,
+					"line": 9,
+					"character": 8
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "entry.md",
+				"code": "entry-ignored",
+				"severity": "warning",
+				"message": "`resource` is required",
+				"range": {
+					"offset": 76,
+					"length": 18,
+					"line": 6,
+					"character": 3
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "family.md",
+				"code": "family-invalid",
+				"severity": "error",
+				"message": "Expected object",
+				"range": {
+					"offset": 83,
+					"length": 4,
+					"line": 5,
+					"character": 19
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "footnotes-b.md",
+				"code": "footnote-undefined",
+				"severity": "warning",
+				"message": "Footnote \"lonely\" is referenced but has no [^lonely]: definition",
+				"range": {
+					"offset": 85,
+					"length": 9,
+					"line": 9,
+					"character": 8
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "footnotes.md",
+				"code": "footnote-source-unknown",
+				"severity": "warning",
+				"message": "Footnote label \"other\" must equal a sources[].id exactly (declared: known)",
+				"range": {
+					"offset": 161,
+					"length": 8,
+					"line": 12,
+					"character": 25
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "footnotes.md",
+				"code": "footnote-source-unknown",
+				"severity": "warning",
+				"message": "Footnote label \"unwritten\" must equal a sources[].id exactly (declared: known)",
+				"range": {
+					"offset": 178,
+					"length": 12,
+					"line": 12,
+					"character": 42
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "footnotes.md",
+				"code": "footnote-undefined",
+				"severity": "warning",
+				"message": "Footnote \"unwritten\" is referenced but has no [^unwritten]: definition",
+				"range": {
+					"offset": 178,
+					"length": 12,
+					"line": 12,
+					"character": 42
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "gated-a.md",
+				"code": "require-verified-unmet",
+				"severity": "error",
+				"message": "Type \"Gated\" requires a verified entry",
+				"range": {
+					"offset": 59,
+					"length": 6,
+					"line": 4,
+					"character": 8
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "gated-b.md",
+				"code": "require-verified-unmet",
+				"severity": "error",
+				"message": "Type \"Gated\" requires a verified entry; status \"bogus\" is not draft, stable or deprecated, so set it first or verify with okfit verify --stable or --draft",
+				"range": {
+					"offset": 59,
+					"length": 5,
+					"line": 4,
+					"character": 8
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "gated-b.md",
+				"code": "value-unknown",
+				"severity": "warning",
+				"message": "expected draft, stable or deprecated",
+				"range": {
+					"offset": 59,
+					"length": 5,
+					"line": 4,
+					"character": 8
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "index.md",
+				"code": "index-metadata-invalid",
+				"severity": "warning",
+				"message": "title must be a string",
+				"range": {
+					"offset": 30,
+					"length": 1,
+					"line": 2,
+					"character": 7
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "leak.md",
+				"code": "symlink-escape",
+				"severity": "warning",
+				"message": "symbolic link resolves outside the bundle root; it is not read and not part of the bundle",
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "legacy.md",
+				"code": "legacy-timestamp",
+				"severity": "warning",
+				"message": "legacy `timestamp` used as `generated.at`",
+				"range": {
+					"offset": 75,
+					"length": 20,
+					"line": 5,
+					"character": 11
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "log.md",
+				"code": "log-frontmatter",
+				"severity": "warning",
+				"message": "log.md carries frontmatter; the spec defines none",
+				"range": {
+					"offset": 0,
+					"length": 18,
+					"line": 0,
+					"character": 0
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "loose/index.md",
+				"code": "missing-index",
+				"severity": "info",
+				"message": "Directory \"loose\" has no index.md",
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "malformed.md",
+				"code": "value-malformed",
+				"severity": "warning",
+				"message": "expected a string",
+				"range": {
+					"offset": 83,
+					"length": 1,
+					"line": 7,
+					"character": 4
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "mystery.md",
+				"code": "unknown-type",
+				"severity": "error",
+				"message": "Type \"Mystery\" is not declared in [types]",
+				"range": {
+					"offset": 10,
+					"length": 7,
+					"line": 1,
+					"character": 6
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "no-status-a.md",
+				"code": "status-missing",
+				"severity": "info",
+				"message": "Concept has no status and no verified entry, so it reads as stable; set status: draft or stable explicitly",
+				"range": {
+					"offset": 0,
+					"length": 51,
+					"line": 0,
+					"character": 0
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "no-status-b.md",
+				"code": "status-missing",
+				"severity": "info",
+				"message": "Concept has no status and no verified entry, so it reads as stable; set status: draft or stable explicitly",
+				"range": {
+					"offset": 0,
+					"length": 51,
+					"line": 0,
+					"character": 0
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "nofront.md",
+				"code": "frontmatter-missing",
+				"severity": "warning",
+				"message": "no frontmatter, so this file is not a concept and is skipped",
+				"range": {
+					"offset": 0,
+					"length": 0,
+					"line": 0,
+					"character": 0
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "nofront.md",
+				"code": "non-concept-unlisted",
+				"severity": "warning",
+				"message": "nofront.md is not a concept (no frontmatter) and matches no [bundle] non_concepts glob (README.md); add frontmatter with a type, move it out of the bundle, or list it in non_concepts",
+				"range": {
+					"offset": 0,
+					"length": 0,
+					"line": 0,
+					"character": 0
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "notype.md",
+				"code": "non-concept-unlisted",
+				"severity": "warning",
+				"message": "notype.md is not a concept (no type) and matches no [bundle] non_concepts glob (README.md); add frontmatter with a type, move it out of the bundle, or list it in non_concepts",
+				"range": {
+					"offset": 0,
+					"length": 22,
+					"line": 0,
+					"character": 0
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "notype.md",
+				"code": "type-missing",
+				"severity": "warning",
+				"message": "`type` must be a non-empty string",
+				"range": {
+					"offset": 0,
+					"length": 22,
+					"line": 0,
+					"character": 0
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "orphan-a.md",
+				"code": "superseded-by-orphan",
+				"severity": "warning",
+				"message": "superseded_by is set but status is not deprecated; it has a meaning only with status: deprecated",
+				"range": {
+					"offset": 79,
+					"length": 8,
+					"line": 5,
+					"character": 15
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "orphan-b.md",
+				"code": "superseded-by-orphan",
+				"severity": "warning",
+				"message": "superseded_by is set but status is not deprecated; it has a meaning only with status: deprecated",
+				"range": {
+					"offset": 79,
+					"length": 8,
+					"line": 5,
+					"character": 15
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "prefix-a.md",
+				"code": "actor-prefix-unknown",
+				"severity": "warning",
+				"message": "Actor \"bot:ci\" uses an unknown prefix; expected human:<id>, team:<id>, process:<id>, or <producer>/<version>",
+				"range": {
+					"offset": 81,
+					"length": 6,
+					"line": 6,
+					"character": 6
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "prefix-b.md",
+				"code": "actor-prefix-unknown",
+				"severity": "warning",
+				"message": "Actor \"robot:r2\" uses an unknown prefix; expected human:<id>, team:<id>, process:<id>, or <producer>/<version>",
+				"range": {
+					"offset": 81,
+					"length": 8,
+					"line": 6,
+					"character": 6
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "rtl‮dir/index.md",
+				"code": "missing-index",
+				"severity": "info",
+				"message": "Directory \"rtl<U+202E>dir\" has no index.md",
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "strict-a.md",
+				"code": "required-key-missing",
+				"severity": "error",
+				"message": "Required key \"owner\" is missing",
+				"range": {
+					"offset": 0,
+					"length": 84,
+					"line": 0,
+					"character": 0
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "strict-a.md",
+				"code": "field-value-unknown",
+				"severity": "error",
+				"message": "Value \"gamma\" for \"kind\" is not one of: alpha, beta",
+				"range": {
+					"offset": 75,
+					"length": 5,
+					"line": 5,
+					"character": 6
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "strict-b.md",
+				"code": "required-key-missing",
+				"severity": "error",
+				"message": "Required key \"owner\" is empty",
+				"range": {
+					"offset": 76,
+					"length": 2,
+					"line": 5,
+					"character": 7
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "strict-b.md",
+				"code": "field-value-unknown",
+				"severity": "error",
+				"message": "Value \"delta\" for \"kind\" is not one of: alpha, beta",
+				"range": {
+					"offset": 85,
+					"length": 5,
+					"line": 6,
+					"character": 6
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "unknown-verifier.md",
+				"code": "verified-drift",
+				"severity": "warning",
+				"message": "verified by human:bob at 2026-12-28T18:00:00Z, but no x-okfit-integrity.verified binding records what was verified; re-run okfit verify",
+				"range": {
+					"offset": 131,
+					"length": 43,
+					"line": 9,
+					"character": 3
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "unknown-verifier.md",
+				"code": "verified-actor-unknown",
+				"severity": "warning",
+				"message": "Verifier \"human:bob\" matches no entry of actors.humans; add it there, or have a listed human re-verify",
+				"range": {
+					"offset": 136,
+					"length": 9,
+					"line": 9,
+					"character": 8
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "unresolved-a.md",
+				"code": "superseded-by-unresolved",
+				"severity": "warning",
+				"message": "superseded_by \"README.md\" resolves to a file that is not a concept, not a replacement concept",
+				"range": {
+					"offset": 82,
+					"length": 9,
+					"line": 5,
+					"character": 15
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "unresolved-b.md",
+				"code": "superseded-by-unresolved",
+				"severity": "warning",
+				"message": "superseded_by \"unresolved-b.md\" resolves to the concept itself, not a replacement concept",
+				"range": {
+					"offset": 82,
+					"length": 15,
+					"line": 5,
+					"character": 15
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "wrapped.md",
+				"code": "hard-wrapped-paragraph",
+				"severity": "info",
+				"message": "The paragraph is hard-wrapped: 1 line break in the source that its reader does not see",
+				"range": {
+					"offset": 77,
+					"length": 29,
+					"line": 9,
+					"character": 0
+				},
+				"bundle": "conformance"
+			},
+			{
+				"source": "core.lint",
+				"file": "body-drift.md",
+				"code": "generated-at-drift",
+				"severity": "error",
+				"message": "the body has changed since generated.at was last stamped: x-okfit-integrity.generated.body is 0123456789abcdef, the current body hashes to 7e0520d217cc5e1b",
+				"range": {
+					"offset": 96,
+					"length": 20,
+					"line": 7,
+					"character": 6
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "future-a.md",
+				"code": "generated-at-drift",
+				"severity": "error",
+				"message": "generated.at is 2027-03-01T00:00:00Z; the last body change was 2026-12-28T18:00:00Z (256e51d)",
+				"range": {
+					"offset": 96,
+					"length": 20,
+					"line": 7,
+					"character": 6
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "future-a.md",
+				"code": "generated-at-future",
+				"severity": "warning",
+				"message": "generated.at 2027-03-01T00:00:00Z is more than 5 minutes later than now (2026-12-29T00:00:00Z), so no verification can count yet (OKF 0.3 §5.3) and okfit verify refuses this concept; run okfit sync, which re-stamps it to now (commit any edits to it first)",
+				"range": {
+					"offset": 96,
+					"length": 20,
+					"line": 7,
+					"character": 6
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "future-b.md",
+				"code": "generated-at-drift",
+				"severity": "error",
+				"message": "generated.at is 2027-03-02T00:00:00Z; the last body change was 2026-12-28T18:00:00Z (256e51d)",
+				"range": {
+					"offset": 96,
+					"length": 20,
+					"line": 7,
+					"character": 6
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "future-b.md",
+				"code": "generated-at-future",
+				"severity": "warning",
+				"message": "generated.at 2027-03-02T00:00:00Z is more than 5 minutes later than now (2026-12-29T00:00:00Z), so no verification can count yet (OKF 0.3 §5.3) and okfit verify refuses this concept; run okfit sync, which re-stamps it to now (commit any edits to it first)",
+				"range": {
+					"offset": 96,
+					"length": 20,
+					"line": 7,
+					"character": 6
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "git-drift-a.md",
+				"code": "generated-at-drift",
+				"severity": "error",
+				"message": "generated.at is 2020-01-01T00:00:00Z; the last body change was 2026-12-28T18:00:00Z (256e51d)",
+				"range": {
+					"offset": 96,
+					"length": 20,
+					"line": 7,
+					"character": 6
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "git-drift-b.md",
+				"code": "generated-at-drift",
+				"severity": "error",
+				"message": "generated.at is 2020-02-02T00:00:00Z; the last body change was 2026-12-28T18:00:00Z (256e51d)",
+				"range": {
+					"offset": 96,
+					"length": 20,
+					"line": 7,
+					"character": 6
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "missing-generated-a.md",
+				"code": "generated-missing",
+				"severity": "warning",
+				"message": "Concept has no generated block; okfit sync will create it from actors.agent (claude/4) once the body is committed, or set generated.by by hand",
+				"range": {
+					"offset": 0,
+					"length": 67,
+					"line": 0,
+					"character": 0
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "missing-generated-b.md",
+				"code": "entry-ignored",
+				"severity": "warning",
+				"message": "`by` is required",
+				"range": {
+					"offset": 77,
+					"length": 24,
+					"line": 6,
+					"character": 2
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "missing-generated-b.md",
+				"code": "generated-missing",
+				"severity": "warning",
+				"message": "Concept's generated block has no readable generated.by, so it reads as absent (OKF 0.3 §5.2), and okfit sync cannot fill in a block that is written; set generated.by by hand",
+				"range": {
+					"offset": 77,
+					"length": 24,
+					"line": 6,
+					"character": 2
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "resources-a.md",
+				"code": "broken-links",
+				"severity": "warning",
+				"message": "Link target \"gone.txt\" does not exist in the bundle",
+				"range": {
+					"offset": 127,
+					"length": 8,
+					"line": 8,
+					"character": 10
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "resources-a.md",
+				"code": "source-resource-missing",
+				"severity": "error",
+				"message": "Resource \"gone.txt\" does not exist relative to resources-a.md",
+				"range": {
+					"offset": 127,
+					"length": 8,
+					"line": 8,
+					"character": 10
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "resources-a.md",
+				"code": "resource-outside-project",
+				"severity": "info",
+				"message": "Resource \"../outside.txt\" resolves outside the project root; okfit does not read it",
+				"range": {
+					"offset": 159,
+					"length": 14,
+					"line": 10,
+					"character": 14
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "resources-a.md",
+				"code": "source-resource-missing",
+				"severity": "error",
+				"message": "Resource \"ignored.txt\" does not exist relative to resources-a.md",
+				"range": {
+					"offset": 188,
+					"length": 11,
+					"line": 11,
+					"character": 14
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "resources-a.md",
+				"code": "source-resource-missing",
+				"severity": "error",
+				"message": "Resource \"untracked.txt\" does not exist relative to resources-a.md",
+				"range": {
+					"offset": 214,
+					"length": 13,
+					"line": 12,
+					"character": 14
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "resources-b.md",
+				"code": "broken-links",
+				"severity": "warning",
+				"message": "Link target \"gone-too.txt\" does not exist in the bundle",
+				"range": {
+					"offset": 127,
+					"length": 12,
+					"line": 8,
+					"character": 10
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "resources-b.md",
+				"code": "source-resource-missing",
+				"severity": "error",
+				"message": "Resource \"gone-too.txt\" does not exist relative to resources-b.md",
+				"range": {
+					"offset": 127,
+					"length": 12,
+					"line": 8,
+					"character": 10
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "resources-b.md",
+				"code": "resource-outside-project",
+				"severity": "info",
+				"message": "Resource \"../outside-too.txt\" resolves outside the project root; okfit does not read it",
+				"range": {
+					"offset": 163,
+					"length": 18,
+					"line": 10,
+					"character": 14
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "resources-b.md",
+				"code": "source-resource-missing",
+				"severity": "error",
+				"message": "Resource \"ignored.txt\" does not exist relative to resources-b.md",
+				"range": {
+					"offset": 196,
+					"length": 11,
+					"line": 11,
+					"character": 14
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "resources-b.md",
+				"code": "source-resource-missing",
+				"severity": "error",
+				"message": "Resource \"untracked.txt\" does not exist relative to resources-b.md",
+				"range": {
+					"offset": 222,
+					"length": 13,
+					"line": 12,
+					"character": 14
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "stale-a.md",
+				"code": "stale",
+				"severity": "info",
+				"message": "Concept is stale since 2026-06-01T00:00:00.000Z",
+				"range": {
+					"offset": 130,
+					"length": 20,
+					"line": 8,
+					"character": 13
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "stale-b.md",
+				"code": "stale",
+				"severity": "info",
+				"message": "Concept is stale since 2026-07-01T00:00:00.000Z",
+				"range": {
+					"offset": 130,
+					"length": 20,
+					"line": 8,
+					"character": 13
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "surface-a.md",
+				"code": "broken-links",
+				"severity": "warning",
+				"message": "Link target \"src/**/*.ts\" does not exist in the bundle",
+				"range": {
+					"offset": 135,
+					"length": 11,
+					"line": 8,
+					"character": 10
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "surface-a.md",
+				"code": "surface-unmatched",
+				"severity": "error",
+				"message": "Surface resource \"src/**/*.ts\" matches nothing under src",
+				"range": {
+					"offset": 135,
+					"length": 11,
+					"line": 8,
+					"character": 10
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "surface-b.md",
+				"code": "broken-links",
+				"severity": "warning",
+				"message": "Link target \"docs/**/*.md\" does not exist in the bundle",
+				"range": {
+					"offset": 135,
+					"length": 12,
+					"line": 8,
+					"character": 10
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "surface-b.md",
+				"code": "surface-unmatched",
+				"severity": "error",
+				"message": "Surface resource \"docs/**/*.md\" matches nothing under docs",
+				"range": {
+					"offset": 135,
+					"length": 12,
+					"line": 8,
+					"character": 10
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "unbound-a.md",
+				"code": "verified-drift",
+				"severity": "warning",
+				"message": "verified by human:ada at 2026-12-28T18:00:00Z, but no x-okfit-integrity.verified binding records what was verified; re-run okfit verify",
+				"range": {
+					"offset": 130,
+					"length": 43,
+					"line": 9,
+					"character": 3
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "unbound-b.md",
+				"code": "verified-drift",
+				"severity": "warning",
+				"message": "verified by human:ada at 2026-12-28T18:00:00Z, but no x-okfit-integrity.verified binding records what was verified; re-run okfit verify",
+				"range": {
+					"offset": 130,
+					"length": 43,
+					"line": 9,
+					"character": 3
+				},
+				"bundle": "provenance"
+			},
+			{
+				"source": "core.lint",
+				"file": "PAGE.md",
+				"code": "frontmatter-missing",
+				"severity": "warning",
+				"message": "no frontmatter, so this file is not a concept and is skipped",
+				"range": {
+					"offset": 0,
+					"length": 0,
+					"line": 0,
+					"character": 0
+				},
+				"bundle": "publications"
+			},
+			{
+				"source": "core.lint",
+				"file": "PAGE.md",
+				"code": "non-concept-unlisted",
+				"severity": "warning",
+				"message": "PAGE.md is not a concept (no frontmatter) and matches no [bundle] non_concepts glob (**/README.md, **/AGENTS.md, **/CONTRIBUTING.md, **/SKILL.md); add frontmatter with a type, move it out of the bundle, or list it in non_concepts",
+				"range": {
+					"offset": 0,
+					"length": 0,
+					"line": 0,
+					"character": 0
+				},
+				"bundle": "publications"
+			},
+			{
+				"source": "profile",
+				"file": "publications/drift.md",
+				"code": "software-project/publication-drift",
+				"severity": "info",
+				"message": "Rendered page ../PAGE.md is stale against: conventions/a (changed), conventions/b (never stamped); re-render it, then run okfit sync --publication publications/drift",
+				"range": {
+					"offset": 163,
+					"length": 84,
+					"line": 8,
+					"character": 2
+				},
+				"bundle": "publications"
+			},
+			{
+				"source": "profile",
+				"file": "publications/orphan-a.md",
+				"code": "software-project/publication-orphan",
+				"severity": "error",
+				"message": "x-okfit-surface \"../surfaces/gone.md\" does not resolve to a concept in the bundle",
+				"range": {
+					"offset": 122,
+					"length": 19,
+					"line": 6,
+					"character": 17
+				},
+				"bundle": "publications"
+			},
+			{
+				"source": "profile",
+				"file": "publications/orphan-a.md",
+				"code": "software-project/publication-orphan",
+				"severity": "error",
+				"message": "x-okfit-renders[0].path \"../conventions/nowhere.md\" does not resolve to a concept in the bundle",
+				"range": {
+					"offset": 169,
+					"length": 25,
+					"line": 8,
+					"character": 10
+				},
+				"bundle": "publications"
+			},
+			{
+				"source": "profile",
+				"file": "publications/orphan-b.md",
+				"code": "software-project/publication-orphan",
+				"severity": "error",
+				"message": "x-okfit-surface \"../conventions/a.md\" resolves to a concept of type \"Convention\", not Surface",
+				"range": {
+					"offset": 122,
+					"length": 19,
+					"line": 6,
+					"character": 17
+				},
+				"bundle": "publications"
+			},
+			{
+				"source": "profile",
+				"file": "publications/orphan-b.md",
+				"code": "software-project/publication-orphan",
+				"severity": "error",
+				"message": "x-okfit-renders must be a list of { path, body } entries",
+				"range": {
+					"offset": 159,
+					"length": 7,
+					"line": 7,
+					"character": 17
+				},
+				"bundle": "publications"
+			},
+			{
+				"source": "core.lint",
+				"file": "idea-a.md",
+				"code": "reference-not-mounted",
+				"severity": "warning",
+				"message": "Reference \"kit:src/a.ts\" was not checked: \"kit\" (github.com/x/kit) is not present here",
+				"range": {
+					"offset": 87,
+					"length": 12,
+					"line": 6,
+					"character": 14
+				},
+				"bundle": "references"
+			},
+			{
+				"source": "core.lint",
+				"file": "idea-a.md",
+				"code": "reference-undeclared",
+				"severity": "warning",
+				"message": "Reference \"nope:file.md\" names \"nope\", which is not declared under [references]; declare it or write the value as a plain path",
+				"range": {
+					"offset": 114,
+					"length": 12,
+					"line": 7,
+					"character": 14
+				},
+				"bundle": "references"
+			},
+			{
+				"source": "core.lint",
+				"file": "idea-b.md",
+				"code": "reference-not-mounted",
+				"severity": "warning",
+				"message": "Reference \"kit:src/b.ts\" was not checked: \"kit\" (github.com/x/kit) is not present here",
+				"range": {
+					"offset": 87,
+					"length": 12,
+					"line": 6,
+					"character": 14
+				},
+				"bundle": "references"
+			},
+			{
+				"source": "core.lint",
+				"file": "idea-b.md",
+				"code": "reference-undeclared",
+				"severity": "warning",
+				"message": "Reference \"nope:other.md\" names \"nope\", which is not declared under [references]; declare it or write the value as a plain path",
+				"range": {
+					"offset": 114,
+					"length": 13,
+					"line": 7,
+					"character": 14
+				},
+				"bundle": "references"
+			},
+			{
+				"source": "core.lint",
+				"file": "glossary-no-title.md",
+				"code": "shape-lead-missing",
+				"severity": "warning",
+				"message": "Type \"Glossary\" requires text under the title",
+				"bundle": "shapes"
+			},
+			{
+				"source": "core.lint",
+				"file": "glossary-notes.md",
+				"code": "shape-lead-missing",
+				"severity": "warning",
+				"message": "Type \"Glossary\" requires text under the title",
+				"range": {
+					"offset": 40,
+					"length": 16,
+					"line": 5,
+					"character": 0
+				},
+				"bundle": "shapes"
+			},
+			{
+				"source": "core.lint",
+				"file": "glossary-notes.md",
+				"code": "shape-section-unexpected",
+				"severity": "info",
+				"message": "Type \"Glossary\" does not declare a section \"Notes\"",
+				"range": {
+					"offset": 58,
+					"length": 8,
+					"line": 7,
+					"character": 0
+				},
+				"bundle": "shapes"
+			},
+			{
+				"source": "core.lint",
+				"file": "runbook-content.md",
+				"code": "shape-section-content",
+				"severity": "warning",
+				"message": "Section \"Trigger\" is empty",
+				"range": {
+					"offset": 57,
+					"length": 10,
+					"line": 7,
+					"character": 0
+				},
+				"bundle": "shapes"
+			},
+			{
+				"source": "core.lint",
+				"file": "runbook-content.md",
+				"code": "shape-section-content",
+				"severity": "warning",
+				"message": "Section \"Steps\" must contain a numbered list",
+				"range": {
+					"offset": 69,
+					"length": 8,
+					"line": 9,
+					"character": 0
+				},
+				"bundle": "shapes"
+			},
+			{
+				"source": "core.lint",
+				"file": "runbook-content.md",
+				"code": "shape-section-content",
+				"severity": "warning",
+				"message": "Section \"Observable end state\" must contain at least 2 links (it has 1)",
+				"range": {
+					"offset": 95,
+					"length": 23,
+					"line": 13,
+					"character": 0
+				},
+				"bundle": "shapes"
+			},
+			{
+				"source": "core.lint",
+				"file": "runbook-draft.md",
+				"code": "shape-section-missing",
+				"severity": "warning",
+				"message": "Type \"Runbook\" requires a section \"Steps\"",
+				"range": {
+					"offset": 52,
+					"length": 15,
+					"line": 6,
+					"character": 0
+				},
+				"bundle": "shapes"
+			},
+			{
+				"source": "core.lint",
+				"file": "runbook-duplicate.md",
+				"code": "shape-section-duplicate",
+				"severity": "warning",
+				"message": "Section \"Trigger\" appears more than once",
+				"range": {
+					"offset": 91,
+					"length": 10,
+					"line": 11,
+					"character": 0
+				},
+				"bundle": "shapes"
+			},
+			{
+				"source": "core.lint",
+				"file": "runbook-empty-steps.md",
+				"code": "shape-section-content",
+				"severity": "warning",
+				"message": "Section \"Steps\" is empty and must contain a numbered list",
+				"range": {
+					"offset": 93,
+					"length": 8,
+					"line": 11,
+					"character": 0
+				},
+				"bundle": "shapes"
+			},
+			{
+				"source": "core.lint",
+				"file": "runbook-missing.md",
+				"code": "shape-section-missing",
+				"severity": "warning",
+				"message": "Type \"Runbook\" requires a section \"Steps\"",
+				"range": {
+					"offset": 38,
+					"length": 17,
+					"line": 5,
+					"character": 0
+				},
+				"bundle": "shapes"
+			},
+			{
+				"source": "core.lint",
+				"file": "runbook-no-title.md",
+				"code": "shape-section-missing",
+				"severity": "warning",
+				"message": "Type \"Runbook\" requires a section \"Observable end state\"",
+				"bundle": "shapes"
+			},
+			{
+				"source": "core.lint",
+				"file": "runbook-order.md",
+				"code": "shape-section-order",
+				"severity": "info",
+				"message": "Section \"Trigger\" should come before \"Steps\"",
+				"range": {
+					"offset": 76,
+					"length": 10,
+					"line": 11,
+					"character": 0
+				},
+				"bundle": "shapes"
+			},
+			{
+				"source": "core.lint",
+				"file": "a.md",
+				"code": "style-sentence-length",
+				"severity": "info",
+				"message": "Sentence has 50 words; the limit is 40",
+				"range": {
+					"offset": 80,
+					"length": 224,
+					"line": 9,
+					"character": 0
+				},
+				"bundle": "style"
+			},
+			{
+				"source": "core.lint",
+				"file": "a.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"in order to\": write \"to\"",
+				"range": {
+					"offset": 312,
+					"length": 11,
+					"line": 9,
+					"character": 232
+				},
+				"bundle": "style"
+			},
+			{
+				"source": "core.lint",
+				"file": "a.md",
+				"code": "shape-section-words",
+				"severity": "warning",
+				"message": "Section \"Why\" holds 2 words; its shape asks for at least 5",
+				"range": {
+					"offset": 351,
+					"length": 6,
+					"line": 12,
+					"character": 0
+				},
+				"bundle": "style"
+			}
+		]
+	},
+	"stderr": [
+		"secrets: not checked (the Betterleaks SDK is not installed)"
+	]
+}

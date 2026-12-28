@@ -1,0 +1,156 @@
+{
+	"command": "okfit query get decisions/profile-contract --format json",
+	"exit": 0,
+	"stdout": {
+		"schema": 1,
+		"okfit_version": "<version>",
+		"engine_version": "<version>",
+		"distribution": "<version>",
+		"concept": {
+			"id": "decisions/profile-contract",
+			"type": "Decision",
+			"title": "A profile is a manifest plus an optional module that gets okfit's runtime as an argument",
+			"description": "Why a profile is split into a TOML manifest and a code module, why the module receives the running okfit's values instead of importing them, why the facts it may read are a frozen list, when the contract version starts to move, why every profile code and check id is namespaced with no bare alias, why one loader serves every profile, and what a profile may not define.",
+			"status": "stable",
+			"raw_status": null,
+			"tags": [
+				"architecture",
+				"config"
+			],
+			"path": "decisions/profile-contract.md",
+			"tier": "human-reviewed",
+			"integrity": "current",
+			"cited": "not-recorded",
+			"stale": false,
+			"staleness": "unknown",
+			"bundle": "okf",
+			"drift": null,
+			"cited_changed": [],
+			"replacement": null,
+			"frontmatter": {
+				"type": "Decision",
+				"title": "A profile is a manifest plus an optional module that gets okfit's runtime as an argument",
+				"description": "Why a profile is split into a TOML manifest and a code module, why the module receives the running okfit's values instead of importing them, why the facts it may read are a frozen list, when the contract version starts to move, why every profile code and check id is namespaced with no bare alias, why one loader serves every profile, and what a profile may not define.",
+				"tags": [
+					"architecture",
+					"config"
+				],
+				"sources": [
+					{
+						"resource": "../../packages/core/src/Profile.ts",
+						"title": "The public contract, the manifest schema, ProfileApi and the helpers."
+					},
+					{
+						"resource": "../../packages/core/src/Facts.ts",
+						"title": "Facts and ProfileFacts, the frozen list a profile's code gets."
+					},
+					{
+						"resource": "https://github.com/okfit-dev/okfit/issues/736",
+						"title": "The question of what ProfileApi promises when core adds a fact."
+					},
+					{
+						"resource": "https://github.com/okfit-dev/okfit/issues/720",
+						"title": "Drift of a page rendered from a concept in another bundle, which the fifteenth fact was added for."
+					},
+					{
+						"resource": "../../packages/engine/src/profiles/load.ts",
+						"title": "The one loader and the check-to-manifest match."
+					},
+					{
+						"resource": "../../packages/engine/__test__/profiles/profileApi.test.ts",
+						"title": "The test that pins the nine members and the fifteen facts."
+					},
+					{
+						"resource": "../../packages/profiles/src/builtin.ts",
+						"title": "BUILTIN_PROFILES, the list the okfit distribution ships."
+					},
+					{
+						"resource": "../interfaces/profile-contract.md",
+						"title": "What the contract is, from a profile author's side."
+					}
+				],
+				"generated": {
+					"by": "okfit/claude-code",
+					"at": "2026-12-27T00:22:19Z"
+				},
+				"status": "stable",
+				"x-okfit-integrity": {
+					"generated": {
+						"body": "46d610ee63a154cd"
+					},
+					"verified": {
+						"by": "human:spencer",
+						"at": "2026-12-27T04:03:24Z",
+						"content": "aaad914b1f345b42"
+					}
+				},
+				"verified": [
+					{
+						"by": "human:spencer",
+						"at": "2026-12-23T07:54:14Z"
+					},
+					{
+						"by": "human:spencer",
+						"at": "2026-12-26T22:57:57Z"
+					},
+					{
+						"by": "human:spencer",
+						"at": "2026-12-27T04:03:24Z"
+					}
+				]
+			},
+			"links": [
+				{
+					"to": "interfaces/profile-contract",
+					"kind": "concept",
+					"source": "frontmatter",
+					"field": "sources.resource"
+				},
+				{
+					"to": "decisions/profile-code-trust",
+					"kind": "concept",
+					"source": "body"
+				},
+				{
+					"to": "interfaces/profile-contract",
+					"kind": "concept",
+					"source": "body"
+				},
+				{
+					"to": "decisions/profile-code-trust",
+					"kind": "concept",
+					"source": "body"
+				},
+				{
+					"to": "decisions/profile-code-grants",
+					"kind": "concept",
+					"source": "body"
+				},
+				{
+					"to": "decisions/profile-resolution",
+					"kind": "concept",
+					"source": "body"
+				}
+			]
+		},
+		"bundles": [
+			{
+				"name": "okf",
+				"path": "okf",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 151,
+				"okf_version": "0.3",
+				"profile": "software-project"
+			}
+		],
+		"config_sources": [
+			{
+				"path": "<project>/.config/okfit.toml",
+				"tier": "project"
+			}
+		]
+	},
+	"stderr": []
+}

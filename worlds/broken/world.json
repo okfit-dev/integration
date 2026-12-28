@@ -1,0 +1,39 @@
+{
+	"description": "A project that is wrong on purpose: six bundles, one kind of problem each, that raise most of the codes okfit has.",
+	"repository": "okfit-dev/integration",
+	"branch": "world/broken",
+	"commit": "256e51d199aa52c72e820341d6ee9b8c30e4423a",
+	"now": "2026-12-29T00:00:00Z",
+	"reads": {
+		"validate": ["validate", "--format", "json"],
+		"validate-human": ["validate"],
+		"validate-agent": ["validate", "--agent"],
+		"validate-ci": ["validate", "--ci"],
+		"validate-one-bundle": ["validate", "--bundle", "shapes"],
+		"lint": ["lint", "--format", "json"],
+		"lint-human": ["lint"],
+		"context": ["context", "--trust", "--format", "json"],
+		"context-human": ["context"],
+		"query-list": ["query", "list", "--format", "json"],
+		"query-list-deprecated-human": ["query", "list", "--status", "deprecated"],
+		"query-get": ["query", "get", "footnotes", "--bundle", "conformance", "--format", "json"],
+		"query-neighbors-human": ["query", "neighbors", "clean", "--bundle", "conformance"],
+		"graph": ["graph", "--format", "json"],
+		"graph-dot": ["graph", "--format", "dot"],
+		"stale-human": ["stale"],
+		"bundles-human": ["bundles"]
+	},
+	"writes": {
+		"sync": ["sync", "--yes"],
+		"lint-fix": ["lint", "--fix"],
+		"mv": ["mv", "clean", "loose/tidy", "--bundle", "conformance"]
+	},
+	"tools": {
+		"mcp-list-bundles": { "tool": "list_bundles", "arguments": {} },
+		"mcp-describe-vocabulary": { "tool": "describe_vocabulary", "arguments": { "bundle": "shapes" } },
+		"mcp-get-concept": { "tool": "get_concept", "arguments": { "id": "footnotes", "bundle": "conformance" } },
+		"mcp-unknown-bundle": { "tool": "list_concepts", "arguments": { "bundle": "nowhere" } },
+		"mcp-validate-bundle": { "tool": "validate_bundle", "arguments": { "all": true } },
+		"mcp-stale-report": { "tool": "stale_report", "arguments": { "all": true } }
+	}
+}
