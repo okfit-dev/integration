@@ -1,0 +1,9 @@
+[bundle]
+path = "."
+profile = "software-project"
+
+[lint]
+status_missing = "off"
+
+[lint.software-project]
+publication_drift = "info"

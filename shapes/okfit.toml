@@ -1,0 +1,32 @@
+[bundle]
+path = "."
+profile = "none"
+
+[lint]
+status_missing = "off"
+missing_index = "off"
+generated_missing = "off"
+
+[types.Runbook.shape]
+order = ["trigger", "steps", "observable-end-state"]
+
+[types.Runbook.shape.sections.trigger]
+heading = "Trigger"
+
+[types.Runbook.shape.sections.steps]
+heading = "Steps"
+contains = ["ordered_list"]
+
+[types.Runbook.shape.sections.observable-end-state]
+heading = "Observable end state"
+aliases = ["End state"]
+min_links = 2
+
+[types.Glossary.shape]
+lead = "required"
+extra_sections = "forbid"
+
+[types.Note]
+
+[types.Fixture]
+shape = false

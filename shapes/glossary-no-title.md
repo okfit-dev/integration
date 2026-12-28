@@ -1,0 +1,5 @@
+---
+type: Glossary
+title: Glossary
+---
+

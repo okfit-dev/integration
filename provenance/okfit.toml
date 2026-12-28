@@ -1,0 +1,13 @@
+[bundle]
+path = "."
+profile = "none"
+
+[actors]
+agent = "claude/4"
+humans = ["human:ada"]
+
+[lint]
+generated_at_drift = "error"
+source_resource_missing = "error"
+resource_untracked = "info"
+surface_unmatched = "error"

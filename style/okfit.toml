@@ -1,0 +1,7 @@
+[bundle]
+path = "."
+style = "plain"
+
+[types.Entry.shape.sections.why]
+heading = "Why"
+min_words = 5

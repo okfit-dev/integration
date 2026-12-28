@@ -1,0 +1,59 @@
+okf_version = "0.2"
+mystery_key = "kept"
+
+[bundle]
+path = "conformance"
+profile = "none"
+non_concepts = ["README.md"]
+
+[actors]
+humans = ["human:ada", "human:eve@example.com"]
+
+[lint]
+status_missing = "info"
+broken_links = "error"
+missing_index = "info"
+actor_prefix_unknown = "warn"
+legacy_timestamp = "warn"
+hard_wrapped_paragraph = "info"
+cited_concept_missing = "info"
+
+[types.Note]
+
+[types.Strict]
+required = ["owner"]
+
+[types.Strict.fields.kind]
+description = "Which kind."
+
+[types.Strict.fields.kind.values]
+alpha = "The first."
+beta = "The second."
+
+[types.Gated]
+require_verified = true
+
+[types.Unscaffoldable]
+required = ["owner"]
+
+[types.Unscaffoldable.scaffold.options.title]
+description = "The title."
+required = true
+
+[bundles.provenance]
+path = "provenance"
+
+[bundles.publications]
+path = "publications"
+
+[bundles.shapes]
+path = "shapes"
+
+[bundles.style]
+path = "style"
+
+[bundles.references]
+path = "references"
+
+[markdown]
+files = ["notes.md"]

@@ -1,0 +1,10 @@
+[bundle]
+path = "."
+profile = "none"
+
+[references.kit]
+repo = "x/kit"
+path = "kit"
+
+[lint]
+reference_not_mounted = "warn"
