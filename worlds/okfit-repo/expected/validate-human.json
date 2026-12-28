@@ -1,0 +1,27 @@
+{
+	"command": "okfit validate",
+	"exit": 0,
+	"stdout": [
+		"conventions/cli-process-reads.md:11:14 info stale Concept is stale since 2026-12-05T00:00:00.000Z",
+		"conventions/commit-rules.md:11:14 info stale Concept is stale since 2026-12-05T00:00:00.000Z",
+		"conventions/effect-v4-pinned-version.md:11:14 info stale Concept is stale since 2026-12-05T00:00:00.000Z",
+		"conventions/private-in-source.md:11:14 info stale Concept is stale since 2026-12-05T00:00:00.000Z",
+		"conventions/profiles-process-reads.md:11:14 info stale Concept is stale since 2026-12-05T00:00:00.000Z",
+		"conventions/relative-imports-js-extension.md:9:14 info stale Concept is stale since 2026-12-05T00:00:00.000Z",
+		"decisions/lsp-one-bundle-per-document.md:35:4 warning verified-before-change Verified by human:spencer at 2026-12-27T12:59:52Z, before the last change at 2026-12-27T19:01:38Z; the trust tier is now unverified (OKF 0.3 §5.3); re-run okfit verify",
+		"decisions/lsp-one-bundle-per-document.md:39:1 warning shape-section-missing Type \"Decision\" requires a section \"Consequences\"",
+		"decisions/mcp-protocol-versions.md:16:15 warning source-resource-missing Resource \"../../.repos/effect/packages/effect/src/ai/internal/mcpRuntime.ts\" does not exist relative to decisions/mcp-protocol-versions.md",
+		"decisions/mcp-protocol-versions.md:18:15 warning source-resource-missing Resource \"../../.repos/effect/packages/effect/src/ai/McpServer.ts\" does not exist relative to decisions/mcp-protocol-versions.md",
+		"decisions/profile-code-trust.md:38:1 warning shape-section-missing Type \"Decision\" requires a section \"Alternatives rejected\"",
+		"decisions/profile-contract.md:45:1 warning shape-section-missing Type \"Decision\" requires a section \"Alternatives rejected\"",
+		"decisions/profile-resolution.md:38:1 warning shape-section-missing Type \"Decision\" requires a section \"Alternatives rejected\"",
+		"decisions/topical-concept-names.md:26:1 warning shape-section-missing Type \"Decision\" requires a section \"Consequences\"",
+		"interfaces/plugin-hooks-contract.md:56:4 warning verified-before-change Verified by human:spencer at 2026-12-27T17:34:59Z, before the last change at 2026-12-27T18:52:36Z; the trust tier is now unverified (OKF 0.3 §5.3); re-run okfit verify",
+		"roadmaps/documentation-site.md:7:14 info stale Concept is stale since 2026-12-28T00:00:00.000Z",
+		"roadmaps/lsp-server-and-vscode-extension.md:7:14 info stale Concept is stale since 2026-12-21T00:00:00.000Z"
+	],
+	"stderr": [
+		"secrets: not checked (the Betterleaks SDK is not installed)",
+		"0 errors, 9 warnings, 8 info in 151 concepts (okf)"
+	]
+}

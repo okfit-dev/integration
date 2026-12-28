@@ -1,0 +1,5648 @@
+{
+	"command": "okfit graph --format json",
+	"exit": 0,
+	"stdout": {
+		"schema": 1,
+		"okfit_version": "<version>",
+		"engine_version": "<version>",
+		"producer": "okfit",
+		"distribution": "<version>",
+		"okf_version": "0.3",
+		"root": "<project>/okf",
+		"profile": "software-project",
+		"summary": {
+			"nodes": 151,
+			"edges": 692
+		},
+		"nodes": [
+			{
+				"id": "conventions/cli-process-reads",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/commit-rules",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/effect-v4-pinned-version",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/one-line-per-paragraph",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/private-in-source",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/profiles-process-reads",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/relative-imports-js-extension",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/router-links",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/test-location",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/access-guard-hook",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/actor-allow-list",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/bundle-access",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/bundle-mounts",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/bundle-set-terms",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/bundles-settle-flow",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/bundles-submit-flow",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/cited-code-changed-signal",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/cli-acts-on-every-writable-bundle",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/cli-exit-codes",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/comparable-version",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/concept-outside-repository-is-a-typed-failure",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/concurrent-writers",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/config-authority",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/config-discovery",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/content-tolerant-loading",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/core-static-facades",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/core-time-as-argument",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/declared-okf-version-gates-fallbacks",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/drift-is-a-signal",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/effected-kit-adoption",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/end-state-first-work-model",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/engine-check-contract",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/engine-concept-query-layer",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/engine-front-end-split",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/fact-graph-on-effect-reactivity",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/fixes-on-diagnostics",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/frontmatter-edits",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/generated-at-source",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/heading-slugs",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/integrity-family",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/interactive-prompt-gates",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/invalid-utf8-files",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/knowledge-repository-layout",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/local-config-file",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/lsp-keeps-last-good-config",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/lsp-one-bundle-per-document",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/lsp-reference-transport",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/managed-checkouts",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/mcp-effect-native-legacy-era",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/mcp-one-bundle-per-call",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/mcp-protocol-versions",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/mcp-writes-only-safe-fixes",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/migration-is-a-report",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/missing-mounts",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/mount-pins",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/named-references",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/non-concept-markdown-is-skipped",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/one-project-at-root",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/per-bundle-profiles",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/per-bundle-project-root",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/plugin-declares-minimum-cli",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/plugin-posttooluse-not-pretooluse",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/plugin-shared-bins",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/posttooluse-hook-scope",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/private-bundles",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profile-code-grants",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profile-code-trust",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profile-contract",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profile-resolution",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profile-shapes",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profiles-body-sha256-detects-real-drift",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profiles-human-actor-resolution",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profiles-vocabulary-round-four",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profiles-vocabulary-round-three",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profiles-vocabulary-round-two",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/programs-are-bundled",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/refused-link-classes",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/repository-resources",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/repository-scope",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/root-index-metadata-is-kept",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/secrets-through-betterleaks",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/server-crash-survival",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/stale-verify",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/superseded-by-is-followed",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/suppressions",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/sync-command-scope",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/sync-log-days",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/sync-staged-stamps",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/test-tiers",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/tool-kit-ranges",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/topical-concept-names",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/uncommitted-provenance",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/unknown-status-is-not-current",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/untracked-resources",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/untrusted-checkout-git",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/verification-binds-content",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/vocabulary-growth",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/vscode-extension-location",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/walk-depth-cap",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "glossary/bundle-set",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "glossary/checkout",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "glossary/document-shape",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "glossary/ghost-workspace",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "glossary/knowledge-repository",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "glossary/reference-root",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "glossary/repository-scope",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "interfaces/cli-commands",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "interfaces/integrity-frontmatter",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "interfaces/okfit-config-schema",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "interfaces/okfit-mcp",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "interfaces/plugin-hooks-contract",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "interfaces/profile-contract",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "interfaces/telemetry",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/betterleaks-sdk-install",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/cited-code-changes",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/confined-read-race-off-linux",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/guard-grant-unread-spellings",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/guard-unread-expansions",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/guard-unread-host-tools",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/lsp-registry-interrupt-windows",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/markdown-rule-patterns",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/mv-cross-bundle-references",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/one-bundle-commands",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "limitations/secrets-on-macos",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "measurements/betterleaks-sdk",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/ai-plugins",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/cli",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/core",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/engine",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/lsp",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/mcp",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/plugin",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/pnpm-plugin",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/profiles",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/scratchpad",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/vscode-extension",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/workspace",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "project",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "publications/making-a-pull-request",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "references/okf-spec",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "roadmaps/documentation-site",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "roadmaps/integration-worlds",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "roadmaps/lsp-server-and-vscode-extension",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "roadmaps/multi-bundle-sets",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "runbooks/mount-bundles-in-ci",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "runbooks/publish-vscode-extension",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "runbooks/review-agents-in-ci",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "surfaces/contributor-guides",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "surfaces/readme-packages",
+				"kind": "concept",
+				"bundle": "okf"
+			},
+			{
+				"id": "surfaces/readme-root",
+				"kind": "concept",
+				"bundle": "okf"
+			}
+		],
+		"edges": [
+			{
+				"from": "conventions/cli-process-reads",
+				"to": "decisions/engine-front-end-split",
+				"source": "body",
+				"raw": "../decisions/engine-front-end-split.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "conventions/cli-process-reads",
+				"to": "decisions/effected-kit-adoption",
+				"source": "body",
+				"raw": "../decisions/effected-kit-adoption.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "conventions/one-line-per-paragraph",
+				"to": "surfaces/readme-root",
+				"source": "frontmatter",
+				"field": "sources.resource",
+				"raw": "../surfaces/readme-root.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "conventions/one-line-per-paragraph",
+				"to": "surfaces/readme-root",
+				"source": "body",
+				"raw": "../surfaces/readme-root.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "conventions/one-line-per-paragraph",
+				"to": "surfaces/readme-packages",
+				"source": "body",
+				"raw": "../surfaces/readme-packages.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "conventions/one-line-per-paragraph",
+				"to": "surfaces/contributor-guides",
+				"source": "body",
+				"raw": "../surfaces/contributor-guides.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "conventions/router-links",
+				"to": "decisions/private-bundles",
+				"source": "body",
+				"raw": "../decisions/private-bundles.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "conventions/router-links",
+				"to": "decisions/local-config-file",
+				"source": "body",
+				"raw": "../decisions/local-config-file.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "conventions/router-links",
+				"to": "decisions/missing-mounts",
+				"source": "body",
+				"raw": "../decisions/missing-mounts.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "conventions/test-location",
+				"to": "decisions/test-tiers",
+				"source": "body",
+				"raw": "../decisions/test-tiers.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/access-guard-hook",
+				"to": "interfaces/plugin-hooks-contract",
+				"source": "body",
+				"raw": "../interfaces/plugin-hooks-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/access-guard-hook",
+				"to": "decisions/bundle-access",
+				"source": "body",
+				"raw": "bundle-access.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/access-guard-hook",
+				"to": "limitations/guard-unread-host-tools",
+				"source": "body",
+				"raw": "../limitations/guard-unread-host-tools.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/access-guard-hook",
+				"to": "limitations/guard-unread-expansions",
+				"source": "body",
+				"raw": "../limitations/guard-unread-expansions.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/actor-allow-list",
+				"to": "decisions/verification-binds-content",
+				"source": "body",
+				"raw": "verification-binds-content.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/actor-allow-list",
+				"to": "decisions/drift-is-a-signal",
+				"source": "body",
+				"raw": "drift-is-a-signal.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/actor-allow-list",
+				"to": "decisions/profiles-human-actor-resolution",
+				"source": "body",
+				"raw": "profiles-human-actor-resolution.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundle-access",
+				"to": "decisions/per-bundle-project-root",
+				"source": "body",
+				"raw": "per-bundle-project-root.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundle-access",
+				"to": "decisions/lsp-one-bundle-per-document",
+				"source": "body",
+				"raw": "lsp-one-bundle-per-document.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundle-access",
+				"to": "decisions/access-guard-hook",
+				"source": "body",
+				"raw": "access-guard-hook.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundle-access",
+				"to": "decisions/posttooluse-hook-scope",
+				"source": "body",
+				"raw": "posttooluse-hook-scope.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundle-access",
+				"to": "decisions/config-authority",
+				"source": "body",
+				"raw": "config-authority.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundle-mounts",
+				"to": "decisions/local-config-file",
+				"source": "body",
+				"raw": "local-config-file.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundle-mounts",
+				"to": "decisions/managed-checkouts",
+				"source": "body",
+				"raw": "managed-checkouts.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundle-mounts",
+				"to": "decisions/mount-pins",
+				"source": "body",
+				"raw": "mount-pins.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundle-mounts",
+				"to": "decisions/missing-mounts",
+				"source": "body",
+				"raw": "missing-mounts.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundle-set-terms",
+				"to": "glossary/ghost-workspace",
+				"source": "body",
+				"raw": "../glossary/ghost-workspace.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundle-set-terms",
+				"to": "glossary/bundle-set",
+				"source": "body",
+				"raw": "../glossary/bundle-set.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundle-set-terms",
+				"to": "glossary/checkout",
+				"source": "body",
+				"raw": "../glossary/checkout.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundle-set-terms",
+				"to": "glossary/knowledge-repository",
+				"source": "body",
+				"raw": "../glossary/knowledge-repository.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundle-set-terms",
+				"to": "glossary/reference-root",
+				"source": "body",
+				"raw": "../glossary/reference-root.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundles-settle-flow",
+				"to": "roadmaps/multi-bundle-sets",
+				"source": "body",
+				"raw": "../roadmaps/multi-bundle-sets.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundles-settle-flow",
+				"to": "decisions/bundles-submit-flow",
+				"source": "body",
+				"raw": "bundles-submit-flow.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundles-settle-flow",
+				"to": "decisions/concurrent-writers",
+				"source": "body",
+				"raw": "concurrent-writers.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundles-settle-flow",
+				"to": "decisions/untrusted-checkout-git",
+				"source": "body",
+				"raw": "untrusted-checkout-git.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundles-settle-flow",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundles-settle-flow",
+				"to": "interfaces/plugin-hooks-contract",
+				"source": "body",
+				"raw": "../interfaces/plugin-hooks-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundles-settle-flow",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md#work-a-checkout-has-left-over",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundles-submit-flow",
+				"to": "roadmaps/multi-bundle-sets",
+				"source": "body",
+				"raw": "../roadmaps/multi-bundle-sets.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundles-submit-flow",
+				"to": "decisions/concurrent-writers",
+				"source": "body",
+				"raw": "concurrent-writers.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundles-submit-flow",
+				"to": "decisions/untrusted-checkout-git",
+				"source": "body",
+				"raw": "untrusted-checkout-git.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundles-submit-flow",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundles-submit-flow",
+				"to": "decisions/bundles-settle-flow",
+				"source": "body",
+				"raw": "bundles-settle-flow.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundles-submit-flow",
+				"to": "decisions/bundles-settle-flow",
+				"source": "body",
+				"raw": "bundles-settle-flow.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundles-submit-flow",
+				"to": "decisions/bundles-settle-flow",
+				"source": "body",
+				"raw": "bundles-settle-flow.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/bundles-submit-flow",
+				"to": "decisions/bundles-settle-flow",
+				"source": "body",
+				"raw": "bundles-settle-flow.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/cited-code-changed-signal",
+				"to": "decisions/named-references",
+				"source": "body",
+				"raw": "named-references.md#cited-code",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/cited-code-changed-signal",
+				"to": "interfaces/integrity-frontmatter",
+				"source": "body",
+				"raw": "../interfaces/integrity-frontmatter.md#digests-of-cited-files",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/cited-code-changed-signal",
+				"to": "limitations/cited-code-changes",
+				"source": "body",
+				"raw": "../limitations/cited-code-changes.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/cli-acts-on-every-writable-bundle",
+				"to": "decisions/bundle-access",
+				"source": "body",
+				"raw": "bundle-access.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/cli-acts-on-every-writable-bundle",
+				"to": "roadmaps/multi-bundle-sets",
+				"source": "body",
+				"raw": "../roadmaps/multi-bundle-sets.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/cli-acts-on-every-writable-bundle",
+				"to": "decisions/mcp-one-bundle-per-call",
+				"source": "body",
+				"raw": "mcp-one-bundle-per-call.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/cli-acts-on-every-writable-bundle",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/cli-acts-on-every-writable-bundle",
+				"to": "limitations/one-bundle-commands",
+				"source": "body",
+				"raw": "../limitations/one-bundle-commands.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/cli-exit-codes",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/comparable-version",
+				"to": "decisions/effected-kit-adoption",
+				"source": "body",
+				"raw": "effected-kit-adoption.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/concurrent-writers",
+				"to": "decisions/bundles-submit-flow",
+				"source": "body",
+				"raw": "bundles-submit-flow.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/concurrent-writers",
+				"to": "roadmaps/multi-bundle-sets",
+				"source": "body",
+				"raw": "../roadmaps/multi-bundle-sets.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/concurrent-writers",
+				"to": "decisions/bundles-settle-flow",
+				"source": "body",
+				"raw": "bundles-settle-flow.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/config-authority",
+				"to": "modules/engine",
+				"source": "body",
+				"raw": "../modules/engine.md#severity-layers",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/config-authority",
+				"to": "decisions/per-bundle-project-root",
+				"source": "body",
+				"raw": "per-bundle-project-root.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/config-authority",
+				"to": "decisions/secrets-through-betterleaks",
+				"source": "body",
+				"raw": "secrets-through-betterleaks.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/config-authority",
+				"to": "decisions/bundle-access",
+				"source": "body",
+				"raw": "bundle-access.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/config-authority",
+				"to": "decisions/profile-code-trust",
+				"source": "body",
+				"raw": "profile-code-trust.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/config-authority",
+				"to": "decisions/repository-scope",
+				"source": "body",
+				"raw": "repository-scope.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/config-authority",
+				"to": "decisions/bundle-access",
+				"source": "body",
+				"raw": "bundle-access.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/config-authority",
+				"to": "decisions/missing-mounts",
+				"source": "body",
+				"raw": "missing-mounts.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/config-discovery",
+				"to": "decisions/profile-code-trust",
+				"source": "body",
+				"raw": "profile-code-trust.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/config-discovery",
+				"to": "decisions/profile-code-trust",
+				"source": "body",
+				"raw": "profile-code-trust.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/config-discovery",
+				"to": "decisions/local-config-file",
+				"source": "body",
+				"raw": "local-config-file.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/content-tolerant-loading",
+				"to": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"source": "body",
+				"raw": "okfit-keys-carry-x-okfit-prefix.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/declared-okf-version-gates-fallbacks",
+				"to": "decisions/migration-is-a-report",
+				"source": "body",
+				"raw": "migration-is-a-report.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/declared-okf-version-gates-fallbacks",
+				"to": "decisions/repository-resources",
+				"source": "body",
+				"raw": "repository-resources.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/drift-is-a-signal",
+				"to": "decisions/verification-binds-content",
+				"source": "body",
+				"raw": "verification-binds-content.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/drift-is-a-signal",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "../interfaces/okfit-config-schema.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/end-state-first-work-model",
+				"to": "decisions/fact-graph-on-effect-reactivity",
+				"source": "body",
+				"raw": "fact-graph-on-effect-reactivity.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/end-state-first-work-model",
+				"to": "decisions/engine-check-contract",
+				"source": "body",
+				"raw": "engine-check-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/end-state-first-work-model",
+				"to": "roadmaps/integration-worlds",
+				"source": "body",
+				"raw": "../roadmaps/integration-worlds.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/engine-check-contract",
+				"to": "decisions/fact-graph-on-effect-reactivity",
+				"source": "body",
+				"raw": "fact-graph-on-effect-reactivity.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/engine-check-contract",
+				"to": "decisions/repository-scope",
+				"source": "body",
+				"raw": "repository-scope.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/engine-check-contract",
+				"to": "decisions/untrusted-checkout-git",
+				"source": "body",
+				"raw": "untrusted-checkout-git.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/engine-check-contract",
+				"to": "decisions/suppressions",
+				"source": "body",
+				"raw": "suppressions.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/engine-check-contract",
+				"to": "interfaces/telemetry",
+				"source": "body",
+				"raw": "../interfaces/telemetry.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/engine-check-contract",
+				"to": "modules/engine",
+				"source": "body",
+				"raw": "../modules/engine.md#checks-and-documents",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/engine-check-contract",
+				"to": "modules/core",
+				"source": "body",
+				"raw": "../modules/core.md#the-check-contract-and-the-split-loader",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/engine-front-end-split",
+				"to": "decisions/effected-kit-adoption",
+				"source": "body",
+				"raw": "effected-kit-adoption.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/fact-graph-on-effect-reactivity",
+				"to": "decisions/engine-check-contract",
+				"source": "body",
+				"raw": "engine-check-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/fixes-on-diagnostics",
+				"to": "interfaces/profile-contract",
+				"source": "body",
+				"raw": "../interfaces/profile-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/fixes-on-diagnostics",
+				"to": "decisions/suppressions",
+				"source": "body",
+				"raw": "suppressions.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/fixes-on-diagnostics",
+				"to": "decisions/repository-scope",
+				"source": "body",
+				"raw": "repository-scope.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/fixes-on-diagnostics",
+				"to": "decisions/migration-is-a-report",
+				"source": "body",
+				"raw": "migration-is-a-report.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/fixes-on-diagnostics",
+				"to": "decisions/mcp-writes-only-safe-fixes",
+				"source": "body",
+				"raw": "mcp-writes-only-safe-fixes.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/frontmatter-edits",
+				"to": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"source": "body",
+				"raw": "okfit-keys-carry-x-okfit-prefix.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/frontmatter-edits",
+				"to": "interfaces/integrity-frontmatter",
+				"source": "body",
+				"raw": "../interfaces/integrity-frontmatter.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/frontmatter-edits",
+				"to": "decisions/verification-binds-content",
+				"source": "body",
+				"raw": "verification-binds-content.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/generated-at-source",
+				"to": "decisions/integrity-family",
+				"source": "body",
+				"raw": "integrity-family.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/integrity-family",
+				"to": "decisions/profiles-body-sha256-detects-real-drift",
+				"source": "body",
+				"raw": "profiles-body-sha256-detects-real-drift.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/integrity-family",
+				"to": "decisions/verification-binds-content",
+				"source": "body",
+				"raw": "verification-binds-content.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/integrity-family",
+				"to": "interfaces/integrity-frontmatter",
+				"source": "body",
+				"raw": "../interfaces/integrity-frontmatter.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/integrity-family",
+				"to": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"source": "body",
+				"raw": "okfit-keys-carry-x-okfit-prefix.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/integrity-family",
+				"to": "decisions/generated-at-source",
+				"source": "body",
+				"raw": "generated-at-source.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/integrity-family",
+				"to": "decisions/drift-is-a-signal",
+				"source": "body",
+				"raw": "drift-is-a-signal.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/interactive-prompt-gates",
+				"to": "decisions/profile-code-grants",
+				"source": "body",
+				"raw": "profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/interactive-prompt-gates",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/interactive-prompt-gates",
+				"to": "modules/cli",
+				"source": "body",
+				"raw": "../modules/cli.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/interactive-prompt-gates",
+				"to": "decisions/effected-kit-adoption",
+				"source": "body",
+				"raw": "effected-kit-adoption.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/invalid-utf8-files",
+				"to": "decisions/cli-exit-codes",
+				"source": "body",
+				"raw": "cli-exit-codes.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/knowledge-repository-layout",
+				"to": "decisions/config-authority",
+				"source": "body",
+				"raw": "config-authority.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/knowledge-repository-layout",
+				"to": "decisions/bundle-access",
+				"source": "body",
+				"raw": "bundle-access.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/knowledge-repository-layout",
+				"to": "decisions/bundle-set-terms",
+				"source": "body",
+				"raw": "bundle-set-terms.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/knowledge-repository-layout",
+				"to": "decisions/concurrent-writers",
+				"source": "body",
+				"raw": "concurrent-writers.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/local-config-file",
+				"to": "decisions/profile-code-trust",
+				"source": "body",
+				"raw": "profile-code-trust.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/local-config-file",
+				"to": "decisions/profile-code-trust",
+				"source": "body",
+				"raw": "profile-code-trust.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/local-config-file",
+				"to": "decisions/named-references",
+				"source": "body",
+				"raw": "named-references.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/lsp-keeps-last-good-config",
+				"to": "modules/engine",
+				"source": "body",
+				"raw": "../modules/engine.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/lsp-keeps-last-good-config",
+				"to": "limitations/lsp-registry-interrupt-windows",
+				"source": "body",
+				"raw": "../limitations/lsp-registry-interrupt-windows.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/lsp-keeps-last-good-config",
+				"to": "modules/lsp",
+				"source": "body",
+				"raw": "../modules/lsp.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/lsp-keeps-last-good-config",
+				"to": "modules/mcp",
+				"source": "body",
+				"raw": "../modules/mcp.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/lsp-keeps-last-good-config",
+				"to": "modules/cli",
+				"source": "body",
+				"raw": "../modules/cli.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/lsp-keeps-last-good-config",
+				"to": "decisions/lsp-one-bundle-per-document",
+				"source": "body",
+				"raw": "lsp-one-bundle-per-document.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/lsp-one-bundle-per-document",
+				"to": "decisions/mcp-one-bundle-per-call",
+				"source": "body",
+				"raw": "mcp-one-bundle-per-call.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/lsp-one-bundle-per-document",
+				"to": "roadmaps/multi-bundle-sets",
+				"source": "body",
+				"raw": "../roadmaps/multi-bundle-sets.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/lsp-one-bundle-per-document",
+				"to": "decisions/repository-scope",
+				"source": "body",
+				"raw": "repository-scope.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/lsp-reference-transport",
+				"to": "modules/mcp",
+				"source": "body",
+				"raw": "../modules/mcp.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/lsp-reference-transport",
+				"to": "decisions/mcp-effect-native-legacy-era",
+				"source": "body",
+				"raw": "mcp-effect-native-legacy-era.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/lsp-reference-transport",
+				"to": "roadmaps/lsp-server-and-vscode-extension",
+				"source": "body",
+				"raw": "../roadmaps/lsp-server-and-vscode-extension.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/lsp-reference-transport",
+				"to": "modules/mcp",
+				"source": "body",
+				"raw": "../modules/mcp.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/managed-checkouts",
+				"to": "roadmaps/multi-bundle-sets",
+				"source": "body",
+				"raw": "../roadmaps/multi-bundle-sets.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/managed-checkouts",
+				"to": "decisions/bundle-mounts",
+				"source": "body",
+				"raw": "bundle-mounts.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/managed-checkouts",
+				"to": "decisions/mount-pins",
+				"source": "body",
+				"raw": "mount-pins.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/mcp-effect-native-legacy-era",
+				"to": "decisions/mcp-protocol-versions",
+				"source": "frontmatter",
+				"field": "superseded_by",
+				"raw": "/decisions/mcp-protocol-versions.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/mcp-one-bundle-per-call",
+				"to": "decisions/missing-mounts",
+				"source": "body",
+				"raw": "missing-mounts.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/mcp-one-bundle-per-call",
+				"to": "roadmaps/multi-bundle-sets",
+				"source": "body",
+				"raw": "../roadmaps/multi-bundle-sets.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/mcp-one-bundle-per-call",
+				"to": "decisions/lsp-one-bundle-per-document",
+				"source": "body",
+				"raw": "lsp-one-bundle-per-document.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/mcp-one-bundle-per-call",
+				"to": "modules/vscode-extension",
+				"source": "body",
+				"raw": "../modules/vscode-extension.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/mcp-protocol-versions",
+				"to": "decisions/mcp-writes-only-safe-fixes",
+				"source": "body",
+				"raw": "mcp-writes-only-safe-fixes.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/mcp-protocol-versions",
+				"to": "decisions/effected-kit-adoption",
+				"source": "body",
+				"raw": "effected-kit-adoption.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/mcp-writes-only-safe-fixes",
+				"to": "decisions/migration-is-a-report",
+				"source": "body",
+				"raw": "migration-is-a-report.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/mcp-writes-only-safe-fixes",
+				"to": "decisions/fixes-on-diagnostics",
+				"source": "body",
+				"raw": "fixes-on-diagnostics.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/mcp-writes-only-safe-fixes",
+				"to": "decisions/repository-scope",
+				"source": "body",
+				"raw": "repository-scope.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/mcp-writes-only-safe-fixes",
+				"to": "decisions/uncommitted-provenance",
+				"source": "body",
+				"raw": "uncommitted-provenance.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/mcp-writes-only-safe-fixes",
+				"to": "decisions/sync-staged-stamps",
+				"source": "body",
+				"raw": "sync-staged-stamps.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/migration-is-a-report",
+				"to": "decisions/declared-okf-version-gates-fallbacks",
+				"source": "body",
+				"raw": "declared-okf-version-gates-fallbacks.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/migration-is-a-report",
+				"to": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"source": "body",
+				"raw": "okfit-keys-carry-x-okfit-prefix.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/migration-is-a-report",
+				"to": "decisions/mcp-writes-only-safe-fixes",
+				"source": "body",
+				"raw": "mcp-writes-only-safe-fixes.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/migration-is-a-report",
+				"to": "modules/lsp",
+				"source": "body",
+				"raw": "../modules/lsp.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/missing-mounts",
+				"to": "decisions/config-authority",
+				"source": "body",
+				"raw": "config-authority.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/missing-mounts",
+				"to": "decisions/mount-pins",
+				"source": "body",
+				"raw": "mount-pins.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/missing-mounts",
+				"to": "decisions/named-references",
+				"source": "body",
+				"raw": "named-references.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/missing-mounts",
+				"to": "decisions/per-bundle-project-root",
+				"source": "body",
+				"raw": "per-bundle-project-root.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/missing-mounts",
+				"to": "decisions/mcp-one-bundle-per-call",
+				"source": "body",
+				"raw": "mcp-one-bundle-per-call.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/missing-mounts",
+				"to": "decisions/lsp-one-bundle-per-document",
+				"source": "body",
+				"raw": "lsp-one-bundle-per-document.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/mount-pins",
+				"to": "decisions/bundles-submit-flow",
+				"source": "body",
+				"raw": "bundles-submit-flow.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/mount-pins",
+				"to": "decisions/bundles-settle-flow",
+				"source": "body",
+				"raw": "bundles-settle-flow.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/mount-pins",
+				"to": "decisions/untrusted-checkout-git",
+				"source": "body",
+				"raw": "untrusted-checkout-git.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/mount-pins",
+				"to": "decisions/missing-mounts",
+				"source": "body",
+				"raw": "missing-mounts.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/mount-pins",
+				"to": "decisions/cli-exit-codes",
+				"source": "body",
+				"raw": "cli-exit-codes.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/mount-pins",
+				"to": "decisions/managed-checkouts",
+				"source": "body",
+				"raw": "managed-checkouts.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/named-references",
+				"to": "interfaces/integrity-frontmatter",
+				"source": "body",
+				"raw": "../interfaces/integrity-frontmatter.md#digests-of-cited-files",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/named-references",
+				"to": "decisions/cited-code-changed-signal",
+				"source": "body",
+				"raw": "cited-code-changed-signal.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/named-references",
+				"to": "decisions/per-bundle-project-root",
+				"source": "body",
+				"raw": "per-bundle-project-root.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/named-references",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md#okfit-mv",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/non-concept-markdown-is-skipped",
+				"to": "decisions/posttooluse-hook-scope",
+				"source": "body",
+				"raw": "posttooluse-hook-scope.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"to": "interfaces/integrity-frontmatter",
+				"source": "body",
+				"raw": "../interfaces/integrity-frontmatter.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"to": "decisions/integrity-family",
+				"source": "body",
+				"raw": "integrity-family.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/per-bundle-profiles",
+				"to": "decisions/one-project-at-root",
+				"source": "body",
+				"raw": "one-project-at-root.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/per-bundle-profiles",
+				"to": "decisions/config-authority",
+				"source": "body",
+				"raw": "config-authority.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/per-bundle-profiles",
+				"to": "decisions/missing-mounts",
+				"source": "body",
+				"raw": "missing-mounts.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/per-bundle-profiles",
+				"to": "decisions/profile-resolution",
+				"source": "body",
+				"raw": "profile-resolution.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/per-bundle-project-root",
+				"to": "decisions/repository-resources",
+				"source": "body",
+				"raw": "repository-resources.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/per-bundle-project-root",
+				"to": "decisions/config-authority",
+				"source": "body",
+				"raw": "config-authority.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/per-bundle-project-root",
+				"to": "decisions/repository-resources",
+				"source": "body",
+				"raw": "repository-resources.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/per-bundle-project-root",
+				"to": "decisions/repository-resources",
+				"source": "body",
+				"raw": "repository-resources.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/plugin-posttooluse-not-pretooluse",
+				"to": "decisions/posttooluse-hook-scope",
+				"source": "frontmatter",
+				"field": "superseded_by",
+				"raw": "/decisions/posttooluse-hook-scope.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/plugin-posttooluse-not-pretooluse",
+				"to": "roadmaps/multi-bundle-sets",
+				"source": "body",
+				"raw": "../roadmaps/multi-bundle-sets.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/plugin-posttooluse-not-pretooluse",
+				"to": "decisions/bundle-access",
+				"source": "body",
+				"raw": "bundle-access.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/posttooluse-hook-scope",
+				"to": "decisions/plugin-posttooluse-not-pretooluse",
+				"source": "body",
+				"raw": "plugin-posttooluse-not-pretooluse.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/posttooluse-hook-scope",
+				"to": "modules/lsp",
+				"source": "body",
+				"raw": "../modules/lsp.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/posttooluse-hook-scope",
+				"to": "decisions/non-concept-markdown-is-skipped",
+				"source": "body",
+				"raw": "non-concept-markdown-is-skipped.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/posttooluse-hook-scope",
+				"to": "decisions/secrets-through-betterleaks",
+				"source": "body",
+				"raw": "secrets-through-betterleaks.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/posttooluse-hook-scope",
+				"to": "decisions/access-guard-hook",
+				"source": "body",
+				"raw": "access-guard-hook.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/private-bundles",
+				"to": "decisions/local-config-file",
+				"source": "body",
+				"raw": "local-config-file.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/private-bundles",
+				"to": "glossary/bundle-set",
+				"source": "body",
+				"raw": "../glossary/bundle-set.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/private-bundles",
+				"to": "decisions/secrets-through-betterleaks",
+				"source": "body",
+				"raw": "secrets-through-betterleaks.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-code-grants",
+				"to": "decisions/profile-code-trust",
+				"source": "body",
+				"raw": "profile-code-trust.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-code-grants",
+				"to": "limitations/guard-grant-unread-spellings",
+				"source": "body",
+				"raw": "../limitations/guard-grant-unread-spellings.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-code-trust",
+				"to": "decisions/profile-code-grants",
+				"source": "frontmatter",
+				"field": "sources.resource",
+				"raw": "./profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-code-trust",
+				"to": "decisions/profile-resolution",
+				"source": "body",
+				"raw": "profile-resolution.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-code-trust",
+				"to": "decisions/config-authority",
+				"source": "body",
+				"raw": "config-authority.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-code-trust",
+				"to": "decisions/untrusted-checkout-git",
+				"source": "body",
+				"raw": "untrusted-checkout-git.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-code-trust",
+				"to": "decisions/profile-code-grants",
+				"source": "body",
+				"raw": "profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-code-trust",
+				"to": "decisions/profile-resolution",
+				"source": "body",
+				"raw": "profile-resolution.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-code-trust",
+				"to": "modules/lsp",
+				"source": "body",
+				"raw": "../modules/lsp.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-code-trust",
+				"to": "decisions/secrets-through-betterleaks",
+				"source": "body",
+				"raw": "secrets-through-betterleaks.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-code-trust",
+				"to": "decisions/profile-code-grants",
+				"source": "body",
+				"raw": "profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-code-trust",
+				"to": "decisions/profile-code-grants",
+				"source": "body",
+				"raw": "profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-code-trust",
+				"to": "decisions/profile-code-grants",
+				"source": "body",
+				"raw": "profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-contract",
+				"to": "interfaces/profile-contract",
+				"source": "frontmatter",
+				"field": "sources.resource",
+				"raw": "../interfaces/profile-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-contract",
+				"to": "decisions/profile-code-trust",
+				"source": "body",
+				"raw": "profile-code-trust.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-contract",
+				"to": "interfaces/profile-contract",
+				"source": "body",
+				"raw": "../interfaces/profile-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-contract",
+				"to": "decisions/profile-code-trust",
+				"source": "body",
+				"raw": "profile-code-trust.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-contract",
+				"to": "decisions/profile-code-grants",
+				"source": "body",
+				"raw": "profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-contract",
+				"to": "decisions/profile-resolution",
+				"source": "body",
+				"raw": "profile-resolution.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-resolution",
+				"to": "interfaces/profile-contract",
+				"source": "frontmatter",
+				"field": "sources.resource",
+				"raw": "../interfaces/profile-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-resolution",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "../interfaces/okfit-config-schema.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-resolution",
+				"to": "decisions/profile-code-trust",
+				"source": "body",
+				"raw": "profile-code-trust.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-resolution",
+				"to": "decisions/profile-code-grants",
+				"source": "body",
+				"raw": "profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-resolution",
+				"to": "decisions/profile-code-trust",
+				"source": "body",
+				"raw": "profile-code-trust.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profile-shapes",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "../interfaces/okfit-config-schema.md#typesnameshape",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profiles-body-sha256-detects-real-drift",
+				"to": "decisions/integrity-family",
+				"source": "frontmatter",
+				"field": "superseded_by",
+				"raw": "/decisions/integrity-family.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profiles-body-sha256-detects-real-drift",
+				"to": "decisions/generated-at-source",
+				"source": "body",
+				"raw": "generated-at-source.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profiles-body-sha256-detects-real-drift",
+				"to": "decisions/sync-command-scope",
+				"source": "body",
+				"raw": "sync-command-scope.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profiles-body-sha256-detects-real-drift",
+				"to": "decisions/plugin-posttooluse-not-pretooluse",
+				"source": "body",
+				"raw": "plugin-posttooluse-not-pretooluse.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profiles-body-sha256-detects-real-drift",
+				"to": "decisions/sync-command-scope",
+				"source": "body",
+				"raw": "sync-command-scope.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profiles-human-actor-resolution",
+				"to": "decisions/actor-allow-list",
+				"source": "body",
+				"raw": "actor-allow-list.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profiles-vocabulary-round-four",
+				"to": "decisions/profiles-vocabulary-round-three",
+				"source": "body",
+				"raw": "profiles-vocabulary-round-three.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profiles-vocabulary-round-three",
+				"to": "decisions/profiles-vocabulary-round-two",
+				"source": "body",
+				"raw": "profiles-vocabulary-round-two.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/profiles-vocabulary-round-two",
+				"to": "decisions/vocabulary-growth",
+				"source": "body",
+				"raw": "vocabulary-growth.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/programs-are-bundled",
+				"to": "decisions/tool-kit-ranges",
+				"source": "body",
+				"raw": "tool-kit-ranges.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/refused-link-classes",
+				"to": "decisions/mcp-writes-only-safe-fixes",
+				"source": "body",
+				"raw": "mcp-writes-only-safe-fixes.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/repository-resources",
+				"to": "decisions/declared-okf-version-gates-fallbacks",
+				"source": "body",
+				"raw": "declared-okf-version-gates-fallbacks.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/repository-resources",
+				"to": "decisions/per-bundle-project-root",
+				"source": "body",
+				"raw": "per-bundle-project-root.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/repository-resources",
+				"to": "decisions/untracked-resources",
+				"source": "body",
+				"raw": "untracked-resources.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/repository-scope",
+				"to": "decisions/config-authority",
+				"source": "body",
+				"raw": "config-authority.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/repository-scope",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "../interfaces/okfit-config-schema.md#hard_wrapped_paragraph",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/repository-scope",
+				"to": "decisions/fixes-on-diagnostics",
+				"source": "body",
+				"raw": "fixes-on-diagnostics.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/repository-scope",
+				"to": "decisions/mcp-writes-only-safe-fixes",
+				"source": "body",
+				"raw": "mcp-writes-only-safe-fixes.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/repository-scope",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "../interfaces/okfit-config-schema.md#markdowncustom_rulesid",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/repository-scope",
+				"to": "decisions/profile-code-trust",
+				"source": "body",
+				"raw": "profile-code-trust.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/root-index-metadata-is-kept",
+				"to": "decisions/non-concept-markdown-is-skipped",
+				"source": "body",
+				"raw": "non-concept-markdown-is-skipped.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/secrets-through-betterleaks",
+				"to": "decisions/config-authority",
+				"source": "body",
+				"raw": "config-authority.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/secrets-through-betterleaks",
+				"to": "interfaces/okfit-mcp",
+				"source": "body",
+				"raw": "../interfaces/okfit-mcp.md#masked-secrets",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/secrets-through-betterleaks",
+				"to": "decisions/suppressions",
+				"source": "body",
+				"raw": "suppressions.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/secrets-through-betterleaks",
+				"to": "limitations/betterleaks-sdk-install",
+				"source": "body",
+				"raw": "../limitations/betterleaks-sdk-install.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/secrets-through-betterleaks",
+				"to": "measurements/betterleaks-sdk",
+				"source": "body",
+				"raw": "../measurements/betterleaks-sdk.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/server-crash-survival",
+				"to": "decisions/mcp-writes-only-safe-fixes",
+				"source": "body",
+				"raw": "mcp-writes-only-safe-fixes.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/stale-verify",
+				"to": "interfaces/integrity-frontmatter",
+				"source": "body",
+				"raw": "../interfaces/integrity-frontmatter.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/stale-verify",
+				"to": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"source": "body",
+				"raw": "okfit-keys-carry-x-okfit-prefix.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/stale-verify",
+				"to": "decisions/interactive-prompt-gates",
+				"source": "body",
+				"raw": "interactive-prompt-gates.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/stale-verify",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/stale-verify",
+				"to": "modules/engine",
+				"source": "body",
+				"raw": "../modules/engine.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/stale-verify",
+				"to": "modules/cli",
+				"source": "body",
+				"raw": "../modules/cli.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/superseded-by-is-followed",
+				"to": "decisions/content-tolerant-loading",
+				"source": "body",
+				"raw": "content-tolerant-loading.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/superseded-by-is-followed",
+				"to": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"source": "body",
+				"raw": "okfit-keys-carry-x-okfit-prefix.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/sync-staged-stamps",
+				"to": "decisions/uncommitted-provenance",
+				"source": "body",
+				"raw": "uncommitted-provenance.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/sync-staged-stamps",
+				"to": "decisions/integrity-family",
+				"source": "body",
+				"raw": "integrity-family.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/sync-staged-stamps",
+				"to": "decisions/generated-at-source",
+				"source": "body",
+				"raw": "generated-at-source.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/sync-staged-stamps",
+				"to": "interfaces/integrity-frontmatter",
+				"source": "body",
+				"raw": "../interfaces/integrity-frontmatter.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/sync-staged-stamps",
+				"to": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"source": "body",
+				"raw": "okfit-keys-carry-x-okfit-prefix.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/test-tiers",
+				"to": "modules/pnpm-plugin",
+				"source": "body",
+				"raw": "../modules/pnpm-plugin.md#catalog-sync",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/test-tiers",
+				"to": "decisions/programs-are-bundled",
+				"source": "body",
+				"raw": "programs-are-bundled.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/tool-kit-ranges",
+				"to": "decisions/programs-are-bundled",
+				"source": "body",
+				"raw": "programs-are-bundled.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/topical-concept-names",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/topical-concept-names",
+				"to": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"source": "body",
+				"raw": "okfit-keys-carry-x-okfit-prefix.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/unknown-status-is-not-current",
+				"to": "decisions/content-tolerant-loading",
+				"source": "body",
+				"raw": "content-tolerant-loading.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/untracked-resources",
+				"to": "decisions/repository-resources",
+				"source": "body",
+				"raw": "repository-resources.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/untrusted-checkout-git",
+				"to": "decisions/profile-code-trust",
+				"source": "body",
+				"raw": "profile-code-trust.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/untrusted-checkout-git",
+				"to": "decisions/bundles-submit-flow",
+				"source": "body",
+				"raw": "bundles-submit-flow.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/untrusted-checkout-git",
+				"to": "decisions/bundles-settle-flow",
+				"source": "body",
+				"raw": "bundles-settle-flow.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/untrusted-checkout-git",
+				"to": "decisions/mount-pins",
+				"source": "body",
+				"raw": "mount-pins.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/untrusted-checkout-git",
+				"to": "decisions/managed-checkouts",
+				"source": "body",
+				"raw": "managed-checkouts.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/verification-binds-content",
+				"to": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"source": "body",
+				"raw": "okfit-keys-carry-x-okfit-prefix.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/verification-binds-content",
+				"to": "decisions/integrity-family",
+				"source": "body",
+				"raw": "integrity-family.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/verification-binds-content",
+				"to": "interfaces/integrity-frontmatter",
+				"source": "body",
+				"raw": "../interfaces/integrity-frontmatter.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/verification-binds-content",
+				"to": "decisions/integrity-family",
+				"source": "body",
+				"raw": "integrity-family.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/vocabulary-growth",
+				"to": "decisions/profiles-vocabulary-round-two",
+				"source": "body",
+				"raw": "profiles-vocabulary-round-two.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/vocabulary-growth",
+				"to": "decisions/profiles-vocabulary-round-three",
+				"source": "body",
+				"raw": "profiles-vocabulary-round-three.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/vocabulary-growth",
+				"to": "decisions/profiles-vocabulary-round-four",
+				"source": "body",
+				"raw": "profiles-vocabulary-round-four.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/vscode-extension-location",
+				"to": "modules/workspace",
+				"source": "body",
+				"raw": "../modules/workspace.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/vscode-extension-location",
+				"to": "modules/ai-plugins",
+				"source": "body",
+				"raw": "../modules/ai-plugins.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "decisions/vscode-extension-location",
+				"to": "modules/workspace",
+				"source": "body",
+				"raw": "../modules/workspace.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "glossary/bundle-set",
+				"to": "glossary/ghost-workspace",
+				"source": "body",
+				"raw": "ghost-workspace.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "glossary/bundle-set",
+				"to": "glossary/knowledge-repository",
+				"source": "body",
+				"raw": "knowledge-repository.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "glossary/bundle-set",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "glossary/bundle-set",
+				"to": "decisions/bundle-set-terms",
+				"source": "body",
+				"raw": "../decisions/bundle-set-terms.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "glossary/checkout",
+				"to": "glossary/reference-root",
+				"source": "body",
+				"raw": "reference-root.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "glossary/checkout",
+				"to": "decisions/named-references",
+				"source": "body",
+				"raw": "../decisions/named-references.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "glossary/document-shape",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "../interfaces/okfit-config-schema.md#typesnameshape",
+				"bundle": "okf"
+			},
+			{
+				"from": "glossary/document-shape",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md#okfit-new",
+				"bundle": "okf"
+			},
+			{
+				"from": "glossary/document-shape",
+				"to": "decisions/profile-shapes",
+				"source": "body",
+				"raw": "../decisions/profile-shapes.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "glossary/ghost-workspace",
+				"to": "modules/scratchpad",
+				"source": "body",
+				"raw": "../modules/scratchpad.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "glossary/knowledge-repository",
+				"to": "decisions/knowledge-repository-layout",
+				"source": "body",
+				"raw": "../decisions/knowledge-repository-layout.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "glossary/knowledge-repository",
+				"to": "glossary/bundle-set",
+				"source": "body",
+				"raw": "bundle-set.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "glossary/reference-root",
+				"to": "glossary/checkout",
+				"source": "body",
+				"raw": "checkout.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "glossary/reference-root",
+				"to": "decisions/named-references",
+				"source": "body",
+				"raw": "../decisions/named-references.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "glossary/reference-root",
+				"to": "decisions/per-bundle-project-root",
+				"source": "body",
+				"raw": "../decisions/per-bundle-project-root.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "glossary/repository-scope",
+				"to": "glossary/bundle-set",
+				"source": "body",
+				"raw": "bundle-set.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "glossary/repository-scope",
+				"to": "decisions/repository-scope",
+				"source": "body",
+				"raw": "../decisions/repository-scope.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/bundle-set-terms",
+				"source": "body",
+				"raw": "../decisions/bundle-set-terms.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "okfit-config-schema.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/local-config-file",
+				"source": "body",
+				"raw": "../decisions/local-config-file.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/profile-code-trust",
+				"source": "body",
+				"raw": "../decisions/profile-code-trust.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "limitations/one-bundle-commands",
+				"source": "body",
+				"raw": "../limitations/one-bundle-commands.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "limitations/mv-cross-bundle-references",
+				"source": "body",
+				"raw": "../limitations/mv-cross-bundle-references.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/cli-acts-on-every-writable-bundle",
+				"source": "body",
+				"raw": "../decisions/cli-acts-on-every-writable-bundle.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/bundle-access",
+				"source": "body",
+				"raw": "../decisions/bundle-access.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/cli-exit-codes",
+				"source": "body",
+				"raw": "../decisions/cli-exit-codes.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/bundle-access",
+				"source": "body",
+				"raw": "../decisions/bundle-access.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/invalid-utf8-files",
+				"source": "body",
+				"raw": "../decisions/invalid-utf8-files.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/config-authority",
+				"source": "body",
+				"raw": "../decisions/config-authority.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/bundle-access",
+				"source": "body",
+				"raw": "../decisions/bundle-access.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/untrusted-checkout-git",
+				"source": "body",
+				"raw": "../decisions/untrusted-checkout-git.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/repository-resources",
+				"source": "body",
+				"raw": "../decisions/repository-resources.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/integrity-family",
+				"source": "body",
+				"raw": "../decisions/integrity-family.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/migration-is-a-report",
+				"source": "body",
+				"raw": "../decisions/migration-is-a-report.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/knowledge-repository-layout",
+				"source": "body",
+				"raw": "../decisions/knowledge-repository-layout.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/missing-mounts",
+				"source": "body",
+				"raw": "../decisions/missing-mounts.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "okfit-config-schema.md#markdowncustom_rulesid",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "okfit-config-schema.md#typesnameshape",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "okfit-config-schema.md#stylesname-and-bundle-style",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "interfaces/integrity-frontmatter",
+				"source": "body",
+				"raw": "integrity-frontmatter.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/unknown-status-is-not-current",
+				"source": "body",
+				"raw": "../decisions/unknown-status-is-not-current.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "interfaces/integrity-frontmatter",
+				"source": "body",
+				"raw": "integrity-frontmatter.md#what-is-recorded",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "interfaces/integrity-frontmatter",
+				"source": "body",
+				"raw": "integrity-frontmatter.md#how-it-is-checked",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/sync-log-days",
+				"source": "body",
+				"raw": "../decisions/sync-log-days.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/integrity-family",
+				"source": "body",
+				"raw": "../decisions/integrity-family.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"source": "body",
+				"raw": "../decisions/okfit-keys-carry-x-okfit-prefix.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/sync-staged-stamps",
+				"source": "body",
+				"raw": "../decisions/sync-staged-stamps.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "okfit-config-schema.md#secret-detected-and-the-betterleaks-config",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "okfit-config-schema.md#markdown-files-and-exclude",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/repository-scope",
+				"source": "body",
+				"raw": "../decisions/repository-scope.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/fixes-on-diagnostics",
+				"source": "body",
+				"raw": "../decisions/fixes-on-diagnostics.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/fixes-on-diagnostics",
+				"source": "body",
+				"raw": "../decisions/fixes-on-diagnostics.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/cli-acts-on-every-writable-bundle",
+				"source": "body",
+				"raw": "../decisions/cli-acts-on-every-writable-bundle.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "okfit-config-schema.md#secret-detected-and-the-betterleaks-config",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "limitations/betterleaks-sdk-install",
+				"source": "body",
+				"raw": "../limitations/betterleaks-sdk-install.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/stale-verify",
+				"source": "body",
+				"raw": "../decisions/stale-verify.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "limitations/mv-cross-bundle-references",
+				"source": "body",
+				"raw": "../limitations/mv-cross-bundle-references.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/topical-concept-names",
+				"source": "body",
+				"raw": "../decisions/topical-concept-names.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "okfit-config-schema.md#typesnameshape",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/profile-code-grants",
+				"source": "body",
+				"raw": "../decisions/profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "okfit-config-schema.md#markdowncustom_rulesid",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/bundles-settle-flow",
+				"source": "body",
+				"raw": "../decisions/bundles-settle-flow.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/comparable-version",
+				"source": "body",
+				"raw": "../decisions/comparable-version.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/cli-commands",
+				"to": "decisions/plugin-declares-minimum-cli",
+				"source": "body",
+				"raw": "../decisions/plugin-declares-minimum-cli.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/integrity-frontmatter",
+				"to": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"source": "body",
+				"raw": "../decisions/okfit-keys-carry-x-okfit-prefix.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/integrity-frontmatter",
+				"to": "decisions/integrity-family",
+				"source": "body",
+				"raw": "../decisions/integrity-family.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/integrity-frontmatter",
+				"to": "decisions/cited-code-changed-signal",
+				"source": "body",
+				"raw": "../decisions/cited-code-changed-signal.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/integrity-frontmatter",
+				"to": "decisions/verification-binds-content",
+				"source": "body",
+				"raw": "../decisions/verification-binds-content.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/local-config-file",
+				"source": "body",
+				"raw": "../decisions/local-config-file.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/bundle-set-terms",
+				"source": "body",
+				"raw": "../decisions/bundle-set-terms.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/bundle-access",
+				"source": "body",
+				"raw": "../decisions/bundle-access.md#a-bundles-own-ceiling",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/profile-code-trust",
+				"source": "body",
+				"raw": "../decisions/profile-code-trust.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/profile-code-grants",
+				"source": "body",
+				"raw": "../decisions/profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/config-authority",
+				"source": "body",
+				"raw": "../decisions/config-authority.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/bundle-access",
+				"source": "body",
+				"raw": "../decisions/bundle-access.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/private-bundles",
+				"source": "body",
+				"raw": "../decisions/private-bundles.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/config-authority",
+				"source": "body",
+				"raw": "../decisions/config-authority.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/per-bundle-project-root",
+				"source": "body",
+				"raw": "../decisions/per-bundle-project-root.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/profile-shapes",
+				"source": "body",
+				"raw": "../decisions/profile-shapes.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "modules/engine",
+				"source": "body",
+				"raw": "../modules/engine.md#severity-layers",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/repository-scope",
+				"source": "body",
+				"raw": "../decisions/repository-scope.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "limitations/markdown-rule-patterns",
+				"source": "body",
+				"raw": "../limitations/markdown-rule-patterns.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/profile-code-trust",
+				"source": "body",
+				"raw": "../decisions/profile-code-trust.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/profile-code-grants",
+				"source": "body",
+				"raw": "../decisions/profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/non-concept-markdown-is-skipped",
+				"source": "body",
+				"raw": "../decisions/non-concept-markdown-is-skipped.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"source": "body",
+				"raw": "../decisions/okfit-keys-carry-x-okfit-prefix.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/cited-code-changed-signal",
+				"source": "body",
+				"raw": "../decisions/cited-code-changed-signal.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/profile-code-trust",
+				"source": "body",
+				"raw": "../decisions/profile-code-trust.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/profile-code-grants",
+				"source": "body",
+				"raw": "../decisions/profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/profile-resolution",
+				"source": "body",
+				"raw": "../decisions/profile-resolution.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/fixes-on-diagnostics",
+				"source": "body",
+				"raw": "../decisions/fixes-on-diagnostics.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/suppressions",
+				"source": "body",
+				"raw": "../decisions/suppressions.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/suppressions",
+				"source": "body",
+				"raw": "../decisions/suppressions.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/repository-resources",
+				"source": "body",
+				"raw": "../decisions/repository-resources.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/untracked-resources",
+				"source": "body",
+				"raw": "../decisions/untracked-resources.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/heading-slugs",
+				"source": "body",
+				"raw": "../decisions/heading-slugs.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/integrity-family",
+				"source": "body",
+				"raw": "../decisions/integrity-family.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/drift-is-a-signal",
+				"source": "body",
+				"raw": "../decisions/drift-is-a-signal.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/named-references",
+				"source": "body",
+				"raw": "../decisions/named-references.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/config-authority",
+				"source": "body",
+				"raw": "../decisions/config-authority.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/local-config-file",
+				"source": "body",
+				"raw": "../decisions/local-config-file.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "cli-commands.md#work-a-checkout-has-left-over",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/secrets-through-betterleaks",
+				"source": "body",
+				"raw": "../decisions/secrets-through-betterleaks.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "limitations/secrets-on-macos",
+				"source": "body",
+				"raw": "../limitations/secrets-on-macos.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "cli-commands.md#secrets-that-were-not-checked",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-config-schema",
+				"to": "decisions/comparable-version",
+				"source": "body",
+				"raw": "../decisions/comparable-version.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-mcp",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "cli-commands.md#what-is-checked-and-what-is-not",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-mcp",
+				"to": "decisions/bundle-access",
+				"source": "body",
+				"raw": "../decisions/bundle-access.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-mcp",
+				"to": "decisions/profile-code-grants",
+				"source": "body",
+				"raw": "../decisions/profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-mcp",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "cli-commands.md#a-mounted-code-repository",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-mcp",
+				"to": "decisions/repository-scope",
+				"source": "body",
+				"raw": "../decisions/repository-scope.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-mcp",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "cli-commands.md#okfit-sync",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-mcp",
+				"to": "decisions/mcp-one-bundle-per-call",
+				"source": "body",
+				"raw": "../decisions/mcp-one-bundle-per-call.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-mcp",
+				"to": "decisions/invalid-utf8-files",
+				"source": "body",
+				"raw": "../decisions/invalid-utf8-files.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-mcp",
+				"to": "decisions/mcp-writes-only-safe-fixes",
+				"source": "body",
+				"raw": "../decisions/mcp-writes-only-safe-fixes.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-mcp",
+				"to": "interfaces/integrity-frontmatter",
+				"source": "body",
+				"raw": "integrity-frontmatter.md#how-it-is-checked",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-mcp",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "okfit-config-schema.md#secret-detected-and-the-betterleaks-config",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-mcp",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "cli-commands.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-mcp",
+				"to": "interfaces/plugin-hooks-contract",
+				"source": "body",
+				"raw": "plugin-hooks-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/okfit-mcp",
+				"to": "decisions/mcp-protocol-versions",
+				"source": "body",
+				"raw": "../decisions/mcp-protocol-versions.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/plugin-hooks-contract",
+				"to": "decisions/profile-code-grants",
+				"source": "body",
+				"raw": "../decisions/profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/plugin-hooks-contract",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "cli-commands.md#what-is-checked-and-what-is-not",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/plugin-hooks-contract",
+				"to": "decisions/missing-mounts",
+				"source": "body",
+				"raw": "../decisions/missing-mounts.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/plugin-hooks-contract",
+				"to": "decisions/posttooluse-hook-scope",
+				"source": "body",
+				"raw": "../decisions/posttooluse-hook-scope.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/plugin-hooks-contract",
+				"to": "decisions/non-concept-markdown-is-skipped",
+				"source": "body",
+				"raw": "../decisions/non-concept-markdown-is-skipped.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/plugin-hooks-contract",
+				"to": "decisions/drift-is-a-signal",
+				"source": "body",
+				"raw": "../decisions/drift-is-a-signal.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/plugin-hooks-contract",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "cli-commands.md#secrets-that-were-not-checked",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/plugin-hooks-contract",
+				"to": "decisions/bundle-access",
+				"source": "body",
+				"raw": "../decisions/bundle-access.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/plugin-hooks-contract",
+				"to": "decisions/access-guard-hook",
+				"source": "body",
+				"raw": "../decisions/access-guard-hook.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/plugin-hooks-contract",
+				"to": "limitations/guard-unread-host-tools",
+				"source": "body",
+				"raw": "../limitations/guard-unread-host-tools.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/plugin-hooks-contract",
+				"to": "limitations/guard-unread-expansions",
+				"source": "body",
+				"raw": "../limitations/guard-unread-expansions.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/plugin-hooks-contract",
+				"to": "decisions/profile-code-grants",
+				"source": "body",
+				"raw": "../decisions/profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/plugin-hooks-contract",
+				"to": "limitations/guard-grant-unread-spellings",
+				"source": "body",
+				"raw": "../limitations/guard-grant-unread-spellings.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/plugin-hooks-contract",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "cli-commands.md#work-a-checkout-has-left-over",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/profile-contract",
+				"to": "decisions/profile-code-trust",
+				"source": "body",
+				"raw": "../decisions/profile-code-trust.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/profile-contract",
+				"to": "decisions/profile-code-grants",
+				"source": "body",
+				"raw": "../decisions/profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/profile-contract",
+				"to": "decisions/profile-contract",
+				"source": "body",
+				"raw": "../decisions/profile-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/profile-contract",
+				"to": "decisions/profile-resolution",
+				"source": "body",
+				"raw": "../decisions/profile-resolution.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/profile-contract",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "okfit-config-schema.md#typesnameshape",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/profile-contract",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "okfit-config-schema.md#stylesname-and-bundle-style",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/profile-contract",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "okfit-config-schema.md#overridesid",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/profile-contract",
+				"to": "decisions/fixes-on-diagnostics",
+				"source": "body",
+				"raw": "../decisions/fixes-on-diagnostics.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "interfaces/profile-contract",
+				"to": "decisions/profile-contract",
+				"source": "body",
+				"raw": "../decisions/profile-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "limitations/betterleaks-sdk-install",
+				"to": "limitations/secrets-on-macos",
+				"source": "body",
+				"raw": "secrets-on-macos.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "limitations/confined-read-race-off-linux",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "limitations/guard-grant-unread-spellings",
+				"to": "limitations/guard-unread-host-tools",
+				"source": "body",
+				"raw": "guard-unread-host-tools.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "limitations/guard-grant-unread-spellings",
+				"to": "interfaces/plugin-hooks-contract",
+				"source": "body",
+				"raw": "../interfaces/plugin-hooks-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "limitations/guard-grant-unread-spellings",
+				"to": "interfaces/plugin-hooks-contract",
+				"source": "body",
+				"raw": "../interfaces/plugin-hooks-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "limitations/guard-grant-unread-spellings",
+				"to": "decisions/access-guard-hook",
+				"source": "body",
+				"raw": "../decisions/access-guard-hook.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "limitations/guard-grant-unread-spellings",
+				"to": "decisions/profile-code-grants",
+				"source": "body",
+				"raw": "../decisions/profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "limitations/guard-grant-unread-spellings",
+				"to": "limitations/guard-unread-host-tools",
+				"source": "body",
+				"raw": "guard-unread-host-tools.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "limitations/guard-grant-unread-spellings",
+				"to": "limitations/guard-unread-expansions",
+				"source": "body",
+				"raw": "guard-unread-expansions.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "limitations/guard-unread-expansions",
+				"to": "decisions/access-guard-hook",
+				"source": "body",
+				"raw": "../decisions/access-guard-hook.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "limitations/guard-unread-expansions",
+				"to": "interfaces/plugin-hooks-contract",
+				"source": "body",
+				"raw": "../interfaces/plugin-hooks-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "limitations/guard-unread-host-tools",
+				"to": "decisions/access-guard-hook",
+				"source": "body",
+				"raw": "../decisions/access-guard-hook.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "limitations/guard-unread-host-tools",
+				"to": "interfaces/plugin-hooks-contract",
+				"source": "body",
+				"raw": "../interfaces/plugin-hooks-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "limitations/lsp-registry-interrupt-windows",
+				"to": "modules/lsp",
+				"source": "body",
+				"raw": "../modules/lsp.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "limitations/mv-cross-bundle-references",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md#okfit-mv",
+				"bundle": "okf"
+			},
+			{
+				"from": "limitations/mv-cross-bundle-references",
+				"to": "decisions/named-references",
+				"source": "body",
+				"raw": "../decisions/named-references.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "limitations/one-bundle-commands",
+				"to": "decisions/cli-acts-on-every-writable-bundle",
+				"source": "body",
+				"raw": "../decisions/cli-acts-on-every-writable-bundle.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "limitations/one-bundle-commands",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "limitations/one-bundle-commands",
+				"to": "roadmaps/multi-bundle-sets",
+				"source": "body",
+				"raw": "../roadmaps/multi-bundle-sets.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/ai-plugins",
+				"to": "conventions/router-links",
+				"source": "body",
+				"raw": "../conventions/router-links.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/ai-plugins",
+				"to": "decisions/test-tiers",
+				"source": "body",
+				"raw": "../decisions/test-tiers.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/ai-plugins",
+				"to": "decisions/access-guard-hook",
+				"source": "body",
+				"raw": "../decisions/access-guard-hook.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/ai-plugins",
+				"to": "interfaces/plugin-hooks-contract",
+				"source": "body",
+				"raw": "../interfaces/plugin-hooks-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/ai-plugins",
+				"to": "decisions/posttooluse-hook-scope",
+				"source": "body",
+				"raw": "../decisions/posttooluse-hook-scope.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/ai-plugins",
+				"to": "decisions/non-concept-markdown-is-skipped",
+				"source": "body",
+				"raw": "../decisions/non-concept-markdown-is-skipped.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/ai-plugins",
+				"to": "modules/lsp",
+				"source": "body",
+				"raw": "lsp.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/ai-plugins",
+				"to": "decisions/integrity-family",
+				"source": "body",
+				"raw": "../decisions/integrity-family.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/ai-plugins",
+				"to": "decisions/drift-is-a-signal",
+				"source": "body",
+				"raw": "../decisions/drift-is-a-signal.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/ai-plugins",
+				"to": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"source": "body",
+				"raw": "../decisions/okfit-keys-carry-x-okfit-prefix.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/ai-plugins",
+				"to": "interfaces/plugin-hooks-contract",
+				"source": "body",
+				"raw": "../interfaces/plugin-hooks-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/ai-plugins",
+				"to": "interfaces/plugin-hooks-contract",
+				"source": "body",
+				"raw": "../interfaces/plugin-hooks-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/ai-plugins",
+				"to": "decisions/bundles-submit-flow",
+				"source": "body",
+				"raw": "../decisions/bundles-submit-flow.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/ai-plugins",
+				"to": "decisions/bundles-settle-flow",
+				"source": "body",
+				"raw": "../decisions/bundles-settle-flow.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/ai-plugins",
+				"to": "modules/lsp",
+				"source": "body",
+				"raw": "lsp.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/cli",
+				"to": "modules/engine",
+				"source": "body",
+				"raw": "engine.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/cli",
+				"to": "decisions/effected-kit-adoption",
+				"source": "body",
+				"raw": "../decisions/effected-kit-adoption.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/cli",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md#what-is-checked-and-what-is-not",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/cli",
+				"to": "modules/engine",
+				"source": "body",
+				"raw": "engine.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/cli",
+				"to": "decisions/profile-code-grants",
+				"source": "body",
+				"raw": "../decisions/profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/cli",
+				"to": "decisions/managed-checkouts",
+				"source": "body",
+				"raw": "../decisions/managed-checkouts.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/cli",
+				"to": "decisions/mount-pins",
+				"source": "body",
+				"raw": "../decisions/mount-pins.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/cli",
+				"to": "decisions/bundles-submit-flow",
+				"source": "body",
+				"raw": "../decisions/bundles-submit-flow.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/cli",
+				"to": "decisions/bundles-settle-flow",
+				"source": "body",
+				"raw": "../decisions/bundles-settle-flow.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/cli",
+				"to": "decisions/verification-binds-content",
+				"source": "body",
+				"raw": "../decisions/verification-binds-content.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/cli",
+				"to": "modules/engine",
+				"source": "body",
+				"raw": "engine.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/cli",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/cli",
+				"to": "decisions/repository-scope",
+				"source": "body",
+				"raw": "../decisions/repository-scope.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/cli",
+				"to": "modules/engine",
+				"source": "body",
+				"raw": "engine.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/cli",
+				"to": "decisions/comparable-version",
+				"source": "body",
+				"raw": "../decisions/comparable-version.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/cli",
+				"to": "modules/engine",
+				"source": "body",
+				"raw": "engine.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/cli",
+				"to": "interfaces/telemetry",
+				"source": "body",
+				"raw": "../interfaces/telemetry.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "decisions/comparable-version",
+				"source": "body",
+				"raw": "../decisions/comparable-version.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "../interfaces/okfit-config-schema.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "modules/engine",
+				"source": "body",
+				"raw": "engine.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "modules/engine",
+				"source": "body",
+				"raw": "engine.md#severity-layers",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "decisions/fixes-on-diagnostics",
+				"source": "body",
+				"raw": "../decisions/fixes-on-diagnostics.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "decisions/integrity-family",
+				"source": "body",
+				"raw": "../decisions/integrity-family.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "interfaces/integrity-frontmatter",
+				"source": "body",
+				"raw": "../interfaces/integrity-frontmatter.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"source": "body",
+				"raw": "../decisions/okfit-keys-carry-x-okfit-prefix.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "decisions/declared-okf-version-gates-fallbacks",
+				"source": "body",
+				"raw": "../decisions/declared-okf-version-gates-fallbacks.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "decisions/root-index-metadata-is-kept",
+				"source": "body",
+				"raw": "../decisions/root-index-metadata-is-kept.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "decisions/content-tolerant-loading",
+				"source": "body",
+				"raw": "../decisions/content-tolerant-loading.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "decisions/non-concept-markdown-is-skipped",
+				"source": "body",
+				"raw": "../decisions/non-concept-markdown-is-skipped.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "decisions/superseded-by-is-followed",
+				"source": "body",
+				"raw": "../decisions/superseded-by-is-followed.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "decisions/declared-okf-version-gates-fallbacks",
+				"source": "body",
+				"raw": "../decisions/declared-okf-version-gates-fallbacks.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "interfaces/profile-contract",
+				"source": "body",
+				"raw": "../interfaces/profile-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "decisions/profile-contract",
+				"source": "body",
+				"raw": "../decisions/profile-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "../interfaces/okfit-config-schema.md#typesnameshape",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "../interfaces/okfit-config-schema.md#stylesname-and-bundle-style",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "decisions/fixes-on-diagnostics",
+				"source": "body",
+				"raw": "../decisions/fixes-on-diagnostics.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "../interfaces/okfit-config-schema.md#cited_concept_missing",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "decisions/engine-check-contract",
+				"source": "body",
+				"raw": "../decisions/engine-check-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/core",
+				"to": "interfaces/profile-contract",
+				"source": "body",
+				"raw": "../interfaces/profile-contract.md#the-code-module",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/engine-front-end-split",
+				"source": "body",
+				"raw": "../decisions/engine-front-end-split.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/comparable-version",
+				"source": "body",
+				"raw": "../decisions/comparable-version.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/effected-kit-adoption",
+				"source": "body",
+				"raw": "../decisions/effected-kit-adoption.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/integrity-family",
+				"source": "body",
+				"raw": "../decisions/integrity-family.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/cited-code-changed-signal",
+				"source": "body",
+				"raw": "../decisions/cited-code-changed-signal.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"source": "body",
+				"raw": "../decisions/okfit-keys-carry-x-okfit-prefix.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/stale-verify",
+				"source": "body",
+				"raw": "../decisions/stale-verify.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/fixes-on-diagnostics",
+				"source": "body",
+				"raw": "../decisions/fixes-on-diagnostics.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/migration-is-a-report",
+				"source": "body",
+				"raw": "../decisions/migration-is-a-report.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/engine-concept-query-layer",
+				"source": "body",
+				"raw": "../decisions/engine-concept-query-layer.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/sync-log-days",
+				"source": "body",
+				"raw": "../decisions/sync-log-days.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/sync-staged-stamps",
+				"source": "body",
+				"raw": "../decisions/sync-staged-stamps.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/mcp-writes-only-safe-fixes",
+				"source": "body",
+				"raw": "../decisions/mcp-writes-only-safe-fixes.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/root-index-metadata-is-kept",
+				"source": "body",
+				"raw": "../decisions/root-index-metadata-is-kept.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/declared-okf-version-gates-fallbacks",
+				"source": "body",
+				"raw": "../decisions/declared-okf-version-gates-fallbacks.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/invalid-utf8-files",
+				"source": "body",
+				"raw": "../decisions/invalid-utf8-files.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "limitations/confined-read-race-off-linux",
+				"source": "body",
+				"raw": "../limitations/confined-read-race-off-linux.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/concept-outside-repository-is-a-typed-failure",
+				"source": "body",
+				"raw": "../decisions/concept-outside-repository-is-a-typed-failure.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/repository-resources",
+				"source": "body",
+				"raw": "../decisions/repository-resources.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/repository-scope",
+				"source": "body",
+				"raw": "../decisions/repository-scope.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/unknown-status-is-not-current",
+				"source": "body",
+				"raw": "../decisions/unknown-status-is-not-current.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "roadmaps/multi-bundle-sets",
+				"source": "body",
+				"raw": "../roadmaps/multi-bundle-sets.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/config-authority",
+				"source": "body",
+				"raw": "../decisions/config-authority.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "interfaces/profile-contract",
+				"source": "body",
+				"raw": "../interfaces/profile-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/profile-contract",
+				"source": "body",
+				"raw": "../decisions/profile-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "../interfaces/okfit-config-schema.md#markdowncustom_rulesid",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/profile-resolution",
+				"source": "body",
+				"raw": "../decisions/profile-resolution.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/profile-code-grants",
+				"source": "body",
+				"raw": "../decisions/profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/profile-code-trust",
+				"source": "body",
+				"raw": "../decisions/profile-code-trust.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/profile-code-grants",
+				"source": "body",
+				"raw": "../decisions/profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/untrusted-checkout-git",
+				"source": "body",
+				"raw": "../decisions/untrusted-checkout-git.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/bundle-access",
+				"source": "body",
+				"raw": "../decisions/bundle-access.md#a-bundles-own-ceiling",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/private-bundles",
+				"source": "body",
+				"raw": "../decisions/private-bundles.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/refused-link-classes",
+				"source": "body",
+				"raw": "../decisions/refused-link-classes.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "../interfaces/okfit-config-schema.md#stylesname-and-bundle-style",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/untrusted-checkout-git",
+				"source": "body",
+				"raw": "../decisions/untrusted-checkout-git.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/managed-checkouts",
+				"source": "body",
+				"raw": "../decisions/managed-checkouts.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/mount-pins",
+				"source": "body",
+				"raw": "../decisions/mount-pins.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/bundles-settle-flow",
+				"source": "body",
+				"raw": "../decisions/bundles-settle-flow.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/bundles-submit-flow",
+				"source": "body",
+				"raw": "../decisions/bundles-submit-flow.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "modules/core",
+				"source": "body",
+				"raw": "core.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/engine-check-contract",
+				"source": "body",
+				"raw": "../decisions/engine-check-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/frontmatter-edits",
+				"source": "body",
+				"raw": "../decisions/frontmatter-edits.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/fact-graph-on-effect-reactivity",
+				"source": "body",
+				"raw": "../decisions/fact-graph-on-effect-reactivity.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "interfaces/telemetry",
+				"source": "body",
+				"raw": "../interfaces/telemetry.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/profile-code-trust",
+				"source": "body",
+				"raw": "../decisions/profile-code-trust.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/suppressions",
+				"source": "body",
+				"raw": "../decisions/suppressions.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "modules/core",
+				"source": "body",
+				"raw": "core.md#document-shapes",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "modules/core",
+				"source": "body",
+				"raw": "core.md#the-check-contract-and-the-split-loader",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/engine-check-contract",
+				"source": "body",
+				"raw": "../decisions/engine-check-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/engine-check-contract",
+				"source": "body",
+				"raw": "../decisions/engine-check-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/secrets-through-betterleaks",
+				"source": "body",
+				"raw": "../decisions/secrets-through-betterleaks.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "limitations/betterleaks-sdk-install",
+				"source": "body",
+				"raw": "../limitations/betterleaks-sdk-install.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md#what-is-checked-and-what-is-not",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/lsp-keeps-last-good-config",
+				"source": "body",
+				"raw": "../decisions/lsp-keeps-last-good-config.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/profile-resolution",
+				"source": "body",
+				"raw": "../decisions/profile-resolution.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "decisions/test-tiers",
+				"source": "body",
+				"raw": "../decisions/test-tiers.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/engine",
+				"to": "interfaces/telemetry",
+				"source": "body",
+				"raw": "../interfaces/telemetry.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "modules/engine",
+				"source": "body",
+				"raw": "engine.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "modules/mcp",
+				"source": "body",
+				"raw": "mcp.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "decisions/frontmatter-edits",
+				"source": "body",
+				"raw": "../decisions/frontmatter-edits.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "decisions/lsp-one-bundle-per-document",
+				"source": "body",
+				"raw": "../decisions/lsp-one-bundle-per-document.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "decisions/lsp-keeps-last-good-config",
+				"source": "body",
+				"raw": "../decisions/lsp-keeps-last-good-config.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "decisions/lsp-keeps-last-good-config",
+				"source": "body",
+				"raw": "../decisions/lsp-keeps-last-good-config.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "decisions/profile-resolution",
+				"source": "body",
+				"raw": "../decisions/profile-resolution.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "decisions/suppressions",
+				"source": "body",
+				"raw": "../decisions/suppressions.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "decisions/fixes-on-diagnostics",
+				"source": "body",
+				"raw": "../decisions/fixes-on-diagnostics.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "../interfaces/okfit-config-schema.md#typesnameshape",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "modules/engine",
+				"source": "body",
+				"raw": "engine.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"source": "body",
+				"raw": "../decisions/okfit-keys-carry-x-okfit-prefix.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "modules/vscode-extension",
+				"source": "body",
+				"raw": "vscode-extension.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "decisions/profile-code-trust",
+				"source": "body",
+				"raw": "../decisions/profile-code-trust.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "decisions/lsp-reference-transport",
+				"source": "body",
+				"raw": "../decisions/lsp-reference-transport.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "decisions/lsp-one-bundle-per-document",
+				"source": "body",
+				"raw": "../decisions/lsp-one-bundle-per-document.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "decisions/repository-scope",
+				"source": "body",
+				"raw": "../decisions/repository-scope.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "decisions/server-crash-survival",
+				"source": "body",
+				"raw": "../decisions/server-crash-survival.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "decisions/effected-kit-adoption",
+				"source": "body",
+				"raw": "../decisions/effected-kit-adoption.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "modules/engine",
+				"source": "body",
+				"raw": "engine.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "modules/plugin",
+				"source": "body",
+				"raw": "plugin.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "modules/ai-plugins",
+				"source": "body",
+				"raw": "ai-plugins.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "modules/vscode-extension",
+				"source": "body",
+				"raw": "vscode-extension.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "decisions/lsp-reference-transport",
+				"source": "body",
+				"raw": "../decisions/lsp-reference-transport.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "limitations/lsp-registry-interrupt-windows",
+				"source": "body",
+				"raw": "../limitations/lsp-registry-interrupt-windows.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/lsp",
+				"to": "interfaces/telemetry",
+				"source": "body",
+				"raw": "../interfaces/telemetry.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/mcp",
+				"to": "decisions/integrity-family",
+				"source": "body",
+				"raw": "../decisions/integrity-family.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/mcp",
+				"to": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"source": "body",
+				"raw": "../decisions/okfit-keys-carry-x-okfit-prefix.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/mcp",
+				"to": "interfaces/okfit-mcp",
+				"source": "body",
+				"raw": "../interfaces/okfit-mcp.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/mcp",
+				"to": "modules/profiles",
+				"source": "body",
+				"raw": "profiles.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/mcp",
+				"to": "interfaces/okfit-mcp",
+				"source": "body",
+				"raw": "../interfaces/okfit-mcp.md#masked-secrets",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/mcp",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md#secrets-that-were-not-checked",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/mcp",
+				"to": "decisions/mcp-writes-only-safe-fixes",
+				"source": "body",
+				"raw": "../decisions/mcp-writes-only-safe-fixes.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/mcp",
+				"to": "decisions/engine-check-contract",
+				"source": "body",
+				"raw": "../decisions/engine-check-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/mcp",
+				"to": "modules/engine",
+				"source": "body",
+				"raw": "engine.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/mcp",
+				"to": "decisions/engine-front-end-split",
+				"source": "body",
+				"raw": "../decisions/engine-front-end-split.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/mcp",
+				"to": "decisions/effected-kit-adoption",
+				"source": "body",
+				"raw": "../decisions/effected-kit-adoption.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/mcp",
+				"to": "modules/engine",
+				"source": "body",
+				"raw": "engine.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/mcp",
+				"to": "decisions/mcp-one-bundle-per-call",
+				"source": "body",
+				"raw": "../decisions/mcp-one-bundle-per-call.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/mcp",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md#what-is-checked-and-what-is-not",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/mcp",
+				"to": "decisions/lsp-one-bundle-per-document",
+				"source": "body",
+				"raw": "../decisions/lsp-one-bundle-per-document.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/mcp",
+				"to": "modules/vscode-extension",
+				"source": "body",
+				"raw": "vscode-extension.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/mcp",
+				"to": "decisions/comparable-version",
+				"source": "body",
+				"raw": "../decisions/comparable-version.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/mcp",
+				"to": "decisions/mcp-protocol-versions",
+				"source": "body",
+				"raw": "../decisions/mcp-protocol-versions.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/mcp",
+				"to": "interfaces/telemetry",
+				"source": "body",
+				"raw": "../interfaces/telemetry.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/plugin",
+				"to": "modules/lsp",
+				"source": "body",
+				"raw": "lsp.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/plugin",
+				"to": "decisions/comparable-version",
+				"source": "body",
+				"raw": "../decisions/comparable-version.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/plugin",
+				"to": "decisions/engine-front-end-split",
+				"source": "body",
+				"raw": "../decisions/engine-front-end-split.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/plugin",
+				"to": "decisions/plugin-shared-bins",
+				"source": "body",
+				"raw": "../decisions/plugin-shared-bins.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/profiles",
+				"to": "decisions/profile-shapes",
+				"source": "body",
+				"raw": "../decisions/profile-shapes.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/profiles",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "../interfaces/okfit-config-schema.md#stylesname-and-bundle-style",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/profiles",
+				"to": "interfaces/profile-contract",
+				"source": "body",
+				"raw": "../interfaces/profile-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/profiles",
+				"to": "modules/core",
+				"source": "body",
+				"raw": "core.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/profiles",
+				"to": "decisions/actor-allow-list",
+				"source": "body",
+				"raw": "../decisions/actor-allow-list.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/profiles",
+				"to": "decisions/integrity-family",
+				"source": "body",
+				"raw": "../decisions/integrity-family.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/profiles",
+				"to": "decisions/engine-check-contract",
+				"source": "body",
+				"raw": "../decisions/engine-check-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/profiles",
+				"to": "decisions/engine-check-contract",
+				"source": "body",
+				"raw": "../decisions/engine-check-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/profiles",
+				"to": "decisions/unknown-status-is-not-current",
+				"source": "body",
+				"raw": "../decisions/unknown-status-is-not-current.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/profiles",
+				"to": "decisions/verification-binds-content",
+				"source": "body",
+				"raw": "../decisions/verification-binds-content.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/profiles",
+				"to": "decisions/drift-is-a-signal",
+				"source": "body",
+				"raw": "../decisions/drift-is-a-signal.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/profiles",
+				"to": "decisions/okfit-keys-carry-x-okfit-prefix",
+				"source": "body",
+				"raw": "../decisions/okfit-keys-carry-x-okfit-prefix.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/profiles",
+				"to": "modules/core",
+				"source": "body",
+				"raw": "core.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/profiles",
+				"to": "decisions/untrusted-checkout-git",
+				"source": "body",
+				"raw": "../decisions/untrusted-checkout-git.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/scratchpad",
+				"to": "decisions/test-tiers",
+				"source": "body",
+				"raw": "../decisions/test-tiers.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/scratchpad",
+				"to": "glossary/ghost-workspace",
+				"source": "body",
+				"raw": "../glossary/ghost-workspace.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/vscode-extension",
+				"to": "modules/ai-plugins",
+				"source": "body",
+				"raw": "ai-plugins.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/vscode-extension",
+				"to": "decisions/vscode-extension-location",
+				"source": "body",
+				"raw": "../decisions/vscode-extension-location.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/vscode-extension",
+				"to": "modules/lsp",
+				"source": "body",
+				"raw": "lsp.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/vscode-extension",
+				"to": "modules/lsp",
+				"source": "body",
+				"raw": "lsp.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/vscode-extension",
+				"to": "limitations/secrets-on-macos",
+				"source": "body",
+				"raw": "../limitations/secrets-on-macos.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/vscode-extension",
+				"to": "decisions/missing-mounts",
+				"source": "body",
+				"raw": "../decisions/missing-mounts.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/vscode-extension",
+				"to": "decisions/profile-code-grants",
+				"source": "body",
+				"raw": "../decisions/profile-code-grants.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/vscode-extension",
+				"to": "runbooks/publish-vscode-extension",
+				"source": "body",
+				"raw": "../runbooks/publish-vscode-extension.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/vscode-extension",
+				"to": "roadmaps/lsp-server-and-vscode-extension",
+				"source": "body",
+				"raw": "../roadmaps/lsp-server-and-vscode-extension.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/vscode-extension",
+				"to": "modules/lsp",
+				"source": "body",
+				"raw": "lsp.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/vscode-extension",
+				"to": "modules/workspace",
+				"source": "body",
+				"raw": "workspace.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/vscode-extension",
+				"to": "decisions/vscode-extension-location",
+				"source": "body",
+				"raw": "../decisions/vscode-extension-location.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/vscode-extension",
+				"to": "runbooks/publish-vscode-extension",
+				"source": "body",
+				"raw": "../runbooks/publish-vscode-extension.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/vscode-extension",
+				"to": "roadmaps/lsp-server-and-vscode-extension",
+				"source": "body",
+				"raw": "../roadmaps/lsp-server-and-vscode-extension.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/workspace",
+				"to": "modules/ai-plugins",
+				"source": "body",
+				"raw": "ai-plugins.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/workspace",
+				"to": "modules/vscode-extension",
+				"source": "body",
+				"raw": "vscode-extension.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/workspace",
+				"to": "modules/scratchpad",
+				"source": "body",
+				"raw": "scratchpad.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/workspace",
+				"to": "decisions/test-tiers",
+				"source": "body",
+				"raw": "../decisions/test-tiers.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/workspace",
+				"to": "decisions/effected-kit-adoption",
+				"source": "body",
+				"raw": "../decisions/effected-kit-adoption.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/workspace",
+				"to": "decisions/test-tiers",
+				"source": "body",
+				"raw": "../decisions/test-tiers.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "modules/workspace",
+				"to": "decisions/test-tiers",
+				"source": "body",
+				"raw": "../decisions/test-tiers.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "project",
+				"to": "roadmaps/multi-bundle-sets",
+				"source": "body",
+				"raw": "roadmaps/multi-bundle-sets.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "project",
+				"to": "glossary/bundle-set",
+				"source": "body",
+				"raw": "glossary/bundle-set.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/integration-worlds",
+				"to": "decisions/end-state-first-work-model",
+				"source": "body",
+				"raw": "../decisions/end-state-first-work-model.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/integration-worlds",
+				"to": "roadmaps/multi-bundle-sets",
+				"source": "body",
+				"raw": "multi-bundle-sets.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/integration-worlds",
+				"to": "decisions/profile-contract",
+				"source": "body",
+				"raw": "../decisions/profile-contract.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/lsp-server-and-vscode-extension",
+				"to": "modules/engine",
+				"source": "body",
+				"raw": "../modules/engine.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/lsp-server-and-vscode-extension",
+				"to": "modules/cli",
+				"source": "body",
+				"raw": "../modules/cli.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/lsp-server-and-vscode-extension",
+				"to": "modules/mcp",
+				"source": "body",
+				"raw": "../modules/mcp.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/lsp-server-and-vscode-extension",
+				"to": "modules/plugin",
+				"source": "body",
+				"raw": "../modules/plugin.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/lsp-server-and-vscode-extension",
+				"to": "modules/ai-plugins",
+				"source": "body",
+				"raw": "../modules/ai-plugins.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/lsp-server-and-vscode-extension",
+				"to": "decisions/vscode-extension-location",
+				"source": "body",
+				"raw": "../decisions/vscode-extension-location.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/lsp-server-and-vscode-extension",
+				"to": "decisions/lsp-keeps-last-good-config",
+				"source": "body",
+				"raw": "../decisions/lsp-keeps-last-good-config.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/lsp-server-and-vscode-extension",
+				"to": "decisions/frontmatter-edits",
+				"source": "body",
+				"raw": "../decisions/frontmatter-edits.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/bundle-mounts",
+				"source": "body",
+				"raw": "../decisions/bundle-mounts.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/knowledge-repository-layout",
+				"source": "body",
+				"raw": "../decisions/knowledge-repository-layout.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/bundle-set-terms",
+				"source": "body",
+				"raw": "../decisions/bundle-set-terms.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/named-references",
+				"source": "body",
+				"raw": "../decisions/named-references.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/config-authority",
+				"source": "body",
+				"raw": "../decisions/config-authority.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/per-bundle-project-root",
+				"source": "body",
+				"raw": "../decisions/per-bundle-project-root.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/per-bundle-profiles",
+				"source": "body",
+				"raw": "../decisions/per-bundle-profiles.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/local-config-file",
+				"source": "body",
+				"raw": "../decisions/local-config-file.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/bundle-access",
+				"source": "body",
+				"raw": "../decisions/bundle-access.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/missing-mounts",
+				"source": "body",
+				"raw": "../decisions/missing-mounts.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/concurrent-writers",
+				"source": "body",
+				"raw": "../decisions/concurrent-writers.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/managed-checkouts",
+				"source": "body",
+				"raw": "../decisions/managed-checkouts.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/mount-pins",
+				"source": "body",
+				"raw": "../decisions/mount-pins.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/untrusted-checkout-git",
+				"source": "body",
+				"raw": "../decisions/untrusted-checkout-git.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "interfaces/okfit-config-schema",
+				"source": "body",
+				"raw": "../interfaces/okfit-config-schema.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/managed-checkouts",
+				"source": "body",
+				"raw": "../decisions/managed-checkouts.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/mount-pins",
+				"source": "body",
+				"raw": "../decisions/mount-pins.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/untrusted-checkout-git",
+				"source": "body",
+				"raw": "../decisions/untrusted-checkout-git.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "runbooks/mount-bundles-in-ci",
+				"source": "body",
+				"raw": "../runbooks/mount-bundles-in-ci.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/access-guard-hook",
+				"source": "body",
+				"raw": "../decisions/access-guard-hook.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/posttooluse-hook-scope",
+				"source": "body",
+				"raw": "../decisions/posttooluse-hook-scope.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/bundles-submit-flow",
+				"source": "body",
+				"raw": "../decisions/bundles-submit-flow.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/bundles-settle-flow",
+				"source": "body",
+				"raw": "../decisions/bundles-settle-flow.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/mcp-one-bundle-per-call",
+				"source": "body",
+				"raw": "../decisions/mcp-one-bundle-per-call.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "interfaces/okfit-mcp",
+				"source": "body",
+				"raw": "../interfaces/okfit-mcp.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/lsp-one-bundle-per-document",
+				"source": "body",
+				"raw": "../decisions/lsp-one-bundle-per-document.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/cli-acts-on-every-writable-bundle",
+				"source": "body",
+				"raw": "../decisions/cli-acts-on-every-writable-bundle.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "interfaces/cli-commands",
+				"source": "body",
+				"raw": "../interfaces/cli-commands.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "modules/vscode-extension",
+				"source": "body",
+				"raw": "../modules/vscode-extension.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "modules/lsp",
+				"source": "body",
+				"raw": "../modules/lsp.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "conventions/router-links",
+				"source": "body",
+				"raw": "../conventions/router-links.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "runbooks/review-agents-in-ci",
+				"source": "body",
+				"raw": "../runbooks/review-agents-in-ci.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/private-bundles",
+				"source": "body",
+				"raw": "../decisions/private-bundles.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/secrets-through-betterleaks",
+				"source": "body",
+				"raw": "../decisions/secrets-through-betterleaks.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/config-authority",
+				"source": "body",
+				"raw": "../decisions/config-authority.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "decisions/bundle-access",
+				"source": "body",
+				"raw": "../decisions/bundle-access.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "limitations/mv-cross-bundle-references",
+				"source": "body",
+				"raw": "../limitations/mv-cross-bundle-references.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "roadmaps/multi-bundle-sets",
+				"to": "limitations/one-bundle-commands",
+				"source": "body",
+				"raw": "../limitations/one-bundle-commands.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "runbooks/mount-bundles-in-ci",
+				"to": "decisions/mount-pins",
+				"source": "body",
+				"raw": "../decisions/mount-pins.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "runbooks/mount-bundles-in-ci",
+				"to": "runbooks/review-agents-in-ci",
+				"source": "body",
+				"raw": "review-agents-in-ci.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "runbooks/mount-bundles-in-ci",
+				"to": "decisions/missing-mounts",
+				"source": "body",
+				"raw": "../decisions/missing-mounts.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "runbooks/mount-bundles-in-ci",
+				"to": "decisions/cli-exit-codes",
+				"source": "body",
+				"raw": "../decisions/cli-exit-codes.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "runbooks/publish-vscode-extension",
+				"to": "modules/pnpm-plugin",
+				"source": "body",
+				"raw": "../modules/pnpm-plugin.md#catalog-sync",
+				"bundle": "okf"
+			},
+			{
+				"from": "runbooks/publish-vscode-extension",
+				"to": "modules/vscode-extension",
+				"source": "body",
+				"raw": "../modules/vscode-extension.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "runbooks/review-agents-in-ci",
+				"to": "runbooks/mount-bundles-in-ci",
+				"source": "body",
+				"raw": "mount-bundles-in-ci.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "runbooks/review-agents-in-ci",
+				"to": "runbooks/mount-bundles-in-ci",
+				"source": "body",
+				"raw": "mount-bundles-in-ci.md",
+				"bundle": "okf"
+			},
+			{
+				"from": "runbooks/review-agents-in-ci",
+				"to": "decisions/missing-mounts",
+				"source": "body",
+				"raw": "../decisions/missing-mounts.md",
+				"bundle": "okf"
+			}
+		],
+		"cross_edges": [],
+		"bundles": [
+			{
+				"name": "okf",
+				"path": "okf",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 151,
+				"okf_version": "0.3",
+				"profile": "software-project"
+			}
+		],
+		"config_sources": [
+			{
+				"path": "<project>/.config/okfit.toml",
+				"tier": "project"
+			}
+		]
+	},
+	"stderr": []
+}

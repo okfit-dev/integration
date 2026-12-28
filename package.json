@@ -19,7 +19,10 @@
 		"lint:fix": "biome check --write --max-diagnostics=none",
 		"lint:md": "markdownlint-cli2 --config ./lib/configs/.markdownlint-cli2.jsonc",
 		"lint:md:fix": "markdownlint-cli2 --config ./lib/configs/.markdownlint-cli2.jsonc --fix",
-		"prepare": "husky"
+		"prepare": "husky",
+		"test": "node --test \"lib/worlds/__test__/*.test.ts\"",
+		"typecheck": "tsc --noEmit",
+		"worlds": "node lib/worlds/cli.ts"
 	},
 	"devDependencies": {
 		"@okfit/plugin": "catalog:okfit",

@@ -1,0 +1,17 @@
+{
+	"command": "okfit query list --status deprecated",
+	"exit": 0,
+	"stdout": [
+		"bundle conformance (conformance)",
+		"unresolved-a  deprecated  unverified  Note  Note",
+		"unresolved-b  deprecated  unverified  Note  Note",
+		"bundle provenance (provenance)",
+		"bundle publications (publications)",
+		"bundle shapes (shapes)",
+		"bundle style (style)",
+		"bundle references (references)"
+	],
+	"stderr": [
+		"2 concepts in 6 bundles"
+	]
+}

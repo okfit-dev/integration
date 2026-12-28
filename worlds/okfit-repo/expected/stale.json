@@ -1,0 +1,90 @@
+{
+	"command": "okfit stale --format json",
+	"exit": 0,
+	"stdout": {
+		"schema": 1,
+		"okfit_version": "<version>",
+		"engine_version": "<version>",
+		"producer": "okfit",
+		"distribution": "<version>",
+		"okf_version": "0.3",
+		"root": "<project>/okf",
+		"profile": "software-project",
+		"as_of": "2026-12-28T00:00:00.000Z",
+		"summary": {
+			"concepts": 151,
+			"stale": 8,
+			"malformed": 0
+		},
+		"items": [
+			{
+				"id": "conventions/cli-process-reads",
+				"stale_after": "2026-12-05T00:00:00.000Z",
+				"days_past": 23,
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/commit-rules",
+				"stale_after": "2026-12-05T00:00:00.000Z",
+				"days_past": 23,
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/effect-v4-pinned-version",
+				"stale_after": "2026-12-05T00:00:00.000Z",
+				"days_past": 23,
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/private-in-source",
+				"stale_after": "2026-12-05T00:00:00.000Z",
+				"days_past": 23,
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/profiles-process-reads",
+				"stale_after": "2026-12-05T00:00:00.000Z",
+				"days_past": 23,
+				"bundle": "okf"
+			},
+			{
+				"id": "conventions/relative-imports-js-extension",
+				"stale_after": "2026-12-05T00:00:00.000Z",
+				"days_past": 23,
+				"bundle": "okf"
+			},
+			{
+				"id": "roadmaps/documentation-site",
+				"stale_after": "2026-12-28T00:00:00.000Z",
+				"days_past": 0,
+				"bundle": "okf"
+			},
+			{
+				"id": "roadmaps/lsp-server-and-vscode-extension",
+				"stale_after": "2026-12-21T00:00:00.000Z",
+				"days_past": 7,
+				"bundle": "okf"
+			}
+		],
+		"malformed": [],
+		"bundles": [
+			{
+				"name": "okf",
+				"path": "okf",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 151,
+				"okf_version": "0.3",
+				"profile": "software-project"
+			}
+		],
+		"config_sources": [
+			{
+				"path": "<project>/.config/okfit.toml",
+				"tier": "project"
+			}
+		]
+	},
+	"stderr": []
+}

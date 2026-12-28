@@ -1,0 +1,13 @@
+{
+	"command": "okfit query neighbors clean --bundle conformance",
+	"exit": 0,
+	"stdout": [
+		"outgoing:",
+		"  (none)",
+		"incoming:",
+		"  <- broken-a (concept)",
+		"  <- orphan-a (concept)",
+		"  <- orphan-b (concept)"
+	],
+	"stderr": []
+}

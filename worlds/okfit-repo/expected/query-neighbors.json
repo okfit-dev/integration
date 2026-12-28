@@ -1,0 +1,229 @@
+{
+	"command": "okfit query neighbors decisions/profile-contract --format json",
+	"exit": 0,
+	"stdout": {
+		"schema": 1,
+		"okfit_version": "<version>",
+		"engine_version": "<version>",
+		"distribution": "<version>",
+		"id": "decisions/profile-contract",
+		"bundle": "okf",
+		"outgoing": [
+			{
+				"id": "interfaces/profile-contract",
+				"kind": "concept",
+				"summary": {
+					"id": "interfaces/profile-contract",
+					"type": "Interface",
+					"title": "The profile contract",
+					"description": "What a profile is to okfit, the okfit-profile.toml manifest and its tables, the optional code module and the ProfileApi it receives, the namespaced ids and codes, the contract version, the reserved names, how a profile is loaded and matched, and the findings a refusal makes.",
+					"status": "draft",
+					"raw_status": null,
+					"tags": [
+						"architecture",
+						"config"
+					],
+					"path": "interfaces/profile-contract.md",
+					"tier": "unverified",
+					"integrity": "none",
+					"cited": "none",
+					"stale": false,
+					"staleness": "unknown",
+					"bundle": "okf"
+				},
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profile-code-trust",
+				"kind": "concept",
+				"summary": {
+					"id": "decisions/profile-code-trust",
+					"type": "Decision",
+					"title": "Profile code runs only where the consumer's own config lets it, and false wins",
+					"description": "Who may switch the code of a profile that is not built in on or off, which bundles may run it, what okfit reports when it does not run, and what the switch cannot protect against.",
+					"status": "stable",
+					"raw_status": null,
+					"tags": [
+						"architecture",
+						"config",
+						"security"
+					],
+					"path": "decisions/profile-code-trust.md",
+					"tier": "human-reviewed",
+					"integrity": "current",
+					"cited": "not-recorded",
+					"stale": false,
+					"staleness": "unknown",
+					"bundle": "okf"
+				},
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profile-code-grants",
+				"kind": "concept",
+				"summary": {
+					"id": "decisions/profile-code-grants",
+					"type": "Decision",
+					"title": "Profile code also needs a grant the user made on this machine, and an agent cannot make one",
+					"description": "Why allow_code = true in a repository's own config is no longer enough to run its profile code, where the per-user grant lives, what it is keyed on and pins by default, how CI and a foreign-owned checkout get through, how an agent is kept from granting, and what none of it covers.",
+					"status": "stable",
+					"raw_status": null,
+					"tags": [
+						"architecture",
+						"config",
+						"security"
+					],
+					"path": "decisions/profile-code-grants.md",
+					"tier": "human-reviewed",
+					"integrity": "current",
+					"cited": "not-recorded",
+					"stale": false,
+					"staleness": "unknown",
+					"bundle": "okf"
+				},
+				"bundle": "okf"
+			},
+			{
+				"id": "decisions/profile-resolution",
+				"kind": "concept",
+				"summary": {
+					"id": "decisions/profile-resolution",
+					"type": "Decision",
+					"title": "A profile resolves from a path or a package, inside the repository that names it",
+					"description": "How [bundle.profile] names a profile that is not built in, where the manifest and its code module may live, when the code runs, and how a load is kept per revision.",
+					"status": "stable",
+					"raw_status": null,
+					"tags": [
+						"architecture",
+						"config",
+						"security"
+					],
+					"path": "decisions/profile-resolution.md",
+					"tier": "human-reviewed",
+					"integrity": "current",
+					"cited": "not-recorded",
+					"stale": false,
+					"staleness": "unknown",
+					"bundle": "okf"
+				},
+				"bundle": "okf"
+			}
+		],
+		"incoming": [
+			{
+				"id": "interfaces/profile-contract",
+				"kind": "concept",
+				"summary": {
+					"id": "interfaces/profile-contract",
+					"type": "Interface",
+					"title": "The profile contract",
+					"description": "What a profile is to okfit, the okfit-profile.toml manifest and its tables, the optional code module and the ProfileApi it receives, the namespaced ids and codes, the contract version, the reserved names, how a profile is loaded and matched, and the findings a refusal makes.",
+					"status": "draft",
+					"raw_status": null,
+					"tags": [
+						"architecture",
+						"config"
+					],
+					"path": "interfaces/profile-contract.md",
+					"tier": "unverified",
+					"integrity": "none",
+					"cited": "none",
+					"stale": false,
+					"staleness": "unknown",
+					"bundle": "okf"
+				},
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/core",
+				"kind": "concept",
+				"summary": {
+					"id": "modules/core",
+					"type": "Module",
+					"title": "Core",
+					"description": "The no-internal-deps base package -- OKF frontmatter schemas, bundle loading, the link graph, derivation, and validation, with no opinions about bundle content.",
+					"status": "stable",
+					"raw_status": null,
+					"tags": [
+						"architecture"
+					],
+					"path": "modules/core.md",
+					"tier": "unverified",
+					"integrity": "none",
+					"cited": "none",
+					"stale": false,
+					"staleness": "unknown",
+					"bundle": "okf"
+				},
+				"bundle": "okf"
+			},
+			{
+				"id": "modules/engine",
+				"kind": "concept",
+				"summary": {
+					"id": "modules/engine",
+					"type": "Module",
+					"title": "Engine",
+					"description": "The shared okfit engine -- platform layer, config discovery, and the validate/verify/sync/init/context programs both the CLI and the MCP server depend on directly.",
+					"status": "stable",
+					"raw_status": null,
+					"tags": [
+						"architecture"
+					],
+					"path": "modules/engine.md",
+					"tier": "human-reviewed",
+					"integrity": "current",
+					"cited": "none",
+					"stale": false,
+					"staleness": "unknown",
+					"bundle": "okf"
+				},
+				"bundle": "okf"
+			},
+			{
+				"id": "roadmaps/integration-worlds",
+				"kind": "concept",
+				"summary": {
+					"id": "roadmaps/integration-worlds",
+					"type": "Roadmap",
+					"title": "Integration worlds, from okfit's own repository to a city-guide organization",
+					"description": "The forward work for the end-state-first work model: an okfit-dev/integration repository whose world branches hold a bundle set and the report okfit is expected to produce, run against by okfit-dev/action's integration tests and the plugin evals. World one is okfit's own repository; a far-future world, open-city, exercises plugin loading, shared facets and document-domain rules.",
+					"status": "draft",
+					"raw_status": null,
+					"tags": [
+						"architecture",
+						"testing",
+						"ci"
+					],
+					"path": "roadmaps/integration-worlds.md",
+					"tier": "unverified",
+					"integrity": "none",
+					"cited": "none",
+					"stale": false,
+					"staleness": "fresh",
+					"bundle": "okf"
+				},
+				"bundle": "okf"
+			}
+		],
+		"bundles": [
+			{
+				"name": "okf",
+				"path": "okf",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 151,
+				"okf_version": "0.3",
+				"profile": "software-project"
+			}
+		],
+		"config_sources": [
+			{
+				"path": "<project>/.config/okfit.toml",
+				"tier": "project"
+			}
+		]
+	},
+	"stderr": []
+}

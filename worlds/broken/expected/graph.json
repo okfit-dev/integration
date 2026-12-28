@@ -1,0 +1,614 @@
+{
+	"command": "okfit graph --format json",
+	"exit": 0,
+	"stdout": {
+		"schema": 1,
+		"okfit_version": "<version>",
+		"engine_version": "<version>",
+		"producer": "okfit",
+		"distribution": "<version>",
+		"okf_version": null,
+		"root": "<project>",
+		"profile": null,
+		"summary": {
+			"nodes": 81,
+			"edges": 15
+		},
+		"nodes": [
+			{
+				"id": "before-change",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "broken-a",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "broken-b",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "cites-a",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "cites-b",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "clean",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "computation",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "deep/inner/x",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "email",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "entry",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "family",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "footnotes-b",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "footnotes",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "gated-a",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "gated-b",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "legacy",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "loose/inner",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "malformed",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "mystery",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "no-status-a",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "no-status-b",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "orphan-a",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "orphan-b",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "prefix-a",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "prefix-b",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "rtl‮dir/a",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "rtl‮dir/b",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "strict-a",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "strict-b",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "unknown-verifier",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "unresolved-a",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "unresolved-b",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "wrapped",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "zero​width",
+				"kind": "concept",
+				"bundle": "conformance"
+			},
+			{
+				"id": "missing.md",
+				"kind": "missing",
+				"bundle": "conformance"
+			},
+			{
+				"id": "also-missing.md",
+				"kind": "missing",
+				"bundle": "conformance"
+			},
+			{
+				"id": "README.md",
+				"kind": "file",
+				"bundle": "conformance"
+			},
+			{
+				"id": "body-drift",
+				"kind": "concept",
+				"bundle": "provenance"
+			},
+			{
+				"id": "future-a",
+				"kind": "concept",
+				"bundle": "provenance"
+			},
+			{
+				"id": "future-b",
+				"kind": "concept",
+				"bundle": "provenance"
+			},
+			{
+				"id": "git-drift-a",
+				"kind": "concept",
+				"bundle": "provenance"
+			},
+			{
+				"id": "git-drift-b",
+				"kind": "concept",
+				"bundle": "provenance"
+			},
+			{
+				"id": "missing-generated-a",
+				"kind": "concept",
+				"bundle": "provenance"
+			},
+			{
+				"id": "missing-generated-b",
+				"kind": "concept",
+				"bundle": "provenance"
+			},
+			{
+				"id": "resources-a",
+				"kind": "concept",
+				"bundle": "provenance"
+			},
+			{
+				"id": "resources-b",
+				"kind": "concept",
+				"bundle": "provenance"
+			},
+			{
+				"id": "stale-a",
+				"kind": "concept",
+				"bundle": "provenance"
+			},
+			{
+				"id": "stale-b",
+				"kind": "concept",
+				"bundle": "provenance"
+			},
+			{
+				"id": "surface-a",
+				"kind": "concept",
+				"bundle": "provenance"
+			},
+			{
+				"id": "surface-b",
+				"kind": "concept",
+				"bundle": "provenance"
+			},
+			{
+				"id": "unbound-a",
+				"kind": "concept",
+				"bundle": "provenance"
+			},
+			{
+				"id": "unbound-b",
+				"kind": "concept",
+				"bundle": "provenance"
+			},
+			{
+				"id": "gone.txt",
+				"kind": "missing",
+				"bundle": "provenance"
+			},
+			{
+				"id": "gone-too.txt",
+				"kind": "missing",
+				"bundle": "provenance"
+			},
+			{
+				"id": "src/**/*.ts",
+				"kind": "missing",
+				"bundle": "provenance"
+			},
+			{
+				"id": "docs/**/*.md",
+				"kind": "missing",
+				"bundle": "provenance"
+			},
+			{
+				"id": "conventions/a",
+				"kind": "concept",
+				"bundle": "publications"
+			},
+			{
+				"id": "conventions/b",
+				"kind": "concept",
+				"bundle": "publications"
+			},
+			{
+				"id": "project",
+				"kind": "concept",
+				"bundle": "publications"
+			},
+			{
+				"id": "publications/drift",
+				"kind": "concept",
+				"bundle": "publications"
+			},
+			{
+				"id": "publications/orphan-a",
+				"kind": "concept",
+				"bundle": "publications"
+			},
+			{
+				"id": "publications/orphan-b",
+				"kind": "concept",
+				"bundle": "publications"
+			},
+			{
+				"id": "surfaces/readme",
+				"kind": "concept",
+				"bundle": "publications"
+			},
+			{
+				"id": "PAGE.md",
+				"kind": "file",
+				"bundle": "publications"
+			},
+			{
+				"id": "fixture",
+				"kind": "concept",
+				"bundle": "shapes"
+			},
+			{
+				"id": "glossary-no-title",
+				"kind": "concept",
+				"bundle": "shapes"
+			},
+			{
+				"id": "glossary-notes",
+				"kind": "concept",
+				"bundle": "shapes"
+			},
+			{
+				"id": "glossary-ok",
+				"kind": "concept",
+				"bundle": "shapes"
+			},
+			{
+				"id": "note",
+				"kind": "concept",
+				"bundle": "shapes"
+			},
+			{
+				"id": "runbook-content",
+				"kind": "concept",
+				"bundle": "shapes"
+			},
+			{
+				"id": "runbook-draft",
+				"kind": "concept",
+				"bundle": "shapes"
+			},
+			{
+				"id": "runbook-duplicate",
+				"kind": "concept",
+				"bundle": "shapes"
+			},
+			{
+				"id": "runbook-empty-steps",
+				"kind": "concept",
+				"bundle": "shapes"
+			},
+			{
+				"id": "runbook-missing",
+				"kind": "concept",
+				"bundle": "shapes"
+			},
+			{
+				"id": "runbook-no-title",
+				"kind": "concept",
+				"bundle": "shapes"
+			},
+			{
+				"id": "runbook-ok",
+				"kind": "concept",
+				"bundle": "shapes"
+			},
+			{
+				"id": "runbook-order",
+				"kind": "concept",
+				"bundle": "shapes"
+			},
+			{
+				"id": "a",
+				"kind": "concept",
+				"bundle": "style"
+			},
+			{
+				"id": "project",
+				"kind": "concept",
+				"bundle": "style"
+			},
+			{
+				"id": "idea-a",
+				"kind": "concept",
+				"bundle": "references"
+			},
+			{
+				"id": "idea-b",
+				"kind": "concept",
+				"bundle": "references"
+			}
+		],
+		"edges": [
+			{
+				"from": "broken-a",
+				"to": "missing.md",
+				"source": "body",
+				"raw": "missing.md",
+				"bundle": "conformance"
+			},
+			{
+				"from": "broken-a",
+				"to": "clean",
+				"source": "body",
+				"raw": "clean.md#nowhere",
+				"bundle": "conformance"
+			},
+			{
+				"from": "broken-b",
+				"to": "also-missing.md",
+				"source": "body",
+				"raw": "also-missing.md",
+				"bundle": "conformance"
+			},
+			{
+				"from": "orphan-a",
+				"to": "clean",
+				"source": "frontmatter",
+				"field": "superseded_by",
+				"raw": "clean.md",
+				"bundle": "conformance"
+			},
+			{
+				"from": "orphan-b",
+				"to": "clean",
+				"source": "frontmatter",
+				"field": "superseded_by",
+				"raw": "clean.md",
+				"bundle": "conformance"
+			},
+			{
+				"from": "unresolved-a",
+				"to": "README.md",
+				"source": "frontmatter",
+				"field": "superseded_by",
+				"raw": "README.md",
+				"bundle": "conformance"
+			},
+			{
+				"from": "unresolved-b",
+				"to": "unresolved-b",
+				"source": "frontmatter",
+				"field": "superseded_by",
+				"raw": "unresolved-b.md",
+				"bundle": "conformance"
+			},
+			{
+				"from": "resources-a",
+				"to": "gone.txt",
+				"source": "frontmatter",
+				"field": "resource",
+				"raw": "gone.txt",
+				"bundle": "provenance"
+			},
+			{
+				"from": "resources-b",
+				"to": "gone-too.txt",
+				"source": "frontmatter",
+				"field": "resource",
+				"raw": "gone-too.txt",
+				"bundle": "provenance"
+			},
+			{
+				"from": "surface-a",
+				"to": "src/**/*.ts",
+				"source": "frontmatter",
+				"field": "resource",
+				"raw": "src/**/*.ts",
+				"bundle": "provenance"
+			},
+			{
+				"from": "surface-b",
+				"to": "docs/**/*.md",
+				"source": "frontmatter",
+				"field": "resource",
+				"raw": "docs/**/*.md",
+				"bundle": "provenance"
+			},
+			{
+				"from": "publications/drift",
+				"to": "PAGE.md",
+				"source": "frontmatter",
+				"field": "resource",
+				"raw": "../PAGE.md",
+				"bundle": "publications"
+			},
+			{
+				"from": "publications/orphan-a",
+				"to": "PAGE.md",
+				"source": "frontmatter",
+				"field": "resource",
+				"raw": "../PAGE.md",
+				"bundle": "publications"
+			},
+			{
+				"from": "publications/orphan-b",
+				"to": "PAGE.md",
+				"source": "frontmatter",
+				"field": "resource",
+				"raw": "../PAGE.md",
+				"bundle": "publications"
+			},
+			{
+				"from": "surfaces/readme",
+				"to": "PAGE.md",
+				"source": "frontmatter",
+				"field": "resource",
+				"raw": "../PAGE.md",
+				"bundle": "publications"
+			}
+		],
+		"cross_edges": [],
+		"bundles": [
+			{
+				"name": "conformance",
+				"path": "conformance",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 34,
+				"okf_version": "0.3",
+				"profile": null
+			},
+			{
+				"name": "provenance",
+				"path": "provenance",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 15,
+				"okf_version": "0.3",
+				"profile": null
+			},
+			{
+				"name": "publications",
+				"path": "publications",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 7,
+				"okf_version": "0.3",
+				"profile": "software-project"
+			},
+			{
+				"name": "shapes",
+				"path": "shapes",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 13,
+				"okf_version": "0.3",
+				"profile": null
+			},
+			{
+				"name": "style",
+				"path": "style",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 2,
+				"okf_version": "0.3",
+				"profile": "software-project"
+			},
+			{
+				"name": "references",
+				"path": "references",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 2,
+				"okf_version": null,
+				"profile": null
+			}
+		],
+		"config_sources": [
+			{
+				"path": "<project>/okfit.toml",
+				"tier": "project"
+			}
+		]
+	},
+	"stderr": []
+}

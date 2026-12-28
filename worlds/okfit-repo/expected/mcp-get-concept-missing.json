@@ -1,0 +1,24 @@
+{
+	"content": [
+		{
+			"type": "text",
+			"text": "<structuredContent>"
+		}
+	],
+	"structuredContent": {
+		"ok": false,
+		"error": {
+			"_tag": "QueryConceptNotFoundError",
+			"message": "no concept \"decisions/no-such-page\" in this bundle",
+			"remediation": {
+				"hint": "Call list_concepts to see the ids this bundle contains.",
+				"suggestedTool": "list_concepts"
+			},
+			"id": "decisions/no-such-page",
+			"reason": "not-a-concept",
+			"project_root": "<project>",
+			"bundle_root": "<project>/okf"
+		}
+	},
+	"isError": false
+}

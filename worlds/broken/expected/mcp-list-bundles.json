@@ -1,0 +1,211 @@
+{
+	"content": [
+		{
+			"type": "text",
+			"text": "<structuredContent>"
+		}
+	],
+	"structuredContent": {
+		"project_root": "<project>",
+		"own": "conformance",
+		"bundles": [
+			{
+				"name": "conformance",
+				"path": "conformance",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"purpose": null,
+				"description": null,
+				"concepts": 34,
+				"okf_version": "0.3",
+				"profile": null
+			},
+			{
+				"name": "provenance",
+				"path": "provenance",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"purpose": null,
+				"description": null,
+				"concepts": 15,
+				"okf_version": "0.3",
+				"profile": null
+			},
+			{
+				"name": "publications",
+				"path": "publications",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"purpose": null,
+				"description": null,
+				"concepts": 7,
+				"okf_version": "0.3",
+				"profile": "software-project"
+			},
+			{
+				"name": "shapes",
+				"path": "shapes",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"purpose": null,
+				"description": null,
+				"concepts": 13,
+				"okf_version": "0.3",
+				"profile": null
+			},
+			{
+				"name": "style",
+				"path": "style",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"purpose": null,
+				"description": null,
+				"concepts": 2,
+				"okf_version": "0.3",
+				"profile": "software-project"
+			},
+			{
+				"name": "references",
+				"path": "references",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"purpose": null,
+				"description": null,
+				"concepts": 2,
+				"okf_version": null,
+				"profile": null
+			}
+		],
+		"security": {
+			"schema": 1,
+			"secrets": {
+				"state": "unavailable",
+				"reason": "the Betterleaks SDK is not installed",
+				"config": null
+			},
+			"profile_code": {
+				"may_run": false,
+				"decided_by": "config-unset",
+				"covers": "project"
+			},
+			"hooks": {
+				"turned_off_by_okfit_hooks": false
+			},
+			"local_config": {
+				"exists": false,
+				"tracked": null
+			},
+			"bundles": [
+				{
+					"name": "conformance",
+					"state": "present",
+					"access": "read-write",
+					"trust": "own",
+					"secrets": {
+						"state": "not-checked",
+						"reason": "the Betterleaks SDK is not installed"
+					},
+					"own_secrets_config": "project",
+					"unfiltered_text": [
+						"concepts",
+						"index",
+						"vocabulary",
+						"messages"
+					]
+				},
+				{
+					"name": "provenance",
+					"state": "present",
+					"access": "read-write",
+					"trust": "own",
+					"secrets": {
+						"state": "not-checked",
+						"reason": "the Betterleaks SDK is not installed"
+					},
+					"own_secrets_config": "none",
+					"unfiltered_text": [
+						"concepts",
+						"index",
+						"vocabulary",
+						"messages"
+					]
+				},
+				{
+					"name": "publications",
+					"state": "present",
+					"access": "read-write",
+					"trust": "own",
+					"secrets": {
+						"state": "not-checked",
+						"reason": "the Betterleaks SDK is not installed"
+					},
+					"own_secrets_config": "none",
+					"unfiltered_text": [
+						"concepts",
+						"index",
+						"vocabulary",
+						"messages"
+					]
+				},
+				{
+					"name": "shapes",
+					"state": "present",
+					"access": "read-write",
+					"trust": "own",
+					"secrets": {
+						"state": "not-checked",
+						"reason": "the Betterleaks SDK is not installed"
+					},
+					"own_secrets_config": "none",
+					"unfiltered_text": [
+						"concepts",
+						"index",
+						"vocabulary",
+						"messages"
+					]
+				},
+				{
+					"name": "style",
+					"state": "present",
+					"access": "read-write",
+					"trust": "own",
+					"secrets": {
+						"state": "not-checked",
+						"reason": "the Betterleaks SDK is not installed"
+					},
+					"own_secrets_config": "none",
+					"unfiltered_text": [
+						"concepts",
+						"index",
+						"vocabulary",
+						"messages"
+					]
+				},
+				{
+					"name": "references",
+					"state": "present",
+					"access": "read-write",
+					"trust": "own",
+					"secrets": {
+						"state": "not-checked",
+						"reason": "the Betterleaks SDK is not installed"
+					},
+					"own_secrets_config": "none",
+					"unfiltered_text": [
+						"concepts",
+						"index",
+						"vocabulary",
+						"messages"
+					]
+				}
+			]
+		}
+	},
+	"isError": false
+}

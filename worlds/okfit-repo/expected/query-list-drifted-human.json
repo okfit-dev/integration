@@ -1,0 +1,12 @@
+{
+	"command": "okfit query list --drifted",
+	"exit": 0,
+	"stdout": [
+		"decisions/lsp-one-bundle-per-document  stable  drifted  Decision  The language server serves every present bundle, one bundle per document, chosen by path",
+		"decisions/profiles-body-sha256-detects-real-drift  deprecated  drifted  Decision  A body digest inside generated detects real drift, not a rewritten date",
+		"interfaces/plugin-hooks-contract  stable  drifted  Interface  Agent plugin hooks contract"
+	],
+	"stderr": [
+		"3 concepts in okf"
+	]
+}

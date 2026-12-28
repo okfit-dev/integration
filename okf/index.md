@@ -6,7 +6,7 @@ description: What this project is, how it is built, and why it is built that way
 
 # Project
 
-* [okfit integration worlds](project.md) - End-to-end worlds that pin okfit's behavior: bundle sets on their own branches, each with the report okfit must produce.
+* [okfit integration worlds](project.md) - OKF projects in known states, each on its own branch, and the tool that compares okfit's reports on them with recorded ones.
 
 # Subdirectories
 

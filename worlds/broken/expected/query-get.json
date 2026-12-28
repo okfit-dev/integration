@@ -1,0 +1,61 @@
+{
+	"command": "okfit query get footnotes --bundle conformance --format json",
+	"exit": 0,
+	"stdout": {
+		"schema": 1,
+		"okfit_version": "<version>",
+		"engine_version": "<version>",
+		"distribution": "<version>",
+		"concept": {
+			"id": "footnotes",
+			"type": "Note",
+			"title": "Idea",
+			"description": "An idea.",
+			"status": "stable",
+			"raw_status": null,
+			"tags": [],
+			"path": "footnotes.md",
+			"tier": "unverified",
+			"integrity": "none",
+			"cited": "none",
+			"stale": false,
+			"staleness": "unknown",
+			"bundle": "conformance",
+			"drift": null,
+			"cited_changed": [],
+			"replacement": null,
+			"frontmatter": {
+				"type": "Note",
+				"title": "Idea",
+				"description": "An idea.",
+				"status": "stable",
+				"sources": [
+					{
+						"resource": "https://example.com/a",
+						"id": "known"
+					}
+				]
+			},
+			"links": []
+		},
+		"bundles": [
+			{
+				"name": "conformance",
+				"path": "conformance",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 34,
+				"okf_version": "0.3",
+				"profile": null
+			}
+		],
+		"config_sources": [
+			{
+				"path": "<project>/okfit.toml",
+				"tier": "project"
+			}
+		]
+	},
+	"stderr": []
+}

@@ -1,0 +1,3369 @@
+{
+	"command": "okfit context --trust --format json",
+	"exit": 0,
+	"stdout": {
+		"schema": 1,
+		"config_schema_version": "1.0",
+		"cli_version": "<version>",
+		"project_root": "<project>",
+		"bundle_root": "<project>/okf",
+		"config_path": "<project>/.config/okfit.toml",
+		"profile": "software-project",
+		"profile_requested": "software-project",
+		"profile_source": {
+			"origin": "builtin",
+			"name": "software-project",
+			"version": null,
+			"description": "A software repository: its modules, decisions, conventions, interfaces and published docs.",
+			"contract": 1,
+			"path": null,
+			"code_state": "ran",
+			"code_owner_note": null,
+			"state": "committed",
+			"held": null,
+			"grant": null
+		},
+		"index_path": "<project>/okf/index.md",
+		"index_exists": true,
+		"actors": {
+			"agent": "okfit/claude-code"
+		},
+		"types": [
+			{
+				"name": "Consumer",
+				"description": "An external application that consumes this repository and thereby scopes it.",
+				"guidance": "Name the surfaces it exercises, where the edge between the two repositories sits, and the open questions it raises, so the boundary of this repository is read from its consumers rather than inferred. Deprecate it when the consumer stops consuming.",
+				"required": [
+					"x-okfit-repository"
+				],
+				"require_verified": null,
+				"fields": [
+					{
+						"name": "x-okfit-repository",
+						"description": "Where the consumer lives, as a URL or an owner/name pair, since it is outside this repository.",
+						"kind": null,
+						"values": null
+					}
+				],
+				"origin": "profile",
+				"scaffold": {
+					"file": "consumers/{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "x-okfit-repository",
+							"description": "Where the consumer lives, as a URL or an owner/name pair, since it is outside this repository.",
+							"required": true,
+							"kind": null,
+							"values": null
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [],
+				"shape": null
+			},
+			{
+				"name": "Convention",
+				"description": "A rule contributors and agents must follow.",
+				"guidance": "State the rule as an instruction rather than a description of current behaviour. Give it a staleness window so it is re-examined on a cadence instead of rotting silently.",
+				"required": null,
+				"require_verified": null,
+				"fields": [],
+				"origin": "profile",
+				"scaffold": {
+					"file": "conventions/{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [],
+				"shape": {
+					"lead": "optional",
+					"extra_sections": "allow",
+					"order": [
+						"rule",
+						"why",
+						"where-stated"
+					],
+					"sections": [
+						{
+							"id": "rule",
+							"heading": "Rule",
+							"aliases": [],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						},
+						{
+							"id": "why",
+							"heading": "Why",
+							"aliases": [],
+							"required": false,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						},
+						{
+							"id": "where-stated",
+							"heading": "Where stated",
+							"aliases": [
+								"Where it's restated"
+							],
+							"required": false,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						}
+					],
+					"notes": []
+				}
+			},
+			{
+				"name": "DataModel",
+				"description": "An internal source-of-truth structure that other artifacts are derived from.",
+				"guidance": "Document the shape from the maintainer's side: what an entry contains, what is derived from it, and what breaks if an entry is wrong. Distinct from Interface, which documents a promise to consumers.",
+				"required": [
+					"resource"
+				],
+				"require_verified": null,
+				"fields": [
+					{
+						"name": "resource",
+						"description": "A path relative to this concept file, normally escaping the bundle, to the file or directory that holds the structure.",
+						"kind": "path",
+						"values": null
+					}
+				],
+				"origin": "profile",
+				"scaffold": {
+					"file": "models/{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "resource",
+							"description": "A path relative to this concept file, normally escaping the bundle, to the file or directory that holds the structure.",
+							"required": true,
+							"kind": "path",
+							"values": null
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [],
+				"shape": null
+			},
+			{
+				"name": "Decision",
+				"description": "A choice made, the alternatives rejected, and why.",
+				"guidance": "Edit a Decision when the choice still stands and its text has drifted or is incomplete, which voids its verification until a human verifies it again; deprecate it and write a successor only when the choice itself changes and its history matters: set superseded_by on the deprecated Decision to the successor, and supersedes on the successor to the Decision it replaces. Name the file for the topic in two to four words, not the conclusion, which goes in the title.",
+				"required": null,
+				"require_verified": true,
+				"fields": [
+					{
+						"name": "x-okfit-supersedes",
+						"description": "The Decision this one replaces.",
+						"kind": "path",
+						"values": null
+					}
+				],
+				"origin": "profile",
+				"scaffold": {
+					"file": "decisions/{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [],
+				"shape": {
+					"lead": "optional",
+					"extra_sections": "allow",
+					"order": [
+						"context",
+						"decision",
+						"alternatives-rejected",
+						"consequences"
+					],
+					"sections": [
+						{
+							"id": "context",
+							"heading": "Context",
+							"aliases": [],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						},
+						{
+							"id": "decision",
+							"heading": "Decision",
+							"aliases": [],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						},
+						{
+							"id": "alternatives-rejected",
+							"heading": "Alternatives rejected",
+							"aliases": [
+								"Rejected",
+								"Alternatives considered"
+							],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						},
+						{
+							"id": "consequences",
+							"heading": "Consequences",
+							"aliases": [],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						}
+					],
+					"notes": []
+				}
+			},
+			{
+				"name": "Fixture",
+				"description": "A stand-in for an external thing that tests or tooling depend on: a recorded response, a sample repository, a vendored sample.",
+				"guidance": "Name the external thing it stands in for, how it was captured, and what breaks when it drifts from the real one. Give it a staleness window, 90 days by default, since a fixture quietly diverges from what it imitates.",
+				"required": [
+					"resource"
+				],
+				"require_verified": null,
+				"fields": [
+					{
+						"name": "resource",
+						"description": "A path relative to this concept file to the external thing the fixture stands in for, or to the fixture itself when it lives in this repository.",
+						"kind": "path",
+						"values": null
+					},
+					{
+						"name": "x-okfit-runbooks",
+						"description": "The Runbook concepts that regenerate, refresh, or verify the fixture, as paths.",
+						"kind": "path",
+						"values": null
+					}
+				],
+				"origin": "profile",
+				"scaffold": {
+					"file": "fixtures/{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "resource",
+							"description": "A path relative to this concept file to the external thing the fixture stands in for, or to the fixture itself when it lives in this repository.",
+							"required": true,
+							"kind": "path",
+							"values": null
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [],
+				"shape": null
+			},
+			{
+				"name": "Flow",
+				"description": "A named runtime sequence that crosses several modules: where it starts, which modules it passes through in order, and how it fails.",
+				"guidance": "Write the steps in the order they happen and put the failure modes in the body, naming what a reader observes at each point it breaks. Distinct from Interface, which is a promise to consumers, from Runbook, which a person follows, and from Module, which owns one boundary rather than a sequence across several.",
+				"required": null,
+				"require_verified": null,
+				"fields": [
+					{
+						"name": "resource",
+						"description": "A path relative to this concept file to the code, script, or config that implements the sequence end to end, when one place does.",
+						"kind": "path",
+						"values": null
+					},
+					{
+						"name": "x-okfit-crosses",
+						"description": "The Module concepts the sequence passes through, as paths, in the order it reaches them.",
+						"kind": "path",
+						"values": null
+					},
+					{
+						"name": "x-okfit-entry",
+						"description": "A path relative to this concept file to the code or config where the sequence starts.",
+						"kind": "path",
+						"values": null
+					}
+				],
+				"origin": "profile",
+				"scaffold": {
+					"file": "flows/{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [],
+				"shape": null
+			},
+			{
+				"name": "Glossary",
+				"description": "A term this repository uses in its own sense, one term per concept.",
+				"guidance": "Define the term as this repository means it, not as the wider ecosystem means it, and say plainly where the two differ. A term earns a concept on a collision or a trap; one that merely names a Module belongs in that Module.",
+				"required": null,
+				"require_verified": null,
+				"fields": [],
+				"origin": "profile",
+				"scaffold": {
+					"file": "glossary/{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [],
+				"shape": {
+					"lead": "required",
+					"extra_sections": "allow",
+					"order": [],
+					"sections": [],
+					"notes": []
+				}
+			},
+			{
+				"name": "Gotcha",
+				"description": "A state or result that looks like one thing and is the opposite: breakage that is transient, or success that did nothing.",
+				"guidance": "Describe what a reader sees, what they will wrongly conclude, and what is actually true, and point resource at the code or command that produces the misleading signal, or omit resource and name the outside system when nothing in this repository produces it. Give it a staleness window, since a trap fixed upstream turns into misinformation; a known bug nobody is scheduled to fix is a Gotcha, and becomes a Roadmap once the fix is planned.",
+				"required": null,
+				"require_verified": null,
+				"fields": [
+					{
+						"name": "resource",
+						"description": "A path relative to this concept file to the code, script, or config that produces the misleading signal.",
+						"kind": "path",
+						"values": null
+					}
+				],
+				"origin": "profile",
+				"scaffold": {
+					"file": "gotchas/{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [],
+				"shape": null
+			},
+			{
+				"name": "Incident",
+				"description": "A dated production failure: what shipped broken, what it looked like to the consumer, the root cause, and the guard that now stops it.",
+				"guidance": "Keep the whole narrative in one record rather than splitting the misleading signal into a Gotcha and the guard into a Decision, and link both where they exist. Set x-okfit-occurred to the date it happened so a reader can weigh how far the code has moved since.",
+				"required": [
+					"x-okfit-occurred"
+				],
+				"require_verified": null,
+				"fields": [
+					{
+						"name": "x-okfit-guard",
+						"description": "A path relative to this concept file to the test, check, or config that now stops the failure recurring.",
+						"kind": "path",
+						"values": null
+					},
+					{
+						"name": "x-okfit-occurred",
+						"description": "The ISO 8601 date the failure happened or was first observed.",
+						"kind": null,
+						"values": null
+					}
+				],
+				"origin": "profile",
+				"scaffold": {
+					"file": "incidents/{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "x-okfit-occurred",
+							"description": "The ISO 8601 date the failure happened or was first observed.",
+							"required": true,
+							"kind": null,
+							"values": null
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [],
+				"shape": null
+			},
+			{
+				"name": "Interface",
+				"description": "A contract others depend on.",
+				"guidance": "Document the contract from the consumer's side: what stays stable, not how it is built. Point resource at the file, endpoint, or schema the promise lives in.",
+				"required": [
+					"x-okfit-kind"
+				],
+				"require_verified": null,
+				"fields": [
+					{
+						"name": "resource",
+						"description": "A path relative to this concept file, normally escaping the bundle, for example ../../packages/core/src/index.ts.",
+						"kind": "path",
+						"values": null
+					},
+					{
+						"name": "x-okfit-kind",
+						"description": "What kind of contract this is.",
+						"kind": null,
+						"values": [
+							{
+								"name": "api",
+								"description": "A programmatic library surface: exported functions, classes, and types."
+							},
+							{
+								"name": "cli",
+								"description": "A command-line interface: commands, flags, and exit codes."
+							},
+							{
+								"name": "config",
+								"description": "A configuration file schema other tools read or write."
+							},
+							{
+								"name": "wire",
+								"description": "A network or IPC wire format."
+							},
+							{
+								"name": "mcp",
+								"description": "An MCP tool or resource surface."
+							},
+							{
+								"name": "runtime",
+								"description": "A runtime binding or platform capability consumers invoke rather than a shape they write: worker bindings, environment contracts, platform flags."
+							}
+						]
+					}
+				],
+				"origin": "profile",
+				"scaffold": {
+					"file": "interfaces/{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "x-okfit-kind",
+							"description": "What kind of contract this is.",
+							"required": true,
+							"kind": null,
+							"values": [
+								{
+									"name": "api",
+									"description": "A programmatic library surface: exported functions, classes, and types."
+								},
+								{
+									"name": "cli",
+									"description": "A command-line interface: commands, flags, and exit codes."
+								},
+								{
+									"name": "config",
+									"description": "A configuration file schema other tools read or write."
+								},
+								{
+									"name": "wire",
+									"description": "A network or IPC wire format."
+								},
+								{
+									"name": "mcp",
+									"description": "An MCP tool or resource surface."
+								},
+								{
+									"name": "runtime",
+									"description": "A runtime binding or platform capability consumers invoke rather than a shape they write: worker bindings, environment contracts, platform flags."
+								}
+							]
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [],
+				"shape": null
+			},
+			{
+				"name": "Invariant",
+				"description": "A property the code holds by construction: enforced by the type system or pinned by a test, not followed by people.",
+				"guidance": "State the property, name the mechanism that enforces it, and say what a refactor would have to break for it to stop holding. Distinct from Convention, which a contributor can choose to ignore.",
+				"required": null,
+				"require_verified": null,
+				"fields": [
+					{
+						"name": "resource",
+						"description": "A path relative to this concept file to the type, function, or test that enforces the property.",
+						"kind": "path",
+						"values": null
+					}
+				],
+				"origin": "profile",
+				"scaffold": {
+					"file": "invariants/{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [],
+				"shape": null
+			},
+			{
+				"name": "Limitation",
+				"description": "A known edge of a contract: something that does not work, and why that is acceptable.",
+				"guidance": "State the condition that triggers it and the observable symptom, not just the cause, and name the Interface or Module whose promise it bounds. If it is fixable and merely unfixed, say what the fix would take.",
+				"required": null,
+				"require_verified": null,
+				"fields": [
+					{
+						"name": "x-okfit-bounds",
+						"description": "The Interface or Module concept whose promise this limitation bounds.",
+						"kind": "path",
+						"values": null
+					}
+				],
+				"origin": "profile",
+				"scaffold": {
+					"file": "limitations/{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [],
+				"shape": {
+					"lead": "optional",
+					"extra_sections": "allow",
+					"order": [
+						"condition",
+						"symptom",
+						"why-acceptable"
+					],
+					"sections": [
+						{
+							"id": "condition",
+							"heading": "Condition",
+							"aliases": [],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						},
+						{
+							"id": "symptom",
+							"heading": "Symptom",
+							"aliases": [],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						},
+						{
+							"id": "why-acceptable",
+							"heading": "Why it is acceptable, and what would fix it",
+							"aliases": [
+								"Why it is acceptable",
+								"Why it is acceptable now",
+								"Why this is acceptable"
+							],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						}
+					],
+					"notes": []
+				}
+			},
+			{
+				"name": "Measurement",
+				"description": "A dated empirical result: what was measured, how, and what the numbers ruled in or out.",
+				"guidance": "Record the inputs, the method, and the numbers so a reader can judge whether they still hold, and give it a staleness window because numbers rot. A Decision links to the Measurement that justified it instead of embedding the result in its body.",
+				"required": null,
+				"require_verified": null,
+				"fields": [
+					{
+						"name": "x-okfit-justifies",
+						"description": "Paths to the Decisions this measurement supports, one entry per Decision.",
+						"kind": "path",
+						"values": null
+					}
+				],
+				"origin": "profile",
+				"scaffold": {
+					"file": "measurements/{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [],
+				"shape": null
+			},
+			{
+				"name": "Module",
+				"description": "A unit of code with an owner and a boundary.",
+				"guidance": "One per workspace package, plugin, website, action, worker, test harness, or config dependency. Link to the Decisions that shaped it and the Conventions it is bound by.",
+				"required": [
+					"resource",
+					"x-okfit-kind"
+				],
+				"require_verified": null,
+				"fields": [
+					{
+						"name": "resource",
+						"description": "A path relative to this concept file, normally escaping the bundle, for example ../../packages/core.",
+						"kind": "path",
+						"values": null
+					},
+					{
+						"name": "x-okfit-kind",
+						"description": "What sort of unit this is; drives which conventions apply.",
+						"kind": null,
+						"values": [
+							{
+								"name": "workspace",
+								"description": "The monorepo root: tooling, CI, release, shared config."
+							},
+							{
+								"name": "package",
+								"description": "A publishable npm package under packages/."
+							},
+							{
+								"name": "website",
+								"description": "A docs or marketing site, usually RSPress."
+							},
+							{
+								"name": "plugin",
+								"description": "A Claude Code or editor plugin distributed outside npm."
+							},
+							{
+								"name": "action",
+								"description": "A GitHub Action."
+							},
+							{
+								"name": "worker",
+								"description": "A detached runtime unit, such as a sidecar or worker bundle, spawned by another module with its own lifecycle and not itself a package or action."
+							},
+							{
+								"name": "harness",
+								"description": "A private test-only package or package group that exercises built artifacts and is never published."
+							},
+							{
+								"name": "config-dependency",
+								"description": "A package consumed through pnpm configDependencies rather than dependencies, loaded before the workspace resolves."
+							}
+						]
+					},
+					{
+						"name": "x-okfit-layer",
+						"description": "The dependency layer this module sits in under the repository's own layering scheme, for example L2, so a reader can query every module at one layer.",
+						"kind": null,
+						"values": null
+					},
+					{
+						"name": "x-okfit-pins",
+						"description": "Paths to the sibling Module concepts this module is exact-version-pinned alongside, one entry per sibling.",
+						"kind": "path",
+						"values": null
+					}
+				],
+				"origin": "profile",
+				"scaffold": {
+					"file": "modules/{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "resource",
+							"description": "A path relative to this concept file, normally escaping the bundle, for example ../../packages/core.",
+							"required": true,
+							"kind": "path",
+							"values": null
+						},
+						{
+							"name": "x-okfit-kind",
+							"description": "What sort of unit this is; drives which conventions apply.",
+							"required": true,
+							"kind": null,
+							"values": [
+								{
+									"name": "workspace",
+									"description": "The monorepo root: tooling, CI, release, shared config."
+								},
+								{
+									"name": "package",
+									"description": "A publishable npm package under packages/."
+								},
+								{
+									"name": "website",
+									"description": "A docs or marketing site, usually RSPress."
+								},
+								{
+									"name": "plugin",
+									"description": "A Claude Code or editor plugin distributed outside npm."
+								},
+								{
+									"name": "action",
+									"description": "A GitHub Action."
+								},
+								{
+									"name": "worker",
+									"description": "A detached runtime unit, such as a sidecar or worker bundle, spawned by another module with its own lifecycle and not itself a package or action."
+								},
+								{
+									"name": "harness",
+									"description": "A private test-only package or package group that exercises built artifacts and is never published."
+								},
+								{
+									"name": "config-dependency",
+									"description": "A package consumed through pnpm configDependencies rather than dependencies, loaded before the workspace resolves."
+								}
+							]
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [],
+				"shape": {
+					"lead": "optional",
+					"extra_sections": "allow",
+					"order": [
+						"purpose",
+						"layout"
+					],
+					"sections": [
+						{
+							"id": "purpose",
+							"heading": "Purpose",
+							"aliases": [],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						},
+						{
+							"id": "layout",
+							"heading": "Layout",
+							"aliases": [],
+							"required": false,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						}
+					],
+					"notes": []
+				}
+			},
+			{
+				"name": "Project",
+				"description": "The repository's root concept: its purpose, boundaries, and non-goals.",
+				"guidance": "Exactly one Project exists and it lives at the bundle root as the project file. State the purpose in one paragraph and list what is deliberately out of scope so a reader never infers boundaries from silence.",
+				"required": null,
+				"require_verified": null,
+				"fields": [],
+				"origin": "profile",
+				"scaffold": {
+					"file": "project.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The project's name: the title of the project file.",
+							"required": true,
+							"kind": null,
+							"values": null
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [],
+				"shape": {
+					"lead": "optional",
+					"extra_sections": "allow",
+					"order": [
+						"purpose",
+						"boundaries",
+						"non-goals"
+					],
+					"sections": [
+						{
+							"id": "purpose",
+							"heading": "Purpose",
+							"aliases": [],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						},
+						{
+							"id": "boundaries",
+							"heading": "Boundaries",
+							"aliases": [],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						},
+						{
+							"id": "non-goals",
+							"heading": "Non-goals",
+							"aliases": [],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						}
+					],
+					"notes": []
+				}
+			},
+			{
+				"name": "Publication",
+				"description": "A published page that restates facts this bundle owns, and the concepts it was rendered from.",
+				"guidance": "Create one only for a page whose content comes from bundle concepts; the bundle is the source of truth and the page is re-rendered when a source changes. Use the body for rendering notes: what is audience-specific, what is deliberately left out, and what a re-render must keep.",
+				"required": [
+					"resource",
+					"x-okfit-surface",
+					"x-okfit-renders"
+				],
+				"require_verified": null,
+				"fields": [
+					{
+						"name": "resource",
+						"description": "A path relative to this concept file to the published page.",
+						"kind": "path",
+						"values": null
+					},
+					{
+						"name": "x-okfit-renders",
+						"description": "The source concepts as a list of entries that each hold a path and a body digest; okfit sync --publication stamps each digest.",
+						"kind": null,
+						"values": null
+					},
+					{
+						"name": "x-okfit-surface",
+						"description": "The Surface concept this page is published on.",
+						"kind": "path",
+						"values": null
+					}
+				],
+				"origin": "profile",
+				"scaffold": {
+					"file": "publications/{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "resource",
+							"description": "A path relative to this concept file to the published page.",
+							"required": true,
+							"kind": "path",
+							"values": null
+						},
+						{
+							"name": "x-okfit-surface",
+							"description": "The Surface concept this page is published on.",
+							"required": true,
+							"kind": "path",
+							"values": null
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [
+					"x-okfit-renders"
+				],
+				"shape": {
+					"lead": "optional",
+					"extra_sections": "allow",
+					"order": [],
+					"sections": [
+						{
+							"id": "rendering-notes",
+							"heading": "Rendering notes",
+							"aliases": [],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						}
+					],
+					"notes": []
+				}
+			},
+			{
+				"name": "Reference",
+				"description": "Mirrored external material kept under the references directory.",
+				"guidance": "Only for material this repository must cite reliably even if the original moves. Every Reference declares where it came from in sources.",
+				"required": [
+					"sources"
+				],
+				"require_verified": null,
+				"fields": [],
+				"origin": "profile",
+				"scaffold": {
+					"file": "references/{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [
+					"sources"
+				],
+				"shape": null
+			},
+			{
+				"name": "Roadmap",
+				"description": "A gate and the forward-looking work behind it, held as intent rather than as a Decision.",
+				"guidance": "List the phases and what remains in each, and give it a staleness window so queued work is re-examined instead of read as settled. Deprecate it when the gate holds and write the Decisions the work produced; a known bug with nobody queued to fix it is a Gotcha, not a Roadmap.",
+				"required": null,
+				"require_verified": null,
+				"fields": [
+					{
+						"name": "x-okfit-gate",
+						"description": "The observable condition that closes this roadmap, for example a release shipped or a benchmark met.",
+						"kind": null,
+						"values": null
+					}
+				],
+				"origin": "profile",
+				"scaffold": {
+					"file": "roadmaps/{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [],
+				"shape": {
+					"lead": "optional",
+					"extra_sections": "allow",
+					"order": [],
+					"sections": [
+						{
+							"id": "gate",
+							"heading": "Gate",
+							"aliases": [],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						}
+					],
+					"notes": []
+				}
+			},
+			{
+				"name": "Runbook",
+				"description": "A repeatable operational procedure with a trigger and an observable end state.",
+				"guidance": "Write the steps in the order they are performed, not as rules. Name the trigger that starts the procedure and the observable state that means it succeeded.",
+				"required": null,
+				"require_verified": null,
+				"fields": [
+					{
+						"name": "resource",
+						"description": "A path relative to this concept file to the script, workflow, or config the procedure runs through, when one exists in this repository.",
+						"kind": "path",
+						"values": null
+					}
+				],
+				"origin": "profile",
+				"scaffold": {
+					"file": "runbooks/{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [],
+				"shape": {
+					"lead": "optional",
+					"extra_sections": "allow",
+					"order": [
+						"trigger",
+						"steps",
+						"observable-end-state"
+					],
+					"sections": [
+						{
+							"id": "trigger",
+							"heading": "Trigger",
+							"aliases": [],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						},
+						{
+							"id": "steps",
+							"heading": "Steps",
+							"aliases": [],
+							"required": true,
+							"allow_empty": false,
+							"contains": [
+								"ordered_list"
+							],
+							"min_links": 0,
+							"min_words": null,
+							"role": "procedure"
+						},
+						{
+							"id": "observable-end-state",
+							"heading": "Observable end state",
+							"aliases": [
+								"End state"
+							],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						}
+					],
+					"notes": []
+				}
+			},
+			{
+				"name": "Surface",
+				"description": "A documentation surface: where one kind of published docs lives, who reads it, and how it is written.",
+				"guidance": "Write the body as instructions to the author of a page on this surface: tone, structure, required and forbidden sections, and what belongs on another surface instead. Keep one Surface per audience and location, and point x-okfit-links-to at the Surface this one routes readers to.",
+				"required": [
+					"x-okfit-kind",
+					"x-okfit-audience",
+					"resource"
+				],
+				"require_verified": null,
+				"fields": [
+					{
+						"name": "resource",
+						"description": "A path relative to this concept file to the surface root, or a glob pattern when the surface spans many directories, such as every package directory.",
+						"kind": "path",
+						"values": null
+					},
+					{
+						"name": "x-okfit-audience",
+						"description": "Who the surface is written for.",
+						"kind": null,
+						"values": [
+							{
+								"name": "users",
+								"description": "People installing or calling what this repository ships."
+							},
+							{
+								"name": "contributors",
+								"description": "People changing this repository: setup, workflow, and internals."
+							},
+							{
+								"name": "agents",
+								"description": "Coding agents working in this repository."
+							}
+						]
+					},
+					{
+						"name": "x-okfit-kind",
+						"description": "How the surface is published.",
+						"kind": null,
+						"values": [
+							{
+								"name": "site",
+								"description": "A built website workspace, such as an RSPress site, published at a URL."
+							},
+							{
+								"name": "repo",
+								"description": "Markdown read in place on the forge, such as a docs/ directory on GitHub."
+							},
+							{
+								"name": "readme",
+								"description": "README files: the repository root's, each package's, or both."
+							}
+						]
+					},
+					{
+						"name": "x-okfit-links-to",
+						"description": "The Surface this one routes readers to, such as a one-page README pointing at the site.",
+						"kind": "path",
+						"values": null
+					},
+					{
+						"name": "x-okfit-url",
+						"description": "Where a site surface is published, as an absolute URL.",
+						"kind": null,
+						"values": null
+					}
+				],
+				"origin": "profile",
+				"scaffold": {
+					"file": "surfaces/{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "x-okfit-kind",
+							"description": "How the surface is published.",
+							"required": true,
+							"kind": null,
+							"values": [
+								{
+									"name": "site",
+									"description": "A built website workspace, such as an RSPress site, published at a URL."
+								},
+								{
+									"name": "repo",
+									"description": "Markdown read in place on the forge, such as a docs/ directory on GitHub."
+								},
+								{
+									"name": "readme",
+									"description": "README files: the repository root's, each package's, or both."
+								}
+							]
+						},
+						{
+							"name": "x-okfit-audience",
+							"description": "Who the surface is written for.",
+							"required": true,
+							"kind": null,
+							"values": [
+								{
+									"name": "users",
+									"description": "People installing or calling what this repository ships."
+								},
+								{
+									"name": "contributors",
+									"description": "People changing this repository: setup, workflow, and internals."
+								},
+								{
+									"name": "agents",
+									"description": "Coding agents working in this repository."
+								}
+							]
+						},
+						{
+							"name": "resource",
+							"description": "A path relative to this concept file to the surface root, or a glob pattern when the surface spans many directories, such as every package directory.",
+							"required": true,
+							"kind": "path",
+							"values": null
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [],
+				"shape": {
+					"lead": "optional",
+					"extra_sections": "allow",
+					"order": [
+						"who-reads-this",
+						"required-structure",
+						"other-surfaces",
+						"prose-rules"
+					],
+					"sections": [
+						{
+							"id": "who-reads-this",
+							"heading": "Who reads this",
+							"aliases": [],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						},
+						{
+							"id": "required-structure",
+							"heading": "Required structure",
+							"aliases": [],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						},
+						{
+							"id": "other-surfaces",
+							"heading": "Other surfaces",
+							"aliases": [],
+							"required": false,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						},
+						{
+							"id": "prose-rules",
+							"heading": "Prose rules",
+							"aliases": [],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						}
+					],
+					"notes": []
+				}
+			}
+		],
+		"tags": [
+			{
+				"name": "architecture",
+				"description": "Concerns the shape of the system rather than one module.",
+				"origin": "profile"
+			},
+			{
+				"name": "bundle",
+				"description": "Concerns install weight and reachability: tree-shaking, subpath entrypoints, and dependency edges declined for their cost.",
+				"origin": "profile"
+			},
+			{
+				"name": "ci",
+				"description": "Concerns the unattended path: what runs without a human present, and how it fails.",
+				"origin": "profile"
+			},
+			{
+				"name": "compat",
+				"description": "Concerns compatibility across versions of the runtime, the package manager, or a dependency, and portability across agent hosts, runtimes, and operating systems.",
+				"origin": "profile"
+			},
+			{
+				"name": "config",
+				"description": "Concerns the project's own user-facing configuration: file format, discovery and resolution, schema validation, defaults, and drift between config and behavior.",
+				"origin": "profile"
+			},
+			{
+				"name": "deps",
+				"description": "Concerns how third-party dependencies are declared, pinned, and distributed.",
+				"origin": "profile"
+			},
+			{
+				"name": "docs",
+				"description": "Concerns the documentation itself: provenance, rot, re-derivation, and what a claim would take to falsify.",
+				"origin": "profile"
+			},
+			{
+				"name": "dx",
+				"description": "Concerns the experience of the people and agents who author, build, and debug the code.",
+				"origin": "profile"
+			},
+			{
+				"name": "github",
+				"description": "Concerns the GitHub platform surface: the REST and GraphQL APIs, Apps and installation tokens, Actions, Packages, check runs, and pull request conventions.",
+				"origin": "profile"
+			},
+			{
+				"name": "observability",
+				"description": "Concerns how the system reports on itself: events, metrics, logs, sinks, and artifacts.",
+				"origin": "profile"
+			},
+			{
+				"name": "performance",
+				"description": "Concerns speed, memory, or resource cost and the trade-offs made for them.",
+				"origin": "profile"
+			},
+			{
+				"name": "release",
+				"description": "Concerns how changes ship: versioning, changelogs, publishing, and tagging.",
+				"origin": "profile"
+			},
+			{
+				"name": "security",
+				"description": "Concerns trust boundaries, secrets, permissions, or attack surface.",
+				"origin": "profile"
+			},
+			{
+				"name": "testing",
+				"description": "Concerns how the system is verified: strategy, fixtures, and coverage policy.",
+				"origin": "profile"
+			}
+		],
+		"style": {
+			"name": "plain",
+			"description": "Plain technical English for a developer who was not there when the text was written and may not have English as a first language.",
+			"guidance": [
+				"Keep a sentence to at most 40 words.",
+				"Avoid \"at this point in time\": write \"now\".",
+				"Avoid \"due to the fact that\": write \"because\".",
+				"Avoid \"in order to\": write \"to\".",
+				"Avoid \"simply\": leave it out."
+			]
+		},
+		"markdown_rules": [
+			{
+				"code": "markdown/heading-increment",
+				"key": "heading_increment",
+				"name": "MD001",
+				"description": "Heading levels should only increment by one level at a time",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/heading-style",
+				"key": "heading_style",
+				"name": "MD003",
+				"description": "Heading style",
+				"severity": "error",
+				"overrides": [
+					{
+						"files": [
+							".github/instructions/**"
+						],
+						"severity": "off"
+					}
+				]
+			},
+			{
+				"code": "markdown/ul-style",
+				"key": "ul_style",
+				"name": "MD004",
+				"description": "Unordered list style",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/list-indent",
+				"key": "list_indent",
+				"name": "MD005",
+				"description": "Inconsistent indentation for list items at the same level",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/ul-indent",
+				"key": "ul_indent",
+				"name": "MD007",
+				"description": "Unordered list indentation",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/no-trailing-spaces",
+				"key": "no_trailing_spaces",
+				"name": "MD009",
+				"description": "Trailing spaces",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/no-hard-tabs",
+				"key": "no_hard_tabs",
+				"name": "MD010",
+				"description": "Hard tabs",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/no-reversed-links",
+				"key": "no_reversed_links",
+				"name": "MD011",
+				"description": "Reversed link syntax",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/no-multiple-blanks",
+				"key": "no_multiple_blanks",
+				"name": "MD012",
+				"description": "Multiple consecutive blank lines",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/commands-show-output",
+				"key": "commands_show_output",
+				"name": "MD014",
+				"description": "Dollar signs used before commands without showing output",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/no-missing-space-atx",
+				"key": "no_missing_space_atx",
+				"name": "MD018",
+				"description": "No space after hash on atx style heading",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/no-multiple-space-atx",
+				"key": "no_multiple_space_atx",
+				"name": "MD019",
+				"description": "Multiple spaces after hash on atx style heading",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/no-missing-space-closed-atx",
+				"key": "no_missing_space_closed_atx",
+				"name": "MD020",
+				"description": "No space inside hashes on closed atx style heading",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/no-multiple-space-closed-atx",
+				"key": "no_multiple_space_closed_atx",
+				"name": "MD021",
+				"description": "Multiple spaces inside hashes on closed atx style heading",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/blanks-around-headings",
+				"key": "blanks_around_headings",
+				"name": "MD022",
+				"description": "Headings should be surrounded by blank lines",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/heading-start-left",
+				"key": "heading_start_left",
+				"name": "MD023",
+				"description": "Headings must start at the beginning of the line",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/no-duplicate-heading",
+				"key": "no_duplicate_heading",
+				"name": "MD024",
+				"description": "Multiple headings with the same content",
+				"severity": "error",
+				"settings": {
+					"siblings_only": true
+				}
+			},
+			{
+				"code": "markdown/single-title",
+				"key": "single_title",
+				"name": "MD025",
+				"description": "Multiple top-level headings in the same document",
+				"severity": "error",
+				"overrides": [
+					{
+						"kinds": [
+							"index"
+						],
+						"severity": "off"
+					},
+					{
+						"files": [
+							"okf/**",
+							"!okf/**/index.md"
+						],
+						"settings": {
+							"front_matter_title": ""
+						}
+					}
+				]
+			},
+			{
+				"code": "markdown/no-trailing-punctuation",
+				"key": "no_trailing_punctuation",
+				"name": "MD026",
+				"description": "Trailing punctuation in heading",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/no-multiple-space-blockquote",
+				"key": "no_multiple_space_blockquote",
+				"name": "MD027",
+				"description": "Multiple spaces after blockquote symbol",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/no-blanks-blockquote",
+				"key": "no_blanks_blockquote",
+				"name": "MD028",
+				"description": "Blank line inside blockquote",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/ol-prefix",
+				"key": "ol_prefix",
+				"name": "MD029",
+				"description": "Ordered list item prefix",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/list-marker-space",
+				"key": "list_marker_space",
+				"name": "MD030",
+				"description": "Spaces after list markers",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/blanks-around-fences",
+				"key": "blanks_around_fences",
+				"name": "MD031",
+				"description": "Fenced code blocks should be surrounded by blank lines",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/blanks-around-lists",
+				"key": "blanks_around_lists",
+				"name": "MD032",
+				"description": "Lists should be surrounded by blank lines",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/no-inline-html",
+				"key": "no_inline_html",
+				"name": "MD033",
+				"description": "Inline HTML",
+				"severity": "error",
+				"settings": {
+					"allowed_elements": [
+						"br",
+						"details",
+						"summary",
+						"img",
+						"sup",
+						"sub"
+					]
+				}
+			},
+			{
+				"code": "markdown/no-bare-urls",
+				"key": "no_bare_urls",
+				"name": "MD034",
+				"description": "Bare URL used",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/hr-style",
+				"key": "hr_style",
+				"name": "MD035",
+				"description": "Horizontal rule style",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/no-emphasis-as-heading",
+				"key": "no_emphasis_as_heading",
+				"name": "MD036",
+				"description": "Emphasis used instead of a heading",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/no-space-in-emphasis",
+				"key": "no_space_in_emphasis",
+				"name": "MD037",
+				"description": "Spaces inside emphasis markers",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/no-space-in-code",
+				"key": "no_space_in_code",
+				"name": "MD038",
+				"description": "Spaces inside code span elements",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/no-space-in-links",
+				"key": "no_space_in_links",
+				"name": "MD039",
+				"description": "Spaces inside link text",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/fenced-code-language",
+				"key": "fenced_code_language",
+				"name": "MD040",
+				"description": "Fenced code blocks should have a language specified",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/first-line-heading",
+				"key": "first_line_heading",
+				"name": "MD041",
+				"description": "First line in a file should be a top-level heading",
+				"severity": "error",
+				"overrides": [
+					{
+						"files": [
+							".github/instructions/**"
+						],
+						"severity": "off"
+					}
+				]
+			},
+			{
+				"code": "markdown/no-empty-links",
+				"key": "no_empty_links",
+				"name": "MD042",
+				"description": "No empty links",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/no-alt-text",
+				"key": "no_alt_text",
+				"name": "MD045",
+				"description": "Images should have alternate text (alt text)",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/code-block-style",
+				"key": "code_block_style",
+				"name": "MD046",
+				"description": "Code block style",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/single-trailing-newline",
+				"key": "single_trailing_newline",
+				"name": "MD047",
+				"description": "Files should end with a single newline character",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/code-fence-style",
+				"key": "code_fence_style",
+				"name": "MD048",
+				"description": "Code fence style",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/emphasis-style",
+				"key": "emphasis_style",
+				"name": "MD049",
+				"description": "Emphasis style",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/strong-style",
+				"key": "strong_style",
+				"name": "MD050",
+				"description": "Strong style",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/link-fragments",
+				"key": "link_fragments",
+				"name": "MD051",
+				"description": "Link fragments should be valid",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/reference-links-images",
+				"key": "reference_links_images",
+				"name": "MD052",
+				"description": "Reference links and images should use a label that is defined",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/link-image-reference-definitions",
+				"key": "link_image_reference_definitions",
+				"name": "MD053",
+				"description": "Link and image reference definitions should be needed",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/link-image-style",
+				"key": "link_image_style",
+				"name": "MD054",
+				"description": "Link and image style",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/table-pipe-style",
+				"key": "table_pipe_style",
+				"name": "MD055",
+				"description": "Table pipe style",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/table-column-count",
+				"key": "table_column_count",
+				"name": "MD056",
+				"description": "Table column count",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/blanks-around-tables",
+				"key": "blanks_around_tables",
+				"name": "MD058",
+				"description": "Tables should be surrounded by blank lines",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/descriptive-link-text",
+				"key": "descriptive_link_text",
+				"name": "MD059",
+				"description": "Link text should be descriptive",
+				"severity": "error"
+			},
+			{
+				"code": "markdown/table-column-style",
+				"key": "table_column_style",
+				"name": "MD060",
+				"description": "Table column style",
+				"severity": "error",
+				"settings": {
+					"style": "compact"
+				}
+			},
+			{
+				"code": "markdown/no-invisible-characters",
+				"key": "no_invisible_characters",
+				"name": null,
+				"description": "No invisible or look-alike characters",
+				"severity": "warning"
+			}
+		],
+		"codes": [
+			{
+				"code": "actor-email",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "An actor in generated.by, verified[].by, x-okfit-integrity.verified.by or [actors].humans contains \"@\", so an email address or domain is stored in the bundle or its config. Use a human:<id> without the domain. Default \"warn\"."
+			},
+			{
+				"code": "actor-prefix-unknown",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "An actor in generated.by, verified[].by or sources[].author uses a scheme other than human, team, process or a producer shape; it is accepted and read as non-human. Default \"info\"."
+			},
+			{
+				"code": "broken-links",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A link in a concept's body or a path field in its frontmatter does not resolve, or names a #heading its target concept does not have. Default \"warn\"."
+			},
+			{
+				"code": "bundle-config-invalid",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A mounted bundle's own okfit.toml is missing or fails to decode, or a checkout's bundle (or its okfit.toml) is a link that leaves the checkout, so the bundle cannot be validated. Default \"error\"."
+			},
+			{
+				"code": "checkout-unsettled",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A checkout okfit submits from has work left over: a move of the checkout that did not finish, a pull request that needs a person, or a record of them that cannot be read. It is read from this machine alone. Default \"warn\"."
+			},
+			{
+				"code": "cited-concept-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "off",
+				"severity": "off",
+				"description": "A concept cites another by its id in a code span (`decisions/some-name`, with or without `.md`) and the bundle has no such file. Only a span that is exactly an id counts, and only when its first segment is a top-level directory of the bundle that holds concepts. The text of a link is broken-links' to judge. Default \"off\"."
+			},
+			{
+				"code": "computation-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "An Attested Computation has no computation: no computation key, and nothing in its Computation section that the bundle's OKF version reads as one (under 0.3 the first fenced block, §10.3; under 0.2 the text of a top-level section), so it is not attestable. Default \"warn\"."
+			},
+			{
+				"code": "computation-runtime-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A referenced computation's runtime is not available. Default \"error\"."
+			},
+			{
+				"code": "config-local-tracked",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "The local config file (okfit.local.toml and its two other spellings) is tracked by git, so it is no longer private to one checkout. Default \"warn\"."
+			},
+			{
+				"code": "config-misplaced-key",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A config key sits in the wrong file: a consumer-only table such as [checkouts] in a mounted bundle's own okfit.toml. The key is ignored and the message names the right file. Default \"warn\"."
+			},
+			{
+				"code": "config-okf-version-stale",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "The config sets okf_version and the bundle-root index.md declares a different one; the index decides how the bundle reads, so the config value is stale. Default \"warn\"."
+			},
+			{
+				"code": "config-unknown-key",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "The config file holds a key okfit ignores: one it does not know, at the top level or inside a table, or a [lint.<namespace>] table or key that sets nothing under the bundle's profile. Default \"warn\"."
+			},
+			{
+				"code": "entry-ignored",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "An entry or mapping the spec defines (a sources, verified or parameters entry, generated) lacks a REQUIRED key or has one okfit cannot read, so it is ignored (OKF 0.3 §11.2 rule 3). Default \"warn\"."
+			},
+			{
+				"code": "family-invalid",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "okfit's own x-okfit-integrity family does not match its shape. Default \"error\"."
+			},
+			{
+				"code": "field-value-unknown",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A frontmatter field's value is not one of its declared values. Default \"error\"."
+			},
+			{
+				"code": "footnote-source-unknown",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A footnote's source does not resolve. Default \"warn\"."
+			},
+			{
+				"code": "footnote-undefined",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A footnote reference has no matching definition line in the body. Default \"warn\"."
+			},
+			{
+				"code": "frontmatter-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A .md file other than index.md or log.md has no frontmatter, so it is not a concept and is skipped (OKF 0.3 §3.2). Default \"warn\"."
+			},
+			{
+				"code": "generated-at-drift",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A committed concept's generated.at is missing or does not match its last body-changing commit, and is not otherwise authoritative (issue #19: a stamp recorded during the unchanged-body run survives a squash/rebase merge). Default \"warn\"."
+			},
+			{
+				"code": "generated-at-future",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A concept's generated.at is more than 5 minutes later than now, so no verification can count yet (OKF 0.3 §5.3) and okfit verify refuses it; run okfit sync, which re-stamps it to now (commit any edits to it first). Default \"warn\"."
+			},
+			{
+				"code": "generated-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A concept has no readable generated block (none, one written without a readable generated.by, or only a legacy timestamp) while actors.agent is configured; okfit sync creates one that is unwritten or a plain null, and the others need a hand edit (issue #73). Default \"warn\"; silent when actors.agent is unset."
+			},
+			{
+				"code": "hard-wrapped-paragraph",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "off",
+				"severity": "off",
+				"description": "A paragraph or list item is written over several source lines that its reader sees as one. Any Markdown file is judged, a concept or not, and the files `[markdown] files` names too. `okfit lint --fix` joins the lines where that leaves the rendered text as it is. It says nothing of how long a line is. Default \"off\"."
+			},
+			{
+				"code": "index-metadata-invalid",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "The bundle-root index.md frontmatter carries an okf_version that is not a quoted <major>.<minor> string, or a title, description or license that is not a string; the value is read best-effort. Default \"warn\"."
+			},
+			{
+				"code": "legacy-timestamp",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "A concept uses the legacy timestamp field instead of generated.at. Default \"info\"."
+			},
+			{
+				"code": "log-frontmatter",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "log.md carries frontmatter, which the spec reserves against. Default \"warn\"."
+			},
+			{
+				"code": "markdown-rules-skipped",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "A module named by [markdown.custom_rules.<id>] was not imported, because [profiles] allow_code is not true, the user has not granted the repository or the module changed since, the checkout that holds it is not trusted, or a file is owned by another user. Default \"info\"."
+			},
+			{
+				"code": "markdown-rules-unloadable",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A module named by [markdown.custom_rules.<id>] did not load, so none of its rules run: it is missing or outside the project, it threw or did not finish importing, it changed while it was loading, it exports no rule, or a rule has the name of a built-in rule or of another module's. Default \"error\"."
+			},
+			{
+				"code": "missing-index",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "error",
+				"description": "A concept-holding directory has no index.md file in the bundle (an index.md that exists but fails to load is reported by its own error instead). Default \"warn\"."
+			},
+			{
+				"code": "non-concept-unlisted",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A .md file is not a concept (no frontmatter, or no type) and matches no glob in [bundle] non_concepts. An okfit opinion, not OKF conformance (§3.2 allows such files). Silent when non_concepts is absent. Default \"warn\"."
+			},
+			{
+				"code": "override-unmatched",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A glob in the `files` of an [overrides.<id>] matches no file, or the override has neither `files` nor `kinds`, so it applies to nothing. A glob is judged against the files of the bundle, so one written for a file outside the bundle is reported too. An override that comes from the profile alone is not reported. Default \"warn\"."
+			},
+			{
+				"code": "path-hidden-character",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "The name of a file or a directory in the bundle holds a character a reader cannot see (a zero-width space, a direction override, a joiner, a control character), so it can look the same as another name. A directory is reported once, not once per file in it. Default \"warn\"."
+			},
+			{
+				"code": "private-concept-named",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A CLAUDE.md, AGENTS.md or README.md of the project, outside every bundle and checkout, names a concept of a bundle the config marks `private = true`. The finding never says which concept. Default \"warn\"."
+			},
+			{
+				"code": "profile-code-skipped",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "A profile named by [bundle.profile] path or package has code that did not run, because [profiles] allow_code is not true, the checkout that holds the bundle is not trusted, or a file it comes from is owned by another user. The finding says why and how many declared checks did not run. Default \"info\"."
+			},
+			{
+				"code": "profile-contract-unsupported",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A profile named by [bundle.profile] path or package was written for a profile contract this okfit does not support, so the bundle validates against the defaults. Default \"error\"."
+			},
+			{
+				"code": "profile-unloadable",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A profile named by [bundle.profile] path or package could not be loaded (not found, outside the project, too large, not a valid manifest, or its code module failed), so the bundle validates against the defaults. Default \"error\"."
+			},
+			{
+				"code": "read-changed",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A file in the bundle was replaced while it was being read, so it was left out of this load; reading again may succeed. Output derived from the changed file is held back: its own stamp, and the indexes and log that would list it. Default \"warn\"."
+			},
+			{
+				"code": "reference-local-only",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "A named reference resolves only through a checkout declared in the ignored local config file, so a clean clone cannot check it. Default \"info\"."
+			},
+			{
+				"code": "reference-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A named reference resolves to a mounted checkout or the consumer's own repository, but the path it names does not exist there. Default \"warn\"."
+			},
+			{
+				"code": "reference-not-mounted",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "A named reference resolves to a declared repository, but no checkout of it is present here, so the target is not checked. Default \"info\"."
+			},
+			{
+				"code": "reference-undeclared",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A link or a Publication's render source uses a name:path form whose name no [references.<name>] declares, so it is not resolved. A render source is reported even when the bundle declares no references. Default \"warn\"."
+			},
+			{
+				"code": "require-verified-unmet",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A concept whose type sets require_verified = true carries no verified entry and is not a draft. Default \"error\"."
+			},
+			{
+				"code": "required-key-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A concept is missing a frontmatter key its type or concepts.required requires. Default \"error\"."
+			},
+			{
+				"code": "resource-changed",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "A file that a resource or sources[].resource names is no longer what it was when a human last verified the concept: its digest differs from the one under x-okfit-integrity.verified.resources. Reported only while that verification still covers the concept's own content, and never for a file okfit could not read. A signal to read the file again, not drift. Default \"info\"."
+			},
+			{
+				"code": "resource-ignored",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A resource or sources[].resource path names a file that exists locally but is gitignored, so every other checkout sees it missing (issue #279). Skipped outside a git repository and under --skip-provenance. Default \"error\"."
+			},
+			{
+				"code": "resource-outside-project",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "A resource value resolves outside the project root, directly or through a symlink, so okfit never reads, stats or asks git about the target (okfit's repository check, not OKF). Default \"info\"."
+			},
+			{
+				"code": "resource-untracked",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A resource or sources[].resource path names a file that exists locally but git does not track yet; not raised once the file is staged (issue #279). Skipped outside a git repository and under --skip-provenance. Default \"warn\"."
+			},
+			{
+				"code": "scaffold-invalid",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A type's scaffold cannot be built: a template or an option names an option the scaffold does not take, so okfit new cannot make that type. Default \"warn\"."
+			},
+			{
+				"code": "secret-detected",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "Betterleaks found a secret in a file, by the rules of the project's .config/betterleaks.toml or betterleaks.toml, else its built-in ones. The finding names the rule and the place, never the value. No okfit-disable comment can suppress it: use Betterleaks's own allow marker or config. Default \"error\"."
+			},
+			{
+				"code": "shape-lead-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A concept's type declares lead = \"required\" in its shape, and no text sits under the title before the first section. Default \"warn\"."
+			},
+			{
+				"code": "shape-section-content",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A section its type's shape declares is empty, holds none of a kind of block its shape requires (a numbered list, a table, a code block), or holds fewer links than its shape requires. Its subsections count as its content. Default \"warn\"."
+			},
+			{
+				"code": "shape-section-duplicate",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A second heading of a section its type's shape declares; the first one is the section. Default \"warn\"."
+			},
+			{
+				"code": "shape-section-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A concept's type declares a section in its shape ([types.<Name>.shape]) that is required, and the body has no heading for it. Default \"warn\"."
+			},
+			{
+				"code": "shape-section-order",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "warning",
+				"description": "A section sits out of the relative order its type's shape declares in `order`. Default \"info\"."
+			},
+			{
+				"code": "shape-section-unexpected",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "warning",
+				"description": "A section its type's shape does not declare, where the shape sets extra_sections = \"forbid\". Default \"info\"."
+			},
+			{
+				"code": "shape-section-words",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A section holds fewer words than the min_words its shape declares for it. Nothing is reported for a section that holds nothing at all, which shape-section-content covers. Default \"warn\"."
+			},
+			{
+				"code": "software-project/project-missing",
+				"owner": "software-project",
+				"source": "profile",
+				"default": "error",
+				"severity": "error",
+				"description": "The bundle has no Project concept."
+			},
+			{
+				"code": "software-project/project-multiple",
+				"owner": "software-project",
+				"source": "profile",
+				"default": "error",
+				"severity": "error",
+				"description": "The bundle has more than one Project concept."
+			},
+			{
+				"code": "software-project/project-not-at-root",
+				"owner": "software-project",
+				"source": "profile",
+				"default": "error",
+				"severity": "error",
+				"description": "A Project concept is not at the bundle root."
+			},
+			{
+				"code": "software-project/publication-drift",
+				"owner": "software-project",
+				"source": "profile",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A Publication's rendered page no longer matches the concepts it renders."
+			},
+			{
+				"code": "software-project/publication-orphan",
+				"owner": "software-project",
+				"source": "profile",
+				"default": "error",
+				"severity": "error",
+				"description": "A Publication names a source that no longer exists."
+			},
+			{
+				"code": "source-resource-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A resource or sources[].resource path resolves neither in the bundle nor on disk relative to the concept (issue #106). Default \"warn\"."
+			},
+			{
+				"code": "stale",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "A concept is past its stale_after instant. Default \"info\"."
+			},
+			{
+				"code": "status-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "off",
+				"severity": "warning",
+				"description": "A concept carries neither status nor verified, so it silently reads as stable (issue #110). Off by default because the spec reads an absent status as stable; the software-project profile raises it to \"warn\"."
+			},
+			{
+				"code": "style-avoid",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "off",
+				"severity": "warning",
+				"description": "A concept uses a phrase the bundle's writing style avoids, as whole words outside code. The phrases are those of the `[styles.<name>]` that `[bundle] style` selects, which also sets the level; with none selected nothing is reported whatever this key says. Default \"off\"."
+			},
+			{
+				"code": "style-sentence-length",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "off",
+				"severity": "off",
+				"description": "A sentence of a concept holds more words than the `max_words` of the bundle's writing style. Headings, tables, code blocks and blockquotes are not measured. The level comes from the selected style as for style-avoid. Default \"off\"."
+			},
+			{
+				"code": "superseded-by-orphan",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A concept carries superseded_by but its status is not deprecated; superseded_by has a meaning only with status: deprecated (OKF 0.3 §5.4). Default \"warn\"."
+			},
+			{
+				"code": "superseded-by-unresolved",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A deprecated concept's superseded_by resolves to an asset, an external value or the concept itself rather than a replacement concept (OKF 0.3 §5.4). A missing target is reported by broken-links. Default \"warn\"."
+			},
+			{
+				"code": "suppression-invalid",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "An okfit-disable or okfit-enable comment names no code, an unknown one, or one that no comment can suppress (a conformance error, a detected secret, or a finding about a comment). Default \"warn\"."
+			},
+			{
+				"code": "suppression-unused",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A code named by an okfit-disable comment suppressed no finding. A code whose level is \"off\" for the file, or whose check did not run, is not reported. Default \"warn\"."
+			},
+			{
+				"code": "surface-unmatched",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A Surface's resource glob matches no file or directory; legitimate in a brand-new monorepo, so it only warns. Default \"warn\"."
+			},
+			{
+				"code": "symlink-escape",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A file or directory in the bundle is a symbolic link whose target lies outside the bundle root or cannot be resolved (a missing target, a link loop, an unreadable target); it is not read, nothing under it is walked, and it is not part of the bundle. Pruned directory names such as node_modules are not checked, and hidden ones only when hidden files are included (OKF 0.3 §3.2). Default \"warn\"."
+			},
+			{
+				"code": "type-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A .md file's frontmatter has no non-empty string type, so it is not a concept and is skipped (OKF 0.3 §3.2). Default \"warn\"."
+			},
+			{
+				"code": "unknown-type",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A concept's type is not one of the config's declared [types.<Name>]. Default \"error\", off when no types are declared."
+			},
+			{
+				"code": "value-malformed",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A defined value okfit cannot read in its defined shape (wrong type, unparsable timestamp, malformed optional key) is read as absent; a malformed stale_after reads as malformed, never fresh (OKF 0.3 §5.5, §11.2). Default \"warn\"."
+			},
+			{
+				"code": "value-unknown",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A defined key carries a value outside its vocabulary (today: status); the value is kept and the concept is not read as current knowledge (OKF 0.3 §5.4, §11.2 rule 4). Default \"warn\"."
+			},
+			{
+				"code": "verified-actor-unknown",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A human verified[].by or x-okfit-integrity.verified.by matches no entry of a non-empty [actors].humans. Silent when the list is empty. Default \"warn\"."
+			},
+			{
+				"code": "verified-before-change",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A concept has verification events, but the ones at or after generated.at give a lower trust tier than all of them would: the content changed after it was verified (OKF 0.3 §5.3, \"verified before the last change\"). Draft, deprecated and unknown-status concepts are exempt. Default \"warn\"."
+			},
+			{
+				"code": "verified-drift",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A concept's latest human verification no longer covers its current content: the body or authored frontmatter changed since, the binding (x-okfit-integrity.verified) is missing, a later human entry is unbound, or the bound verifier is not in a non-empty [actors].humans. Draft and deprecated concepts are exempt, since okfit verify refuses them. A signal to re-verify, not a gate. Default \"warn\"."
+			},
+			{
+				"code": "walk-unreadable",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A directory in the bundle could not be read while walking, or a .md file is not a regular file (a FIFO, a socket or a device), so it was left out. Default \"warn\"."
+			}
+		],
+		"trust": {
+			"concepts": 151,
+			"drifted": 3,
+			"stale": 8,
+			"unverified": 50,
+			"drifted_ids": [
+				"decisions/lsp-one-bundle-per-document",
+				"decisions/profiles-body-sha256-detects-real-drift",
+				"interfaces/plugin-hooks-contract"
+			],
+			"stale_ids": [
+				"conventions/cli-process-reads",
+				"conventions/commit-rules",
+				"conventions/effect-v4-pinned-version",
+				"conventions/private-in-source",
+				"conventions/profiles-process-reads"
+			],
+			"code_changed": 0,
+			"code_not_recorded": 55
+		},
+		"bundles": [
+			{
+				"name": "okf",
+				"path": "okf",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"description": "How okfit, the Node.js tooling for the Open Knowledge Format, is built, released and documented, with the decisions, conventions and interfaces behind it; read it before changing anything in the okfit repository.",
+				"purpose": null
+			}
+		],
+		"config_sources": [
+			{
+				"path": "<project>/.config/okfit.toml",
+				"tier": "project"
+			}
+		],
+		"checks": [
+			{
+				"id": "load-walk",
+				"source": "core.lint",
+				"scope": "bundle",
+				"codes": [
+					"walk-unreadable",
+					"symlink-escape",
+					"read-changed"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "load-document",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"family-invalid",
+					"computation-runtime-missing",
+					"log-frontmatter",
+					"legacy-timestamp",
+					"index-metadata-invalid",
+					"value-malformed",
+					"value-unknown",
+					"frontmatter-missing",
+					"type-missing",
+					"entry-ignored"
+				],
+				"kind": "memoized",
+				"severity": "mixed",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "config-unknown-key",
+				"source": "core.lint",
+				"scope": "bundle",
+				"codes": [
+					"config-unknown-key"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "config-okf-version-stale",
+				"source": "core.lint",
+				"scope": "bundle",
+				"codes": [
+					"config-okf-version-stale"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "override-unmatched",
+				"source": "core.lint",
+				"scope": "bundle",
+				"codes": [
+					"override-unmatched"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "scaffold-invalid",
+				"source": "core.lint",
+				"scope": "bundle",
+				"codes": [
+					"scaffold-invalid"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "unknown-type",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"unknown-type"
+				],
+				"kind": "memoized",
+				"severity": "error",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "required-key-missing",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"required-key-missing"
+				],
+				"kind": "memoized",
+				"severity": "error",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "field-value-unknown",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"field-value-unknown"
+				],
+				"kind": "memoized",
+				"severity": "error",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "require-verified-unmet",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"require-verified-unmet"
+				],
+				"kind": "memoized",
+				"severity": "error",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "verified-before-change",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"verified-before-change"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "status-missing",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"status-missing"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "non-concept-unlisted",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"non-concept-unlisted"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "generated-missing",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"generated-missing"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "computation-missing",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"computation-missing"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "generated-at-future",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"generated-at-future"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "actor-prefix-unknown",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"actor-prefix-unknown"
+				],
+				"kind": "memoized",
+				"severity": "info",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "actor-email-config",
+				"source": "core.lint",
+				"scope": "bundle",
+				"codes": [
+					"actor-email"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "actor-email-document",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"actor-email"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "verified-actor-unknown",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"verified-actor-unknown"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "footnote-source-unknown",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"footnote-source-unknown"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "footnote-undefined",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"footnote-undefined"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "broken-links",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"broken-links"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "superseded-by-orphan",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"superseded-by-orphan"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "superseded-by-unresolved",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"superseded-by-unresolved"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "missing-index",
+				"source": "core.lint",
+				"scope": "bundle",
+				"codes": [
+					"missing-index"
+				],
+				"kind": "memoized",
+				"severity": "error",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "path-hidden-character",
+				"source": "core.lint",
+				"scope": "bundle",
+				"codes": [
+					"path-hidden-character"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "stale",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"stale"
+				],
+				"kind": "memoized",
+				"severity": "info",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "shape",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"shape-section-missing",
+					"shape-section-order",
+					"shape-section-content",
+					"shape-section-unexpected",
+					"shape-section-duplicate",
+					"shape-lead-missing"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "shape-words",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"shape-section-words"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "style-avoid",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"style-avoid"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "style-sentence-length",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"style-sentence-length"
+				],
+				"kind": "memoized",
+				"severity": "off",
+				"status": "disabled-by-config",
+				"requires": []
+			},
+			{
+				"id": "hard-wrapped-paragraph",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"hard-wrapped-paragraph"
+				],
+				"kind": "memoized",
+				"severity": "off",
+				"status": "disabled-by-config",
+				"requires": []
+			},
+			{
+				"id": "cited-concept-missing",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"cited-concept-missing"
+				],
+				"kind": "memoized",
+				"severity": "off",
+				"status": "disabled-by-config",
+				"requires": []
+			},
+			{
+				"id": "suppressions",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"suppression-unused",
+					"suppression-invalid"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "generated-at-drift-body",
+				"source": "profile",
+				"scope": "document",
+				"codes": [
+					"generated-at-drift"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "generated-at-drift-git",
+				"source": "profile",
+				"scope": "document",
+				"codes": [
+					"generated-at-drift"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": [
+					"git",
+					"disk"
+				]
+			},
+			{
+				"id": "verified-drift",
+				"source": "profile",
+				"scope": "document",
+				"codes": [
+					"verified-drift"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "resources",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"source-resource-missing",
+					"resource-outside-project"
+				],
+				"kind": "memoized",
+				"severity": "mixed",
+				"status": "implemented",
+				"requires": [
+					"disk"
+				]
+			},
+			{
+				"id": "untracked",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"resource-ignored",
+					"resource-untracked"
+				],
+				"kind": "memoized",
+				"severity": "mixed",
+				"status": "implemented",
+				"requires": [
+					"git",
+					"disk"
+				]
+			},
+			{
+				"id": "surfaces",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"surface-unmatched",
+					"resource-outside-project"
+				],
+				"kind": "memoized",
+				"severity": "mixed",
+				"status": "implemented",
+				"requires": [
+					"disk"
+				]
+			},
+			{
+				"id": "references",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"reference-undeclared",
+					"reference-not-mounted",
+					"reference-missing",
+					"reference-local-only"
+				],
+				"kind": "memoized",
+				"severity": "mixed",
+				"status": "implemented",
+				"requires": [
+					"disk"
+				]
+			},
+			{
+				"id": "cited-code",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"resource-changed"
+				],
+				"kind": "memoized",
+				"severity": "info",
+				"status": "implemented",
+				"requires": [
+					"disk"
+				]
+			},
+			{
+				"id": "secrets",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"secret-detected"
+				],
+				"kind": "memoized",
+				"severity": "error",
+				"status": "unavailable",
+				"reason": "the Betterleaks SDK is not installed",
+				"requires": [
+					"secrets"
+				]
+			},
+			{
+				"id": "markdown",
+				"source": "markdown",
+				"scope": "document",
+				"codes": [
+					"markdown/heading-increment",
+					"markdown/heading-style",
+					"markdown/ul-style",
+					"markdown/list-indent",
+					"markdown/ul-indent",
+					"markdown/no-trailing-spaces",
+					"markdown/no-hard-tabs",
+					"markdown/no-reversed-links",
+					"markdown/no-multiple-blanks",
+					"markdown/line-length",
+					"markdown/commands-show-output",
+					"markdown/no-missing-space-atx",
+					"markdown/no-multiple-space-atx",
+					"markdown/no-missing-space-closed-atx",
+					"markdown/no-multiple-space-closed-atx",
+					"markdown/blanks-around-headings",
+					"markdown/heading-start-left",
+					"markdown/no-duplicate-heading",
+					"markdown/single-title",
+					"markdown/no-trailing-punctuation",
+					"markdown/no-multiple-space-blockquote",
+					"markdown/no-blanks-blockquote",
+					"markdown/ol-prefix",
+					"markdown/list-marker-space",
+					"markdown/blanks-around-fences",
+					"markdown/blanks-around-lists",
+					"markdown/no-inline-html",
+					"markdown/no-bare-urls",
+					"markdown/hr-style",
+					"markdown/no-emphasis-as-heading",
+					"markdown/no-space-in-emphasis",
+					"markdown/no-space-in-code",
+					"markdown/no-space-in-links",
+					"markdown/fenced-code-language",
+					"markdown/first-line-heading",
+					"markdown/no-empty-links",
+					"markdown/required-headings",
+					"markdown/proper-names",
+					"markdown/no-alt-text",
+					"markdown/code-block-style",
+					"markdown/single-trailing-newline",
+					"markdown/code-fence-style",
+					"markdown/emphasis-style",
+					"markdown/strong-style",
+					"markdown/link-fragments",
+					"markdown/reference-links-images",
+					"markdown/link-image-reference-definitions",
+					"markdown/link-image-style",
+					"markdown/table-pipe-style",
+					"markdown/table-column-count",
+					"markdown/blanks-around-tables",
+					"markdown/descriptive-link-text",
+					"markdown/table-column-style",
+					"markdown/no-invisible-characters"
+				],
+				"kind": "memoized",
+				"severity": "mixed",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "software-project/project",
+				"source": "profile",
+				"scope": "bundle",
+				"codes": [
+					"software-project/project-missing",
+					"software-project/project-multiple",
+					"software-project/project-not-at-root"
+				],
+				"kind": "memoized",
+				"severity": "error",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "software-project/publications",
+				"source": "profile",
+				"scope": "bundle",
+				"codes": [
+					"software-project/publication-drift",
+					"software-project/publication-orphan"
+				],
+				"kind": "memoized",
+				"severity": "mixed",
+				"status": "implemented",
+				"requires": []
+			}
+		],
+		"config_states": [
+			{
+				"path": "<project>/.config/okfit.toml",
+				"tier": "project",
+				"state": "committed",
+				"reason": null
+			}
+		],
+		"security": {
+			"schema": 1,
+			"secrets": {
+				"state": "unavailable",
+				"reason": "the Betterleaks SDK is not installed",
+				"config": null
+			},
+			"profile_code": {
+				"may_run": false,
+				"decided_by": "config-unset",
+				"covers": "project"
+			},
+			"hooks": {
+				"turned_off_by_okfit_hooks": false
+			},
+			"local_config": {
+				"exists": false,
+				"tracked": null
+			},
+			"bundles": [
+				{
+					"name": "okf",
+					"state": "present",
+					"access": "read-write",
+					"trust": "own",
+					"secrets": {
+						"state": "not-checked",
+						"reason": "the Betterleaks SDK is not installed"
+					},
+					"own_secrets_config": "project",
+					"unfiltered_text": [
+						"concepts",
+						"index",
+						"vocabulary",
+						"messages"
+					]
+				}
+			]
+		}
+	},
+	"stderr": []
+}

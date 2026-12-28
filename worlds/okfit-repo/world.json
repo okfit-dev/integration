@@ -1,0 +1,49 @@
+{
+	"description": "okfit's own repository: a large bundle with a long history, verified and drifted concepts, and published pages.",
+	"repository": "okfit-dev/okfit",
+	"branch": "main",
+	"commit": "469e7367a9d027405615c285c2fd7e4c6f1496e2",
+	"now": "2026-12-28T00:00:00Z",
+	"reads": {
+		"validate": ["validate", "--format", "json"],
+		"validate-human": ["validate"],
+		"lint": ["lint", "--format", "json"],
+		"context": ["context", "--trust", "--format", "json"],
+		"context-human": ["context"],
+		"query-list": ["query", "list", "--format", "json"],
+		"query-list-drifted-human": ["query", "list", "--drifted"],
+		"query-get": ["query", "get", "decisions/profile-contract", "--format", "json"],
+		"query-get-human": ["query", "get", "decisions/profile-contract"],
+		"query-get-missing": ["query", "get", "decisions/no-such-page"],
+		"query-neighbors": ["query", "neighbors", "decisions/profile-contract", "--format", "json"],
+		"graph": ["graph", "--format", "json"],
+		"graph-mermaid": ["graph"],
+		"stale": ["stale", "--format", "json"],
+		"stale-human": ["stale"],
+		"bundles": ["bundles", "--format", "json"]
+	},
+	"writes": {
+		"sync": ["sync", "--yes"],
+		"lint-fix": ["lint", "--fix"],
+		"mv": ["mv", "glossary/ghost-workspace", "glossary/phantom-workspace"],
+		"mv-dry-run": ["mv", "glossary/ghost-workspace", "glossary/phantom-workspace", "--dry-run"],
+		"new": [
+			"new",
+			"Decision",
+			"--set",
+			"title=A decision made in a world",
+			"--set",
+			"description=Made to record what okfit writes."
+		]
+	},
+	"tools": {
+		"mcp-list-bundles": { "tool": "list_bundles", "arguments": {} },
+		"mcp-describe-vocabulary": { "tool": "describe_vocabulary", "arguments": {} },
+		"mcp-list-concepts": { "tool": "list_concepts", "arguments": { "type": "Interface" } },
+		"mcp-get-concept": { "tool": "get_concept", "arguments": { "id": "decisions/profile-contract" } },
+		"mcp-get-concept-missing": { "tool": "get_concept", "arguments": { "id": "decisions/no-such-page" } },
+		"mcp-concept-neighbors": { "tool": "concept_neighbors", "arguments": { "id": "decisions/profile-contract" } },
+		"mcp-validate-bundle": { "tool": "validate_bundle", "arguments": {} },
+		"mcp-stale-report": { "tool": "stale_report", "arguments": {} }
+	}
+}

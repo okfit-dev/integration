@@ -1,0 +1,108 @@
+{
+	"content": [
+		{
+			"type": "text",
+			"text": "<structuredContent>"
+		}
+	],
+	"structuredContent": {
+		"schema": 1,
+		"okfit_version": "<version>",
+		"engine_version": "<version>",
+		"producer": "@okfit/mcp",
+		"distribution": "<version>",
+		"okf_version": null,
+		"root": "<project>",
+		"profile": null,
+		"as_of": "2026-12-29T00:00:00.000Z",
+		"summary": {
+			"concepts": 73,
+			"stale": 2,
+			"malformed": 0
+		},
+		"items": [
+			{
+				"id": "stale-a",
+				"stale_after": "2026-06-01T00:00:00.000Z",
+				"days_past": 211,
+				"bundle": "provenance"
+			},
+			{
+				"id": "stale-b",
+				"stale_after": "2026-07-01T00:00:00.000Z",
+				"days_past": 181,
+				"bundle": "provenance"
+			}
+		],
+		"malformed": [],
+		"bundles": [
+			{
+				"name": "conformance",
+				"path": "conformance",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 34,
+				"okf_version": "0.3",
+				"profile": null
+			},
+			{
+				"name": "provenance",
+				"path": "provenance",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 15,
+				"okf_version": "0.3",
+				"profile": null
+			},
+			{
+				"name": "publications",
+				"path": "publications",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 7,
+				"okf_version": "0.3",
+				"profile": "software-project"
+			},
+			{
+				"name": "shapes",
+				"path": "shapes",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 13,
+				"okf_version": "0.3",
+				"profile": null
+			},
+			{
+				"name": "style",
+				"path": "style",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 2,
+				"okf_version": "0.3",
+				"profile": "software-project"
+			},
+			{
+				"name": "references",
+				"path": "references",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 2,
+				"okf_version": null,
+				"profile": null
+			}
+		],
+		"config_sources": [
+			{
+				"path": "<project>/okfit.toml",
+				"tier": "project"
+			}
+		]
+	},
+	"isError": false
+}

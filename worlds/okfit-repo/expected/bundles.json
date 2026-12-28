@@ -1,0 +1,15 @@
+{
+	"command": "okfit bundles --format json",
+	"exit": 0,
+	"stdout": {
+		"schema": 1,
+		"okfit_version": "<version>",
+		"engine_version": "<version>",
+		"distribution": "<version>",
+		"command": "bundles",
+		"project_root": "<project>",
+		"checkouts": [],
+		"exit_code": 0
+	},
+	"stderr": []
+}

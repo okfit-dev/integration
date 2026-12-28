@@ -1,0 +1,15 @@
+{
+	"command": "okfit mv glossary/ghost-workspace glossary/phantom-workspace --dry-run",
+	"exit": 0,
+	"stdout": [
+		"would move glossary/ghost-workspace -> glossary/phantom-workspace; nothing written",
+		"  would rewrite decisions/bundle-set-terms.md (1 reference)",
+		"  would rewrite glossary/bundle-set.md (1 reference)",
+		"  would rewrite glossary/phantom-workspace.md (0 references)",
+		"  would rewrite modules/scratchpad.md (1 reference)",
+		"will drift (a human re-verifies any that were verified; okfit sync reports any whose integrity block it cannot edit): decisions/bundle-set-terms",
+		"next: okfit sync"
+	],
+	"stderr": [],
+	"changes": []
+}

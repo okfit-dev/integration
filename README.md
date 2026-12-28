@@ -1,11 +1,37 @@
 # okfit-dev/integration
 
-End-to-end worlds that pin okfit's behavior. Each world is a `world/<name>` branch with a bundle set and the report okfit is expected to produce on it; see [`worlds/README.md`](worlds/README.md). No worlds exist yet.
+OKF projects in known states, to try okfit on and to test it with. `main` is the landing page and holds the comparison tool. Each project is a branch of its own, named `world/<name>`, with nothing in it but the project.
+
+## Projects on branches
+
+| Branch | What it is |
+| --- | --- |
+| [`world/broken`](https://github.com/okfit-dev/integration/tree/world/broken) | A project that is wrong on purpose: six bundles, one kind of problem each. Its README says what is wrong where. |
+
+To try one:
+
+```bash
+git clone --branch world/broken --single-branch https://github.com/okfit-dev/integration.git broken
+cd broken
+npx @okfit/cli validate
+```
+
+## Comparing okfit with its recorded reports
+
+A *world* is one of these branches, or another repository, at a fixed commit. [`worlds/`](worlds/README.md) says what to run on each and holds the reports that a released okfit gave. One command runs another okfit and shows every difference:
+
+```bash
+pnpm worlds check                              # the released versions the reports came from
+pnpm worlds check --cli 0.27.0 --mcp 0.21.0    # other released versions
+pnpm worlds check --checkout ../okfit          # the programs built in an okfit checkout
+```
 
 ## Development
 
 ```bash
 pnpm install
+pnpm test
+pnpm run typecheck
 pnpm run lint
 pnpm run lint:md
 ```

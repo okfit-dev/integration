@@ -1,0 +1,30 @@
+{
+	"content": [
+		{
+			"type": "text",
+			"text": "<structuredContent>"
+		}
+	],
+	"structuredContent": {
+		"ok": false,
+		"error": {
+			"_tag": "UnknownBundle",
+			"message": "no bundle named \"nowhere\" in this project; declared: conformance, provenance, publications, shapes, style, references",
+			"remediation": {
+				"hint": "Pass bundle: one of conformance, provenance, publications, shapes, style, references; list_bundles describes each.",
+				"suggestedTool": "list_bundles"
+			},
+			"bundle": "nowhere",
+			"bundles": [
+				"conformance",
+				"provenance",
+				"publications",
+				"shapes",
+				"style",
+				"references"
+			],
+			"project_root": "<project>"
+		}
+	},
+	"isError": false
+}

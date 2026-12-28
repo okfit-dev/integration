@@ -1,0 +1,139 @@
+{
+	"content": [
+		{
+			"type": "text",
+			"text": "<structuredContent>"
+		}
+	],
+	"structuredContent": {
+		"ok": true,
+		"bundle": "okf",
+		"project_root": "<project>",
+		"bundle_root": "<project>/okf",
+		"items": [
+			{
+				"id": "interfaces/cli-commands",
+				"type": "Interface",
+				"title": "okfit CLI — validate, init, context, verify, query, sync, lint, graph, stale",
+				"description": "The okfit command line's subcommands, their flags, exit codes, and JSON envelopes.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "interfaces/cli-commands.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "unchanged",
+				"stale": false,
+				"staleness": "unknown"
+			},
+			{
+				"id": "interfaces/integrity-frontmatter",
+				"type": "Interface",
+				"title": "integrity frontmatter family",
+				"description": "The top-level x-okfit-integrity key okfit writes into a concept, its digest format, and how x-okfit-integrity.verified joins to a verified entry.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"docs"
+				],
+				"path": "interfaces/integrity-frontmatter.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown"
+			},
+			{
+				"id": "interfaces/okfit-config-schema",
+				"type": "Interface",
+				"title": "okfit config file schema",
+				"description": "The .config/okfit.toml schema, its discovery order, the local override file, the keys that describe a bundle set, and the defaults every key falls back to when unset.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "interfaces/okfit-config-schema.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "unchanged",
+				"stale": false,
+				"staleness": "unknown"
+			},
+			{
+				"id": "interfaces/okfit-mcp",
+				"type": "Interface",
+				"title": "okfit-mcp — MCP tool and resource contract",
+				"description": "The okfit-mcp server's eight read-only tools, one that writes the safe OKF migration fixes and one that writes the safe lint fixes, each acting on one bundle of the project's set, its three resource kinds, the bundle refusals answered as data and the McpToolError union.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "interfaces/okfit-mcp.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown"
+			},
+			{
+				"id": "interfaces/plugin-hooks-contract",
+				"type": "Interface",
+				"title": "Agent plugin hooks contract",
+				"description": "The four agent plugin hooks (SessionStart, PreToolUse, PostToolUse, Stop) and the settle monitor declared in pluginfinity.config.ts and generated per host, the access guard's request, verdict, message and fail-open paths, the Stop reminder's request, verdict and state, the monitor's polling, bounds and lines, their kill switches, and the CLI resolution order.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"architecture"
+				],
+				"path": "interfaces/plugin-hooks-contract.md",
+				"tier": "unverified",
+				"integrity": "drifted",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown"
+			},
+			{
+				"id": "interfaces/profile-contract",
+				"type": "Interface",
+				"title": "The profile contract",
+				"description": "What a profile is to okfit, the okfit-profile.toml manifest and its tables, the optional code module and the ProfileApi it receives, the namespaced ids and codes, the contract version, the reserved names, how a profile is loaded and matched, and the findings a refusal makes.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [
+					"architecture",
+					"config"
+				],
+				"path": "interfaces/profile-contract.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown"
+			},
+			{
+				"id": "interfaces/telemetry",
+				"type": "Interface",
+				"title": "Telemetry export at the three entry points",
+				"description": "How okfit, okfit-mcp and okfit-lsp export traces, metrics and logs over OTLP when the standard OTEL variables ask, what stays unchanged when they do not, the span naming and attribute rules, when spans are delivered, and the known limits.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"observability"
+				],
+				"path": "interfaces/telemetry.md",
+				"tier": "human-reviewed",
+				"integrity": "current",
+				"cited": "not-recorded",
+				"stale": false,
+				"staleness": "unknown"
+			}
+		],
+		"total": 7
+	},
+	"isError": false
+}
