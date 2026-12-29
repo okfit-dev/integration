@@ -1,0 +1,35 @@
+# There is no package.json here, so okfit downloads the plugin itself: run `okfit plugins install` once.
+[plugins.city-guides]
+package = "@okfit/city-guides"
+version = "0.1.0"
+
+[bundle]
+path = "tarn-hollow"
+profile = "city-guides/city-guide"
+
+[actors]
+agent = "okfit/claude-code"
+
+[types.Restaurant.fields.neighbourhood]
+description = "The part of Tarn Hollow it is in."
+
+[types.Restaurant.fields.neighbourhood.values]
+lakeside = "The promenade, the ferry steps and the boathouses."
+market-hill = "The square at the top of the town and the lanes below it."
+mill-end = "The old paper mills where the river leaves the lake."
+
+[types.Sightseeing.fields.neighbourhood]
+description = "The part of Tarn Hollow it is in."
+
+[types.Sightseeing.fields.neighbourhood.values]
+lakeside = "The promenade, the ferry steps and the boathouses."
+market-hill = "The square at the top of the town and the lanes below it."
+mill-end = "The old paper mills where the river leaves the lake."
+
+[types.Hotel.fields.neighbourhood]
+description = "The part of Tarn Hollow it is in."
+
+[types.Hotel.fields.neighbourhood.values]
+lakeside = "The promenade, the ferry steps and the boathouses."
+market-hill = "The square at the top of the town and the lanes below it."
+mill-end = "The old paper mills where the river leaves the lake."
