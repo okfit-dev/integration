@@ -1,0 +1,148 @@
+{
+	"content": [
+		{
+			"type": "text",
+			"text": "<structuredContent>"
+		}
+	],
+	"structuredContent": {
+		"project_root": "<project>",
+		"own": "trip",
+		"bundles": [
+			{
+				"name": "trip",
+				"path": "trip",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"purpose": null,
+				"description": "The plan of a long weekend in Port Ellery and Calder Falls.",
+				"concepts": 5,
+				"okf_version": "0.3",
+				"profile": null,
+				"plugins": [
+					{
+						"name": "city-guides",
+						"state": "loaded"
+					}
+				]
+			},
+			{
+				"name": "port-ellery",
+				"path": "node_modules/@okfit/city-guides/guides/port-ellery",
+				"access": "read",
+				"state": "present",
+				"declared_in": "project",
+				"purpose": null,
+				"description": "A guide to Port Ellery, a harbour city on a cold northern coast. The city is invented, and so is everything in it.",
+				"concepts": 5,
+				"okf_version": "0.3",
+				"profile": "city-guides/city-guide",
+				"plugins": [
+					{
+						"name": "city-guides",
+						"state": "loaded"
+					}
+				],
+				"read_only_by": [
+					"[bundles.port-ellery]"
+				]
+			},
+			{
+				"name": "calder-falls",
+				"path": "node_modules/@okfit/city-guides/guides/calder-falls",
+				"access": "read",
+				"state": "present",
+				"declared_in": "project",
+				"purpose": null,
+				"description": "A guide to Calder Falls, a river city in a steep wooded valley. The city is invented, and so is everything in it.",
+				"concepts": 5,
+				"okf_version": "0.3",
+				"profile": "city-guides/city-guide",
+				"plugins": [
+					{
+						"name": "city-guides",
+						"state": "loaded"
+					}
+				],
+				"read_only_by": [
+					"[bundles.calder-falls]"
+				]
+			}
+		],
+		"security": {
+			"schema": 1,
+			"secrets": {
+				"state": "unavailable",
+				"reason": "the Betterleaks SDK is not installed",
+				"config": null
+			},
+			"plugins": {
+				"declared": 3,
+				"loaded": 3,
+				"off": null
+			},
+			"hooks": {
+				"turned_off_by_okfit_hooks": false
+			},
+			"local_config": {
+				"exists": false,
+				"tracked": null
+			},
+			"bundles": [
+				{
+					"name": "trip",
+					"state": "present",
+					"access": "read-write",
+					"trust": "own",
+					"secrets": {
+						"state": "not-checked",
+						"reason": "the Betterleaks SDK is not installed"
+					},
+					"own_secrets_config": "project",
+					"unfiltered_text": [
+						"concepts",
+						"index",
+						"vocabulary",
+						"messages"
+					]
+				},
+				{
+					"name": "port-ellery",
+					"state": "present",
+					"access": "read",
+					"trust": "own",
+					"secrets": {
+						"state": "not-checked",
+						"reason": "the Betterleaks SDK is not installed"
+					},
+					"own_secrets_config": "none",
+					"unfiltered_text": [
+						"concepts",
+						"index",
+						"vocabulary",
+						"messages"
+					]
+				},
+				{
+					"name": "calder-falls",
+					"state": "present",
+					"access": "read",
+					"trust": "own",
+					"secrets": {
+						"state": "not-checked",
+						"reason": "the Betterleaks SDK is not installed"
+					},
+					"own_secrets_config": "none",
+					"unfiltered_text": [
+						"concepts",
+						"index",
+						"vocabulary",
+						"messages"
+					]
+				}
+			]
+		}
+	},
+	"isError": false
+}

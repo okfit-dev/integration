@@ -1,0 +1,86 @@
+{
+	"command": "okfit graph --format json",
+	"exit": 0,
+	"stdout": {
+		"schema": 1,
+		"okfit_version": "<version>",
+		"engine_version": "<version>",
+		"producer": "okfit",
+		"distribution": "<version>",
+		"okf_version": "0.3",
+		"root": "<project>/tarn-hollow",
+		"profile": "city-guides/city-guide",
+		"summary": {
+			"nodes": 6,
+			"edges": 2
+		},
+		"nodes": [
+			{
+				"id": "hotels/the-heron-house",
+				"kind": "concept",
+				"bundle": "tarn-hollow"
+			},
+			{
+				"id": "restaurants/crumb-and-ladle",
+				"kind": "concept",
+				"bundle": "tarn-hollow"
+			},
+			{
+				"id": "restaurants/the-copper-pike",
+				"kind": "concept",
+				"bundle": "tarn-hollow"
+			},
+			{
+				"id": "restaurants/the-late-ember",
+				"kind": "concept",
+				"bundle": "tarn-hollow"
+			},
+			{
+				"id": "sights/clockmakers-stair",
+				"kind": "concept",
+				"bundle": "tarn-hollow"
+			},
+			{
+				"id": "sights/the-glass-ferry",
+				"kind": "concept",
+				"bundle": "tarn-hollow"
+			}
+		],
+		"edges": [
+			{
+				"from": "hotels/the-heron-house",
+				"to": "sights/the-glass-ferry",
+				"source": "body",
+				"raw": "../sights/the-glass-ferry.md",
+				"bundle": "tarn-hollow"
+			},
+			{
+				"from": "hotels/the-heron-house",
+				"to": "restaurants/the-copper-pike",
+				"source": "body",
+				"raw": "../restaurants/the-copper-pike.md",
+				"bundle": "tarn-hollow"
+			}
+		],
+		"cross_edges": [],
+		"bundles": [
+			{
+				"name": "tarn-hollow",
+				"path": "tarn-hollow",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 6,
+				"okf_version": "0.3",
+				"profile": "city-guides/city-guide"
+			}
+		],
+		"config_sources": [
+			{
+				"path": "<project>/okfit.toml",
+				"tier": "project"
+			}
+		]
+	},
+	"stderr": []
+}

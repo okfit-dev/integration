@@ -1,0 +1,66 @@
+{
+	"content": [
+		{
+			"type": "text",
+			"text": "<structuredContent>"
+		}
+	],
+	"structuredContent": {
+		"ok": true,
+		"bundle": "tarn-hollow",
+		"project_root": "<project>",
+		"bundle_root": "<project>/tarn-hollow",
+		"items": [
+			{
+				"id": "restaurants/crumb-and-ladle",
+				"type": "Restaurant",
+				"title": "Crumb and Ladle",
+				"description": "A bakery on the square that turns into a soup room at noon.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"kid-friendly",
+					"takeaway"
+				],
+				"path": "restaurants/crumb-and-ladle.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown"
+			},
+			{
+				"id": "restaurants/the-copper-pike",
+				"type": "Restaurant",
+				"title": "The Copper Pike",
+				"description": "A lake-fish kitchen in a boathouse on the promenade.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [],
+				"path": "restaurants/the-copper-pike.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown"
+			},
+			{
+				"id": "restaurants/the-late-ember",
+				"type": "Restaurant",
+				"title": "The Late Ember",
+				"description": "A grill that opens when the other kitchens close.",
+				"status": "draft",
+				"raw_status": null,
+				"tags": [],
+				"path": "restaurants/the-late-ember.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown"
+			}
+		],
+		"total": 3
+	},
+	"isError": false
+}

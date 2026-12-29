@@ -19,7 +19,13 @@
 				"description": "How okfit, the Node.js tooling for the Open Knowledge Format, is built, released and documented, with the decisions, conventions and interfaces behind it; read it before changing anything in the okfit repository.",
 				"concepts": 151,
 				"okf_version": "0.3",
-				"profile": "software-project"
+				"profile": "software-project",
+				"plugins": [
+					{
+						"name": "okfit",
+						"state": "loaded"
+					}
+				]
 			}
 		],
 		"security": {
@@ -29,10 +35,10 @@
 				"reason": "the Betterleaks SDK is not installed",
 				"config": null
 			},
-			"profile_code": {
-				"may_run": false,
-				"decided_by": "config-unset",
-				"covers": "project"
+			"plugins": {
+				"declared": 0,
+				"loaded": 0,
+				"off": null
 			},
 			"hooks": {
 				"turned_off_by_okfit_hooks": false

@@ -1,0 +1,16 @@
+{
+	"command": "okfit lint",
+	"exit": 0,
+	"stdout": [
+		"bundle trip (trip)",
+		"days/sunday.md:16:133 warning reference-missing Reference \"port-ellery:sights/tide-pools.md\" does not exist under \"port-ellery\" (github.com/okfit-dev/integration, node_modules/@okfit/city-guides/guides/port-ellery)",
+		"bundle port-ellery (node_modules/@okfit/city-guides/guides/port-ellery)",
+		"bundle calder-falls (node_modules/@okfit/city-guides/guides/calder-falls)"
+	],
+	"stderr": [
+		"secrets: not checked (the Betterleaks SDK is not installed)",
+		"0 errors, 1 warnings, 0 info in 5 concepts (trip)",
+		"0 errors, 0 warnings, 0 info in 5 concepts (node_modules/@okfit/city-guides/guides/port-ellery)",
+		"0 errors, 0 warnings, 0 info in 5 concepts (node_modules/@okfit/city-guides/guides/calder-falls)"
+	]
+}

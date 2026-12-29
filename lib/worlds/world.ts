@@ -6,7 +6,7 @@ import type { Request } from "./mcp.ts";
 import { askServer } from "./mcp.ts";
 import { normalize, parseOutput, readAnswer } from "./normalize.ts";
 import { isolatedEnv, run } from "./process.ts";
-import { changesIn, checkOut } from "./project.ts";
+import { changesIn, checkOut, installPackages } from "./project.ts";
 import type { Recipe } from "./recipe.ts";
 
 /** Runs `work` over `items`, at most `width` at a time. */
@@ -27,6 +27,10 @@ export const runWorld = async (recipe: Recipe, source: string, build: Build): Pr
 	const reports = new Map<string, unknown>();
 	const env = isolatedEnv(join(area, "home"), recipe.now);
 	const project = join(area, "project");
+	const makeProject = async (target: string): Promise<void> => {
+		await checkOut(source, target, recipe);
+		if (recipe.packages) await installPackages(target);
+	};
 	const command = async (args: ReadonlyArray<string>, cwd: string): Promise<Record<string, unknown>> => {
 		const result = await run(process.execPath, [build.cli, ...args], { cwd, env });
 		return {
@@ -37,7 +41,8 @@ export const runWorld = async (recipe: Recipe, source: string, build: Build): Pr
 		};
 	};
 	try {
-		await checkOut(source, project, recipe);
+		await makeProject(project);
+		for (const [name, args] of Object.entries(recipe.setup)) reports.set(`${name}.json`, await command(args, project));
 		await each(Object.entries(recipe.reads), WIDTH, async ([name, args]) => {
 			reports.set(`${name}.json`, await command(args, project));
 		});
@@ -56,10 +61,12 @@ export const runWorld = async (recipe: Recipe, source: string, build: Build): Pr
 		for (const [name, answer] of Object.entries(answers))
 			reports.set(`${name}.json`, normalize(readAnswer(answer), [project]));
 		const changed = await changesIn(project);
-		if (changed.length > 0) throw new Error(`a command listed under "reads" changed files:\n${changed.join("\n")}`);
+		if (changed.length > 0) {
+			throw new Error(`a command listed under "setup" or "reads" changed files:\n${changed.join("\n")}`);
+		}
 		await each(Object.entries(recipe.writes), WIDTH, async ([name, args]) => {
 			const copy = join(area, `write-${name}`);
-			await checkOut(source, copy, recipe);
+			await makeProject(copy);
 			const report = await command(args, copy);
 			reports.set(`${name}.json`, { ...report, changes: await changesIn(copy) });
 		});

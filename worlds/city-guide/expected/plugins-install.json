@@ -1,0 +1,8 @@
+{
+	"command": "okfit plugins install",
+	"exit": 0,
+	"stdout": [
+		"installed     city-guides  @okfit/city-guides 0.1.0"
+	],
+	"stderr": []
+}

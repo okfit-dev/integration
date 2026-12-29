@@ -1,0 +1,27 @@
+{
+	"command": "okfit query list",
+	"exit": 0,
+	"stdout": [
+		"bundle trip (trip)",
+		"bookings/signal-house  stable  unverified  Booking  Signal House",
+		"bookings/the-ropewalk  stable  unverified  Booking  The Ropewalk",
+		"days/friday  stable  unverified  Day  Friday",
+		"days/saturday  stable  unverified  Day  Saturday",
+		"days/sunday  stable  unverified  Day  Sunday",
+		"bundle port-ellery (node_modules/@okfit/city-guides/guides/port-ellery)",
+		"hotels/the-ropewalk  stable  unverified  Hotel  The Ropewalk",
+		"restaurants/paper-moon-noodles  stable  unverified  Restaurant  Paper Moon Noodles",
+		"restaurants/the-salt-ladder  stable  unverified  Restaurant  The Salt Ladder",
+		"sights/harbour-light  stable  unverified  Sightseeing  Harbour Light",
+		"sights/lantern-market  stable  unverified  Sightseeing  Lantern Market",
+		"bundle calder-falls (node_modules/@okfit/city-guides/guides/calder-falls)",
+		"hotels/signal-house  stable  unverified  Hotel  Signal House",
+		"restaurants/ember-and-ash  stable  unverified  Restaurant  Ember and Ash",
+		"restaurants/millstone-bakery  stable  unverified  Restaurant  Millstone Bakery",
+		"sights/the-veil  stable  unverified  Sightseeing  The Veil",
+		"sights/wheelhouse-museum  stable  unverified  Sightseeing  Wheelhouse Museum"
+	],
+	"stderr": [
+		"15 concepts in 3 bundles"
+	]
+}

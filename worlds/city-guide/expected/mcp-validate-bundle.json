@@ -1,0 +1,76 @@
+{
+	"content": [
+		{
+			"type": "text",
+			"text": "<structuredContent>"
+		}
+	],
+	"structuredContent": {
+		"schema": 1,
+		"okfit_version": "<version>",
+		"engine_version": "<version>",
+		"producer": "@okfit/mcp",
+		"distribution": "<version>",
+		"okf_version": "0.3",
+		"root": "<project>/tarn-hollow",
+		"profile": null,
+		"bundles": [
+			{
+				"name": "tarn-hollow",
+				"path": "tarn-hollow",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 6,
+				"okf_version": "0.3",
+				"profile": null,
+				"secrets": {
+					"checked": false,
+					"reason": "the Betterleaks SDK is not installed",
+					"config_path": null
+				}
+			}
+		],
+		"config_sources": [
+			{
+				"path": "<project>/okfit.toml",
+				"tier": "project"
+			}
+		],
+		"exit_code": 1,
+		"summary": {
+			"conformance_errors": 0,
+			"lint_errors": 2,
+			"lint_warnings": 0,
+			"lint_info": 0,
+			"profile_errors": 0,
+			"migration_findings": 0,
+			"concepts": 6
+		},
+		"diagnostics": [
+			{
+				"source": "core.lint",
+				"file": "<project>/okfit.toml",
+				"code": "plugin-unloadable",
+				"severity": "error",
+				"message": "[plugins.city-guides] package \"@okfit/city-guides\": the package is not installed: add it to the project with the project's package manager",
+				"bundle": "tarn-hollow"
+			},
+			{
+				"source": "core.lint",
+				"file": "restaurants/the-late-ember.md",
+				"code": "field-value-unknown",
+				"severity": "error",
+				"message": "Value \"old-quay\" for \"neighbourhood\" is not one of: lakeside, market-hill, mill-end",
+				"range": {
+					"offset": 197,
+					"length": 8,
+					"line": 8,
+					"character": 15
+				},
+				"bundle": "tarn-hollow"
+			}
+		]
+	},
+	"isError": false
+}

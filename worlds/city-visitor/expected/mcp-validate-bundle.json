@@ -1,0 +1,98 @@
+{
+	"content": [
+		{
+			"type": "text",
+			"text": "<structuredContent>"
+		}
+	],
+	"structuredContent": {
+		"schema": 1,
+		"okfit_version": "<version>",
+		"engine_version": "<version>",
+		"producer": "@okfit/mcp",
+		"distribution": "<version>",
+		"okf_version": null,
+		"root": "<project>",
+		"profile": null,
+		"bundles": [
+			{
+				"name": "trip",
+				"path": "trip",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 5,
+				"okf_version": "0.3",
+				"profile": null,
+				"secrets": {
+					"checked": false,
+					"reason": "the Betterleaks SDK is not installed",
+					"config_path": null
+				}
+			},
+			{
+				"name": "port-ellery",
+				"path": "node_modules/@okfit/city-guides/guides/port-ellery",
+				"access": "read",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 5,
+				"okf_version": "0.3",
+				"profile": "city-guides/city-guide",
+				"secrets": {
+					"checked": false,
+					"reason": "the Betterleaks SDK is not installed",
+					"config_path": null
+				}
+			},
+			{
+				"name": "calder-falls",
+				"path": "node_modules/@okfit/city-guides/guides/calder-falls",
+				"access": "read",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 5,
+				"okf_version": "0.3",
+				"profile": "city-guides/city-guide",
+				"secrets": {
+					"checked": false,
+					"reason": "the Betterleaks SDK is not installed",
+					"config_path": null
+				}
+			}
+		],
+		"config_sources": [
+			{
+				"path": "<project>/okfit.toml",
+				"tier": "project"
+			}
+		],
+		"exit_code": 0,
+		"summary": {
+			"conformance_errors": 0,
+			"lint_errors": 0,
+			"lint_warnings": 1,
+			"lint_info": 0,
+			"profile_errors": 0,
+			"migration_findings": 0,
+			"concepts": 15
+		},
+		"diagnostics": [
+			{
+				"source": "core.lint",
+				"file": "days/sunday.md",
+				"code": "reference-missing",
+				"severity": "warning",
+				"message": "Reference \"port-ellery:sights/tide-pools.md\" does not exist under \"port-ellery\" (github.com/okfit-dev/integration, node_modules/@okfit/city-guides/guides/port-ellery)",
+				"range": {
+					"offset": 359,
+					"length": 32,
+					"line": 15,
+					"character": 132
+				},
+				"bundle": "trip"
+			}
+		]
+	},
+	"isError": false
+}

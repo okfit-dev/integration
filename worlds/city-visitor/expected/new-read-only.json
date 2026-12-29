@@ -1,0 +1,9 @@
+{
+	"command": "okfit new Hotel --bundle port-ellery --set title=The Annex --set description=A second house. --set neighbourhood=old-town --set price-range=budget",
+	"exit": 64,
+	"stdout": [],
+	"stderr": [
+		"error: Bundle \"port-ellery\" is read-only in this repository. Its access is set by \"access\" under [bundles.port-ellery] in the config."
+	],
+	"changes": []
+}

@@ -1,0 +1,53 @@
+{
+	"resources": [
+		{
+			"uri": "okf://index",
+			"name": "OKF bundle index",
+			"description": "The project's own bundle's root index.md — the entry point for orienting on it.",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://bundles",
+			"name": "OKF bundles",
+			"description": "The bundles of this project's set, as list_bundles returns them.",
+			"mimeType": "application/json",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/bookings/signal-house",
+			"name": "bookings/signal-house",
+			"description": "Signal House",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/bookings/the-ropewalk",
+			"name": "bookings/the-ropewalk",
+			"description": "The Ropewalk",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/days/friday",
+			"name": "days/friday",
+			"description": "Friday",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/days/saturday",
+			"name": "days/saturday",
+			"description": "Saturday",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/days/sunday",
+			"name": "days/sunday",
+			"description": "Sunday",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		}
+	]
+}

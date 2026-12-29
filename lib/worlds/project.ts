@@ -36,6 +36,15 @@ export const checkOut = async (source: string, target: string, recipe: Recipe): 
 	await git(target, ["remote", "add", "origin", `https://github.com/${recipe.repository}.git`]);
 };
 
+/** Installs the project's npm packages from its lockfile, without their scripts. */
+export const installPackages = async (project: string): Promise<void> => {
+	const result = await run("npm", ["ci", "--ignore-scripts", "--no-audit", "--no-fund"], {
+		cwd: project,
+		limit: 600_000,
+	});
+	if (result.exit !== 0) throw new Error(`could not install the project's packages: ${result.stderr.trim()}`);
+};
+
 /** Every change in the project since it was checked out, new files included, as the lines of a diff. */
 export const changesIn = async (project: string): Promise<ReadonlyArray<string>> => {
 	await git(project, ["add", "--all"]);

@@ -1,0 +1,60 @@
+{
+	"resources": [
+		{
+			"uri": "okf://index",
+			"name": "OKF bundle index",
+			"description": "The project's own bundle's root index.md — the entry point for orienting on it.",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://bundles",
+			"name": "OKF bundles",
+			"description": "The bundles of this project's set, as list_bundles returns them.",
+			"mimeType": "application/json",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/hotels/the-heron-house",
+			"name": "hotels/the-heron-house",
+			"description": "The Heron House",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/restaurants/crumb-and-ladle",
+			"name": "restaurants/crumb-and-ladle",
+			"description": "Crumb and Ladle",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/restaurants/the-copper-pike",
+			"name": "restaurants/the-copper-pike",
+			"description": "The Copper Pike",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/restaurants/the-late-ember",
+			"name": "restaurants/the-late-ember",
+			"description": "The Late Ember",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/sights/clockmakers-stair",
+			"name": "sights/clockmakers-stair",
+			"description": "Clockmakers' Stair",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		},
+		{
+			"uri": "okf://concept/sights/the-glass-ferry",
+			"name": "sights/the-glass-ferry",
+			"description": "The Glass Ferry",
+			"mimeType": "text/markdown",
+			"annotations": {}
+		}
+	]
+}

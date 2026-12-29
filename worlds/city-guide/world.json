@@ -1,0 +1,70 @@
+{
+	"description": "A guide written with a plugin that okfit downloads itself: the project has no package.json.",
+	"repository": "okfit-dev/integration",
+	"branch": "world/city-guide",
+	"commit": "8211c2462ccbab441167a398cf229a4005be34e2",
+	"now": "2026-12-30T00:00:00Z",
+	"setup": {
+		"validate-not-installed": ["validate"],
+		"plugins-install": ["plugins", "install"],
+		"plugins-install-again": ["plugins", "install"]
+	},
+	"reads": {
+		"validate": ["validate", "--format", "json"],
+		"validate-human": ["validate"],
+		"lint-human": ["lint"],
+		"context": ["context", "--format", "json"],
+		"context-human": ["context"],
+		"query-list-human": ["query", "list"],
+		"query-get": ["query", "get", "restaurants/the-copper-pike", "--format", "json"],
+		"graph": ["graph", "--format", "json"]
+	},
+	"writes": {
+		"new": [
+			"new",
+			"Restaurant",
+			"--set",
+			"title=The Bell",
+			"--set",
+			"description=A pub by the lake.",
+			"--set",
+			"neighbourhood=lakeside",
+			"--set",
+			"price-range=budget",
+			"--set",
+			"cuisine=grill"
+		],
+		"new-value-unknown": [
+			"new",
+			"Restaurant",
+			"--set",
+			"title=The Bell",
+			"--set",
+			"description=A pub by the lake.",
+			"--set",
+			"neighbourhood=old-quay",
+			"--set",
+			"price-range=budget",
+			"--set",
+			"cuisine=grill"
+		],
+		"sync": ["sync", "--yes"],
+		"mv": ["mv", "sights/the-glass-ferry", "sights/the-lake-ferry"]
+	},
+	"tools": {
+		"mcp-describe-vocabulary": {
+			"tool": "describe_vocabulary",
+			"arguments": {}
+		},
+		"mcp-list-concepts": {
+			"tool": "list_concepts",
+			"arguments": {
+				"type": "Restaurant"
+			}
+		},
+		"mcp-validate-bundle": {
+			"tool": "validate_bundle",
+			"arguments": {}
+		}
+	}
+}

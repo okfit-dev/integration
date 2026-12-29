@@ -19,7 +19,8 @@
 				"description": null,
 				"concepts": 34,
 				"okf_version": "0.3",
-				"profile": null
+				"profile": null,
+				"plugins": []
 			},
 			{
 				"name": "provenance",
@@ -31,7 +32,8 @@
 				"description": null,
 				"concepts": 15,
 				"okf_version": "0.3",
-				"profile": null
+				"profile": null,
+				"plugins": []
 			},
 			{
 				"name": "publications",
@@ -43,7 +45,13 @@
 				"description": null,
 				"concepts": 7,
 				"okf_version": "0.3",
-				"profile": "software-project"
+				"profile": "software-project",
+				"plugins": [
+					{
+						"name": "okfit",
+						"state": "loaded"
+					}
+				]
 			},
 			{
 				"name": "shapes",
@@ -55,7 +63,8 @@
 				"description": null,
 				"concepts": 13,
 				"okf_version": "0.3",
-				"profile": null
+				"profile": null,
+				"plugins": []
 			},
 			{
 				"name": "style",
@@ -67,7 +76,13 @@
 				"description": null,
 				"concepts": 2,
 				"okf_version": "0.3",
-				"profile": "software-project"
+				"profile": "software-project",
+				"plugins": [
+					{
+						"name": "okfit",
+						"state": "loaded"
+					}
+				]
 			},
 			{
 				"name": "references",
@@ -79,7 +94,8 @@
 				"description": null,
 				"concepts": 2,
 				"okf_version": null,
-				"profile": null
+				"profile": null,
+				"plugins": []
 			}
 		],
 		"security": {
@@ -89,10 +105,10 @@
 				"reason": "the Betterleaks SDK is not installed",
 				"config": null
 			},
-			"profile_code": {
-				"may_run": false,
-				"decided_by": "config-unset",
-				"covers": "project"
+			"plugins": {
+				"declared": 0,
+				"loaded": 0,
+				"off": null
 			},
 			"hooks": {
 				"turned_off_by_okfit_hooks": false

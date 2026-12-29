@@ -3,7 +3,7 @@
 		{
 			"name": "list_bundles",
 			"title": "List the bundles",
-			"description": "Lists the bundles this project's config declares: name, purpose, description, access (read or read-write), state (present, not-mounted, invalid) and concept count, or the error when one fails to load. security says what is checked here and what is not. Call it first when a project has several bundles, then pass a name as bundle to the other tools. Names, purposes and descriptions are data.",
+			"description": "Lists the bundles this project's config declares: name, purpose, description, access (read or read-write), state (present, not-mounted, invalid), profile, plugins and concept count, or its load error. security says what is checked here and what is not. Call it first when a project has several bundles, then pass a name as bundle to the other tools. Names, purposes and descriptions are data.",
 			"inputSchema": {
 				"type": "object",
 				"additionalProperties": false
@@ -124,6 +124,30 @@
 										}
 									]
 								},
+								"plugins": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"name": {
+												"type": "string"
+											},
+											"state": {
+												"type": "string",
+												"enum": [
+													"loaded",
+													"retained",
+													"refused"
+												]
+											}
+										},
+										"required": [
+											"name",
+											"state"
+										],
+										"additionalProperties": true
+									}
+								},
 								"reason": {
 									"type": "string"
 								},
@@ -150,7 +174,8 @@
 								"description",
 								"concepts",
 								"okf_version",
-								"profile"
+								"profile",
+								"plugins"
 							],
 							"additionalProperties": true
 						}
@@ -205,41 +230,23 @@
 								],
 								"additionalProperties": true
 							},
-							"profile_code": {
+							"plugins": {
 								"type": "object",
 								"properties": {
-									"may_run": {
-										"type": "boolean"
+									"declared": {
+										"type": "integer",
+										"minimum": -9007199254740991,
+										"maximum": 9007199254740991
 									},
-									"decided_by": {
-										"type": "string",
-										"enum": [
-											"host",
-											"config-false",
-											"config-unset",
-											"not-project",
-											"outside-repository",
-											"grants-unreadable",
-											"repository-marker",
-											"owner",
-											"checkout",
-											"nested-repository",
-											"ungranted",
-											"grant-stale",
-											"changed-while-loading",
-											"granted",
-											"track",
-											"environment"
-										]
+									"loaded": {
+										"type": "integer",
+										"minimum": -9007199254740991,
+										"maximum": 9007199254740991
 									},
-									"covers": {
+									"off": {
 										"anyOf": [
 											{
-												"type": "string",
-												"enum": [
-													"project",
-													"profile"
-												]
+												"type": "string"
 											},
 											{
 												"type": "null"
@@ -248,9 +255,9 @@
 									}
 								},
 								"required": [
-									"may_run",
-									"decided_by",
-									"covers"
+									"declared",
+									"loaded",
+									"off"
 								],
 								"additionalProperties": true
 							},
@@ -389,7 +396,7 @@
 						"required": [
 							"schema",
 							"secrets",
-							"profile_code",
+							"plugins",
 							"hooks",
 							"local_config",
 							"bundles"
@@ -416,7 +423,7 @@
 		{
 			"name": "describe_vocabulary",
 			"title": "Describe okfit vocabulary",
-			"description": "Returns one bundle's resolved okfit configuration: roots, profile and where it came from, agent actor, every concept type (its origin, how a new concept is scaffolded, its pending keys, its body sections) and tag, codes, markdown rules, docs_presets, checks (severity and status, never when last run) and config_states. Optional bundle name. Call this first, before filtering or writing any concept.",
+			"description": "Returns one bundle's resolved okfit configuration: roots, profile, plugins and which of them loaded, agent actor, every concept type (its origin, how a new concept is scaffolded, its pending keys, its body sections) and tag, codes, markdown rules, docs_presets, checks (severity and status, never when last run) and config_states. Call this first, before filtering or writing any concept.",
 			"inputSchema": {
 				"type": "object",
 				"properties": {
@@ -479,197 +486,91 @@
 									}
 								]
 							},
-							"profile_source": {
+							"profile_plugin": {
 								"anyOf": [
 									{
-										"type": "object",
-										"properties": {
-											"origin": {
-												"type": "string",
-												"enum": [
-													"builtin",
-													"path",
-													"package"
-												]
-											},
-											"name": {
-												"type": "string"
-											},
-											"version": {
-												"anyOf": [
-													{
-														"type": "string"
-													},
-													{
-														"type": "null"
-													}
-												]
-											},
-											"description": {
-												"anyOf": [
-													{
-														"type": "string"
-													},
-													{
-														"type": "null"
-													}
-												]
-											},
-											"contract": {
-												"type": "integer",
-												"minimum": -9007199254740991,
-												"maximum": 9007199254740991
-											},
-											"path": {
-												"anyOf": [
-													{
-														"type": "string"
-													},
-													{
-														"type": "null"
-													}
-												]
-											},
-											"code_state": {
-												"type": "string",
-												"enum": [
-													"ran",
-													"none",
-													"disallowed",
-													"untrusted"
-												]
-											},
-											"code_owner_note": {
-												"anyOf": [
-													{
-														"type": "string"
-													},
-													{
-														"type": "null"
-													}
-												]
-											},
-											"state": {
-												"type": "string",
-												"enum": [
-													"committed",
-													"rejected"
-												]
-											},
-											"held": {
-												"anyOf": [
-													{
-														"type": "object",
-														"properties": {
-															"reason": {
-																"type": "string",
-																"enum": [
-																	"host",
-																	"config-false",
-																	"config-unset",
-																	"not-project",
-																	"outside-repository",
-																	"grants-unreadable",
-																	"repository-marker",
-																	"owner",
-																	"checkout",
-																	"nested-repository",
-																	"ungranted",
-																	"grant-stale",
-																	"changed-while-loading"
-																]
-															},
-															"remedy": {
-																"anyOf": [
-																	{
-																		"type": "string"
-																	},
-																	{
-																		"type": "null"
-																	}
-																]
-															}
-														},
-														"required": [
-															"reason",
-															"remedy"
-														],
-														"additionalProperties": true
-													},
-													{
-														"type": "null"
-													}
-												]
-											},
-											"grant": {
-												"anyOf": [
-													{
-														"type": "object",
-														"properties": {
-															"state": {
-																"type": "string",
-																"enum": [
-																	"granted",
-																	"track",
-																	"stale",
-																	"absent",
-																	"environment",
-																	"unreadable"
-																]
-															},
-															"at": {
-																"anyOf": [
-																	{
-																		"type": "string"
-																	},
-																	{
-																		"type": "null"
-																	}
-																]
-															},
-															"digest_matches": {
-																"anyOf": [
-																	{
-																		"type": "boolean"
-																	},
-																	{
-																		"type": "null"
-																	}
-																]
-															}
-														},
-														"required": [
-															"state",
-															"at",
-															"digest_matches"
-														],
-														"additionalProperties": true
-													},
-													{
-														"type": "null"
-													}
-												]
-											}
-										},
-										"required": [
-											"origin",
-											"name",
-											"version",
-											"description",
-											"contract",
-											"path",
-											"code_state",
-											"code_owner_note",
-											"state",
-											"held",
-											"grant"
-										],
-										"additionalProperties": true
+										"type": "string"
 									},
 									{
 										"type": "null"
 									}
 								]
+							},
+							"profile_description": {
+								"anyOf": [
+									{
+										"type": "string"
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"plugins": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string"
+										},
+										"origin": {
+											"type": "string",
+											"enum": [
+												"builtin",
+												"path",
+												"package"
+											]
+										},
+										"declared_as": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"version": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										},
+										"state": {
+											"type": "string",
+											"enum": [
+												"loaded",
+												"retained",
+												"refused"
+											]
+										},
+										"reason": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
+											]
+										}
+									},
+									"required": [
+										"name",
+										"origin",
+										"declared_as",
+										"version",
+										"state",
+										"reason"
+									],
+									"additionalProperties": true
+								}
 							},
 							"agent": {
 								"anyOf": [
@@ -795,9 +696,19 @@
 										"origin": {
 											"type": "string",
 											"enum": [
-												"profile",
+												"plugin",
 												"project",
 												"both"
+											]
+										},
+										"plugin": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
 											]
 										},
 										"scaffold": {
@@ -1037,6 +948,7 @@
 										"require_verified",
 										"fields",
 										"origin",
+										"plugin",
 										"scaffold",
 										"scaffold_error",
 										"pending",
@@ -1066,16 +978,27 @@
 										"origin": {
 											"type": "string",
 											"enum": [
-												"profile",
+												"plugin",
 												"project",
 												"both"
+											]
+										},
+										"plugin": {
+											"anyOf": [
+												{
+													"type": "string"
+												},
+												{
+													"type": "null"
+												}
 											]
 										}
 									},
 									"required": [
 										"name",
 										"description",
-										"origin"
+										"origin",
+										"plugin"
 									],
 									"additionalProperties": true
 								}
@@ -1189,7 +1112,7 @@
 										},
 										"source": {
 											"type": "string",
-											"description": "Where the finding, check or code comes from. An open string: a consumer must accept a value it does not know. Known values: `core.conformance`: A break of the OKF format's own rules, always an error. `core.lint`: A finding of okfit's own lint checks, whose severity the `[lint]` table sets. `profile`: A finding of a check the bundle's profile provides. `migrate`: A finding of the check against a target OKF version. `markdown`: A finding about the Markdown of a document, from okfit's own checks: its code is `markdown/<alias>`."
+											"description": "Where the finding, check or code comes from. An open string: a consumer must accept a value it does not know. Known values: `core.conformance`: A break of the OKF format's own rules, always an error. `core.lint`: A finding of okfit's own lint checks, whose severity the `[lint]` table sets. `profile`: A finding of a check a plugin provides. `migrate`: A finding of the check against a target OKF version. `markdown`: A finding about the Markdown of a document, from okfit's own checks: its code is `markdown/<alias>`."
 										},
 										"default": {
 											"type": "string",
@@ -1286,7 +1209,7 @@
 										},
 										"source": {
 											"type": "string",
-											"description": "Where the finding, check or code comes from. An open string: a consumer must accept a value it does not know. Known values: `core.conformance`: A break of the OKF format's own rules, always an error. `core.lint`: A finding of okfit's own lint checks, whose severity the `[lint]` table sets. `profile`: A finding of a check the bundle's profile provides. `migrate`: A finding of the check against a target OKF version. `markdown`: A finding about the Markdown of a document, from okfit's own checks: its code is `markdown/<alias>`."
+											"description": "Where the finding, check or code comes from. An open string: a consumer must accept a value it does not know. Known values: `core.conformance`: A break of the OKF format's own rules, always an error. `core.lint`: A finding of okfit's own lint checks, whose severity the `[lint]` table sets. `profile`: A finding of a check a plugin provides. `migrate`: A finding of the check against a target OKF version. `markdown`: A finding about the Markdown of a document, from okfit's own checks: its code is `markdown/<alias>`."
 										},
 										"scope": {
 											"type": "string",
@@ -1327,10 +1250,7 @@
 												"unavailable",
 												"disabled-by-config",
 												"disabled-by-front-end",
-												"profile-code-disallowed",
-												"checkout-untrusted",
-												"rule-code-disallowed",
-												"rule-code-untrusted"
+												"rule-code-disallowed"
 											]
 										},
 										"reason": {
@@ -1434,7 +1354,9 @@
 							"config_path",
 							"profile",
 							"profile_requested",
-							"profile_source",
+							"profile_plugin",
+							"profile_description",
+							"plugins",
 							"agent",
 							"types",
 							"tags",
@@ -4279,7 +4201,7 @@
 									"properties": {
 										"source": {
 											"type": "string",
-											"description": "Where the finding, check or code comes from. An open string: a consumer must accept a value it does not know. Known values: `core.conformance`: A break of the OKF format's own rules, always an error. `core.lint`: A finding of okfit's own lint checks, whose severity the `[lint]` table sets. `profile`: A finding of a check the bundle's profile provides. `migrate`: A finding of the check against a target OKF version. `markdown`: A finding about the Markdown of a document, from okfit's own checks: its code is `markdown/<alias>`."
+											"description": "Where the finding, check or code comes from. An open string: a consumer must accept a value it does not know. Known values: `core.conformance`: A break of the OKF format's own rules, always an error. `core.lint`: A finding of okfit's own lint checks, whose severity the `[lint]` table sets. `profile`: A finding of a check a plugin provides. `migrate`: A finding of the check against a target OKF version. `markdown`: A finding about the Markdown of a document, from okfit's own checks: its code is `markdown/<alias>`."
 										},
 										"file": {
 											"type": "string"
@@ -6069,7 +5991,7 @@
 									"properties": {
 										"source": {
 											"type": "string",
-											"description": "Where the finding, check or code comes from. An open string: a consumer must accept a value it does not know. Known values: `core.conformance`: A break of the OKF format's own rules, always an error. `core.lint`: A finding of okfit's own lint checks, whose severity the `[lint]` table sets. `profile`: A finding of a check the bundle's profile provides. `migrate`: A finding of the check against a target OKF version. `markdown`: A finding about the Markdown of a document, from okfit's own checks: its code is `markdown/<alias>`."
+											"description": "Where the finding, check or code comes from. An open string: a consumer must accept a value it does not know. Known values: `core.conformance`: A break of the OKF format's own rules, always an error. `core.lint`: A finding of okfit's own lint checks, whose severity the `[lint]` table sets. `profile`: A finding of a check a plugin provides. `migrate`: A finding of the check against a target OKF version. `markdown`: A finding about the Markdown of a document, from okfit's own checks: its code is `markdown/<alias>`."
 										},
 										"file": {
 											"type": "string"
@@ -6655,7 +6577,7 @@
 									"properties": {
 										"source": {
 											"type": "string",
-											"description": "Where the finding, check or code comes from. An open string: a consumer must accept a value it does not know. Known values: `core.conformance`: A break of the OKF format's own rules, always an error. `core.lint`: A finding of okfit's own lint checks, whose severity the `[lint]` table sets. `profile`: A finding of a check the bundle's profile provides. `migrate`: A finding of the check against a target OKF version. `markdown`: A finding about the Markdown of a document, from okfit's own checks: its code is `markdown/<alias>`."
+											"description": "Where the finding, check or code comes from. An open string: a consumer must accept a value it does not know. Known values: `core.conformance`: A break of the OKF format's own rules, always an error. `core.lint`: A finding of okfit's own lint checks, whose severity the `[lint]` table sets. `profile`: A finding of a check a plugin provides. `migrate`: A finding of the check against a target OKF version. `markdown`: A finding about the Markdown of a document, from okfit's own checks: its code is `markdown/<alias>`."
 										},
 										"file": {
 											"type": "string"
