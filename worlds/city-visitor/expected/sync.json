@@ -1,0 +1,24 @@
+{
+	"command": "okfit sync --yes",
+	"exit": 0,
+	"stdout": [
+		"generated:",
+		"  unchanged bookings/signal-house",
+		"  unchanged bookings/the-ropewalk",
+		"  unchanged days/friday",
+		"  unchanged days/saturday",
+		"  unchanged days/sunday",
+		"index:",
+		"  unchanged index.md",
+		"  unchanged bookings/index.md",
+		"  unchanged days/index.md",
+		"log:",
+		"  unchanged log.md",
+		"wrote 0, migrated 0, unchanged 9, skipped 0"
+	],
+	"stderr": [
+		"note: skipped bundle \"port-ellery\": read-only",
+		"note: skipped bundle \"calder-falls\": read-only"
+	],
+	"changes": []
+}

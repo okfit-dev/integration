@@ -1,0 +1,37 @@
+{
+	"command": "okfit mv sights/the-glass-ferry sights/the-lake-ferry",
+	"exit": 0,
+	"stdout": [
+		"moved sights/the-glass-ferry -> sights/the-lake-ferry",
+		"  rewrote hotels/the-heron-house.md (1 reference)",
+		"  rewrote sights/the-lake-ferry.md (0 references)",
+		"next: okfit sync"
+	],
+	"stderr": [],
+	"changes": [
+		"diff --git a/tarn-hollow/hotels/the-heron-house.md b/tarn-hollow/hotels/the-heron-house.md",
+		"index 8d73e19..4cb982b 100644",
+		"--- a/tarn-hollow/hotels/the-heron-house.md",
+		"+++ b/tarn-hollow/hotels/the-heron-house.md",
+		"@@ -10,7 +10,7 @@ neighbourhood: lakeside",
+		" price-range: moderate",
+		" x-okfit-integrity:",
+		"   generated:",
+		"-    body: 1c139be814c7756c",
+		"+    body: 19cde75b098a0e2c",
+		" ---",
+		" ",
+		" # The Heron House",
+		"@@ -21,5 +21,5 @@ Seven plain rooms sit above a reading room with a stove. The four at the front f",
+		" ",
+		" ## Nearby",
+		" ",
+		"-- [The Glass Ferry](../sights/the-glass-ferry.md) leaves from the steps outside.",
+		"+- [The Glass Ferry](../sights/the-lake-ferry.md) leaves from the steps outside.",
+		" - [The Copper Pike](../restaurants/the-copper-pike.md) is five minutes along the promenade.",
+		"diff --git a/tarn-hollow/sights/the-glass-ferry.md b/tarn-hollow/sights/the-lake-ferry.md",
+		"similarity index 100%",
+		"rename from tarn-hollow/sights/the-glass-ferry.md",
+		"rename to tarn-hollow/sights/the-lake-ferry.md"
+	]
+}

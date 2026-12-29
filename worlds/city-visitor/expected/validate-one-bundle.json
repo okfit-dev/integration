@@ -1,0 +1,9 @@
+{
+	"command": "okfit validate --bundle port-ellery",
+	"exit": 0,
+	"stdout": [],
+	"stderr": [
+		"secrets: not checked (the Betterleaks SDK is not installed)",
+		"0 errors, 0 warnings, 0 info in 5 concepts (node_modules/@okfit/city-guides/guides/port-ellery)"
+	]
+}

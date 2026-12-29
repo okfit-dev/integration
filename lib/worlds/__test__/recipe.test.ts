@@ -13,7 +13,14 @@ const recipe = {
 
 describe("decodeRecipe", () => {
 	it("fills in the tables a recipe leaves out", () => {
-		assert.deepEqual(decodeRecipe(recipe), { ...recipe, reads: {}, writes: {}, tools: {} });
+		assert.deepEqual(decodeRecipe(recipe), {
+			...recipe,
+			packages: false,
+			setup: {},
+			reads: {},
+			writes: {},
+			tools: {},
+		});
 	});
 	for (const command of [
 		["verify", "a"],
@@ -25,6 +32,7 @@ describe("decodeRecipe", () => {
 		it(`refuses "${command.join(" ")}", which only a person runs`, () => {
 			assert.throws(() => decodeRecipe({ ...recipe, writes: { w: command } }), /only a person runs/);
 			assert.throws(() => decodeRecipe({ ...recipe, reads: { r: command } }), /only a person runs/);
+			assert.throws(() => decodeRecipe({ ...recipe, setup: { s: command } }), /only a person runs/);
 		});
 	}
 	it("refuses a short commit, a report name that is a path, a repeated name and an unknown key", () => {
@@ -34,6 +42,11 @@ describe("decodeRecipe", () => {
 			() => decodeRecipe({ ...recipe, reads: { a: ["lint"] }, writes: { a: ["sync"] } }),
 			/names two reports/,
 		);
+		assert.throws(
+			() => decodeRecipe({ ...recipe, setup: { a: ["plugins", "install"] }, reads: { a: ["lint"] } }),
+			/names two reports/,
+		);
+		assert.throws(() => decodeRecipe({ ...recipe, packages: "npm" }), /"packages" must be true or false/);
 		assert.throws(() => decodeRecipe({ ...recipe, read: {} }), /unknown key "read"/);
 	});
 	it("reads every recipe of this repository", () => {

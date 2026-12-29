@@ -13,7 +13,9 @@
 		"config_path": "<project>/shapes/okfit.toml",
 		"profile": null,
 		"profile_requested": "none",
-		"profile_source": null,
+		"profile_plugin": null,
+		"profile_description": null,
+		"plugins": [],
 		"agent": null,
 		"types": [
 			{
@@ -24,6 +26,7 @@
 				"require_verified": null,
 				"fields": [],
 				"origin": "project",
+				"plugin": null,
 				"scaffold": {
 					"file": "{slug}.md",
 					"options": [
@@ -55,6 +58,7 @@
 				"require_verified": null,
 				"fields": [],
 				"origin": "project",
+				"plugin": null,
 				"scaffold": {
 					"file": "{slug}.md",
 					"options": [
@@ -92,6 +96,7 @@
 				"require_verified": null,
 				"fields": [],
 				"origin": "project",
+				"plugin": null,
 				"scaffold": {
 					"file": "{slug}.md",
 					"options": [
@@ -123,6 +128,7 @@
 				"require_verified": null,
 				"fields": [],
 				"origin": "project",
+				"plugin": null,
 				"scaffold": {
 					"file": "{slug}.md",
 					"options": [
@@ -412,7 +418,7 @@
 				"source": "core.lint",
 				"default": "info",
 				"severity": "info",
-				"description": "A module named by [markdown.custom_rules.<id>] was not imported, because [profiles] allow_code is not true, the user has not granted the repository or the module changed since, the checkout that holds it is not trusted, or a file is owned by another user. Default \"info\"."
+				"description": "A module named by [markdown.custom_rules.<id>] was not imported, because plugins are off: `load_plugins` is false in some config, or the host runs no code. Default \"info\"."
 			},
 			{
 				"code": "markdown-rules-unloadable",
@@ -455,36 +461,44 @@
 				"description": "The name of a file or a directory in the bundle holds a character a reader cannot see (a zero-width space, a direction override, a joiner, a control character), so it can look the same as another name. A directory is reported once, not once per file in it. Default \"warn\"."
 			},
 			{
+				"code": "plugin-contract-unsupported",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A plugin declared in [plugins] was written for a plugin contract this okfit does not support, so it was not loaded. Default \"error\"."
+			},
+			{
+				"code": "plugin-definition-clash",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "Two sources define the same type or tag for the bundle: its profile and a plugin's `types` or `tags` list, or the lists of two plugins. The profile's definition is used, else that of the plugin whose name sorts first. Default \"warn\"."
+			},
+			{
+				"code": "plugin-not-loaded",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "A plugin declared in [plugins] was not loaded because plugins may not run here. The finding says why, and the checks that need the plugin do not run. Default \"info\"."
+			},
+			{
+				"code": "plugin-unloadable",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A plugin declared in [plugins] could not be loaded: it is not installed, is another version than the declared one, lies outside the repository, or its module failed or is no plugin of that name. Default \"error\"."
+			},
+			{
 				"code": "private-concept-named",
 				"owner": "core",
 				"source": "core.lint",
 				"default": "warn",
 				"severity": "warning",
 				"description": "A CLAUDE.md, AGENTS.md or README.md of the project, outside every bundle and checkout, names a concept of a bundle the config marks `private = true`. The finding never says which concept. Default \"warn\"."
-			},
-			{
-				"code": "profile-code-skipped",
-				"owner": "core",
-				"source": "core.lint",
-				"default": "info",
-				"severity": "info",
-				"description": "A profile named by [bundle.profile] path or package has code that did not run, because [profiles] allow_code is not true, the checkout that holds the bundle is not trusted, or a file it comes from is owned by another user. The finding says why and how many declared checks did not run. Default \"info\"."
-			},
-			{
-				"code": "profile-contract-unsupported",
-				"owner": "core",
-				"source": "core.lint",
-				"default": "error",
-				"severity": "error",
-				"description": "A profile named by [bundle.profile] path or package was written for a profile contract this okfit does not support, so the bundle validates against the defaults. Default \"error\"."
-			},
-			{
-				"code": "profile-unloadable",
-				"owner": "core",
-				"source": "core.lint",
-				"default": "error",
-				"severity": "error",
-				"description": "A profile named by [bundle.profile] path or package could not be loaded (not found, outside the project, too large, not a valid manifest, or its code module failed), so the bundle validates against the defaults. Default \"error\"."
 			},
 			{
 				"code": "read-changed",

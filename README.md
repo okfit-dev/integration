@@ -7,6 +7,8 @@ OKF projects in known states, to try okfit on and to test it with. `main` is the
 | Branch | What it is |
 | --- | --- |
 | [`world/broken`](https://github.com/okfit-dev/integration/tree/world/broken) | A project that is wrong on purpose: six bundles, one kind of problem each. Its README says what is wrong where. |
+| [`world/city-guide`](https://github.com/okfit-dev/integration/tree/world/city-guide) | A guide to a town, written with the [`@okfit/city-guides`](https://www.npmjs.com/package/@okfit/city-guides) plugin. It has no `package.json`: okfit downloads the plugin. |
+| [`world/city-visitor`](https://github.com/okfit-dev/integration/tree/world/city-visitor) | The plan of a trip. It mounts the two guides that the same package carries, from `node_modules`, and links to their pages. |
 
 To try one:
 
@@ -15,6 +17,8 @@ git clone --branch world/broken --single-branch https://github.com/okfit-dev/int
 cd broken
 npx @okfit/cli validate
 ```
+
+The two city projects need one step first, which their READMEs give.
 
 ## Comparing okfit with its recorded reports
 

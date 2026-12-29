@@ -1,0 +1,124 @@
+{
+	"command": "okfit query neighbors days/friday --format json",
+	"exit": 0,
+	"stdout": {
+		"schema": 1,
+		"okfit_version": "<version>",
+		"engine_version": "<version>",
+		"distribution": "<version>",
+		"id": "days/friday",
+		"bundle": "trip",
+		"outgoing": [
+			{
+				"id": "hotels/the-ropewalk",
+				"kind": "concept",
+				"summary": {
+					"id": "hotels/the-ropewalk",
+					"type": "Hotel",
+					"title": "The Ropewalk",
+					"description": "A small hotel on the town wall with views over the docks.",
+					"status": "stable",
+					"raw_status": null,
+					"tags": [],
+					"path": "hotels/the-ropewalk.md",
+					"tier": "unverified",
+					"integrity": "none",
+					"cited": "none",
+					"stale": false,
+					"staleness": "unknown",
+					"bundle": "port-ellery"
+				},
+				"bundle": "port-ellery"
+			},
+			{
+				"id": "restaurants/paper-moon-noodles",
+				"kind": "concept",
+				"summary": {
+					"id": "restaurants/paper-moon-noodles",
+					"type": "Restaurant",
+					"title": "Paper Moon Noodles",
+					"description": "A counter with twelve seats that serves noodle soup until two in the morning.",
+					"status": "stable",
+					"raw_status": null,
+					"tags": [
+						"takeaway"
+					],
+					"path": "restaurants/paper-moon-noodles.md",
+					"tier": "unverified",
+					"integrity": "none",
+					"cited": "none",
+					"stale": false,
+					"staleness": "unknown",
+					"bundle": "port-ellery"
+				},
+				"bundle": "port-ellery"
+			},
+			{
+				"id": "sights/lantern-market",
+				"kind": "concept",
+				"summary": {
+					"id": "sights/lantern-market",
+					"type": "Sightseeing",
+					"title": "Lantern Market",
+					"description": "A night market of food and repair stalls that opens at dusk.",
+					"status": "stable",
+					"raw_status": null,
+					"tags": [
+						"kid-friendly",
+						"step-free"
+					],
+					"path": "sights/lantern-market.md",
+					"tier": "unverified",
+					"integrity": "none",
+					"cited": "none",
+					"stale": false,
+					"staleness": "unknown",
+					"bundle": "port-ellery"
+				},
+				"bundle": "port-ellery"
+			}
+		],
+		"incoming": [
+			{
+				"id": "bookings/the-ropewalk",
+				"kind": "concept",
+				"summary": {
+					"id": "bookings/the-ropewalk",
+					"type": "Booking",
+					"title": "The Ropewalk",
+					"description": "One double room in Port Ellery on Friday night.",
+					"status": "stable",
+					"raw_status": null,
+					"tags": [],
+					"path": "bookings/the-ropewalk.md",
+					"tier": "unverified",
+					"integrity": "none",
+					"cited": "none",
+					"stale": false,
+					"staleness": "unknown",
+					"bundle": "trip"
+				},
+				"bundle": "trip"
+			}
+		],
+		"bundles": [
+			{
+				"name": "trip",
+				"path": "trip",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 5,
+				"okf_version": "0.3",
+				"profile": null
+			}
+		],
+		"config_sources": [
+			{
+				"path": "<project>/okfit.toml",
+				"tier": "project"
+			}
+		]
+	},
+	"stderr": []
+}

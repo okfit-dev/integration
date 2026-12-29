@@ -1,0 +1,77 @@
+{
+	"command": "okfit query get hotels/the-ropewalk --bundle port-ellery --format json",
+	"exit": 0,
+	"stdout": {
+		"schema": 1,
+		"okfit_version": "<version>",
+		"engine_version": "<version>",
+		"distribution": "<version>",
+		"concept": {
+			"id": "hotels/the-ropewalk",
+			"type": "Hotel",
+			"title": "The Ropewalk",
+			"description": "A small hotel on the town wall with views over the docks.",
+			"status": "stable",
+			"raw_status": null,
+			"tags": [],
+			"path": "hotels/the-ropewalk.md",
+			"tier": "unverified",
+			"integrity": "none",
+			"cited": "none",
+			"stale": false,
+			"staleness": "unknown",
+			"bundle": "port-ellery",
+			"drift": null,
+			"cited_changed": [],
+			"replacement": null,
+			"frontmatter": {
+				"type": "Hotel",
+				"title": "The Ropewalk",
+				"description": "A small hotel on the town wall with views over the docks.",
+				"status": "stable",
+				"generated": {
+					"by": "okfit/claude-code",
+					"at": "2026-12-28T19:46:26Z"
+				},
+				"neighbourhood": "old-town",
+				"price-range": "moderate",
+				"x-okfit-integrity": {
+					"generated": {
+						"body": "e83827cc754ef3af"
+					}
+				}
+			},
+			"links": [
+				{
+					"to": "sights/harbour-light",
+					"kind": "concept",
+					"source": "body"
+				},
+				{
+					"to": "restaurants/paper-moon-noodles",
+					"kind": "concept",
+					"source": "body"
+				}
+			]
+		},
+		"bundles": [
+			{
+				"name": "port-ellery",
+				"path": "node_modules/@okfit/city-guides/guides/port-ellery",
+				"access": "read",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 5,
+				"okf_version": "0.3",
+				"profile": "city-guides/city-guide"
+			}
+		],
+		"config_sources": [
+			{
+				"path": "<project>/okfit.toml",
+				"tier": "project"
+			}
+		]
+	},
+	"stderr": []
+}

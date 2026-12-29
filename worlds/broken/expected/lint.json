@@ -116,8 +116,8 @@
 		"summary": {
 			"conformance_errors": 0,
 			"lint_errors": 26,
-			"lint_warnings": 67,
-			"lint_info": 19,
+			"lint_warnings": 69,
+			"lint_info": 18,
 			"profile_errors": 4,
 			"migration_findings": 0,
 			"concepts": 73
@@ -1313,6 +1313,14 @@
 			},
 			{
 				"source": "core.lint",
+				"file": "",
+				"code": "config-unknown-key",
+				"severity": "warning",
+				"message": "Unknown config key \"lint.software-project\": the codes of the profile \"software-project\" have the name of its plugin, so write [lint.okfit]",
+				"bundle": "publications"
+			},
+			{
+				"source": "core.lint",
 				"file": "PAGE.md",
 				"code": "frontmatter-missing",
 				"severity": "warning",
@@ -1342,8 +1350,8 @@
 			{
 				"source": "profile",
 				"file": "publications/drift.md",
-				"code": "software-project/publication-drift",
-				"severity": "info",
+				"code": "okfit/publication-drift",
+				"severity": "warning",
 				"message": "Rendered page ../PAGE.md is stale against: conventions/a (changed), conventions/b (never stamped); re-render it, then run okfit sync --publication publications/drift",
 				"range": {
 					"offset": 163,
@@ -1356,7 +1364,7 @@
 			{
 				"source": "profile",
 				"file": "publications/orphan-a.md",
-				"code": "software-project/publication-orphan",
+				"code": "okfit/publication-orphan",
 				"severity": "error",
 				"message": "x-okfit-surface \"../surfaces/gone.md\" does not resolve to a concept in the bundle",
 				"range": {
@@ -1370,7 +1378,7 @@
 			{
 				"source": "profile",
 				"file": "publications/orphan-a.md",
-				"code": "software-project/publication-orphan",
+				"code": "okfit/publication-orphan",
 				"severity": "error",
 				"message": "x-okfit-renders[0].path \"../conventions/nowhere.md\" does not resolve to a concept in the bundle",
 				"range": {
@@ -1384,7 +1392,7 @@
 			{
 				"source": "profile",
 				"file": "publications/orphan-b.md",
-				"code": "software-project/publication-orphan",
+				"code": "okfit/publication-orphan",
 				"severity": "error",
 				"message": "x-okfit-surface \"../conventions/a.md\" resolves to a concept of type \"Convention\", not Surface",
 				"range": {
@@ -1398,7 +1406,7 @@
 			{
 				"source": "profile",
 				"file": "publications/orphan-b.md",
-				"code": "software-project/publication-orphan",
+				"code": "okfit/publication-orphan",
 				"severity": "error",
 				"message": "x-okfit-renders must be a list of { path, body } entries",
 				"range": {

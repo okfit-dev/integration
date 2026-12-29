@@ -1,0 +1,10 @@
+{
+	"command": "okfit plugins install",
+	"exit": 0,
+	"stdout": [
+		"node_modules  city-guides  @okfit/city-guides 0.1.0 (bundle trip)",
+		"node_modules  city-guides  @okfit/city-guides 0.1.0 (bundle port-ellery)",
+		"node_modules  city-guides  @okfit/city-guides 0.1.0 (bundle calder-falls)"
+	],
+	"stderr": []
+}

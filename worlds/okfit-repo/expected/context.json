@@ -10,19 +10,18 @@
 		"config_path": "<project>/.config/okfit.toml",
 		"profile": "software-project",
 		"profile_requested": "software-project",
-		"profile_source": {
-			"origin": "builtin",
-			"name": "software-project",
-			"version": null,
-			"description": "A software repository: its modules, decisions, conventions, interfaces and published docs.",
-			"contract": 1,
-			"path": null,
-			"code_state": "ran",
-			"code_owner_note": null,
-			"state": "committed",
-			"held": null,
-			"grant": null
-		},
+		"profile_plugin": "okfit",
+		"profile_description": "A software repository: its modules, decisions, conventions, interfaces and published docs.",
+		"plugins": [
+			{
+				"name": "okfit",
+				"origin": "builtin",
+				"declared_as": null,
+				"version": null,
+				"state": "loaded",
+				"reason": null
+			}
+		],
 		"index_path": "<project>/okf/index.md",
 		"index_exists": true,
 		"actors": {
@@ -45,7 +44,8 @@
 						"values": null
 					}
 				],
-				"origin": "profile",
+				"origin": "plugin",
+				"plugin": "okfit",
 				"scaffold": {
 					"file": "consumers/{slug}.md",
 					"options": [
@@ -83,7 +83,8 @@
 				"required": null,
 				"require_verified": null,
 				"fields": [],
-				"origin": "profile",
+				"origin": "plugin",
+				"plugin": "okfit",
 				"scaffold": {
 					"file": "conventions/{slug}.md",
 					"options": [
@@ -169,7 +170,8 @@
 						"values": null
 					}
 				],
-				"origin": "profile",
+				"origin": "plugin",
+				"plugin": "okfit",
 				"scaffold": {
 					"file": "models/{slug}.md",
 					"options": [
@@ -214,7 +216,8 @@
 						"values": null
 					}
 				],
-				"origin": "profile",
+				"origin": "plugin",
+				"plugin": "okfit",
 				"scaffold": {
 					"file": "decisions/{slug}.md",
 					"options": [
@@ -319,7 +322,8 @@
 						"values": null
 					}
 				],
-				"origin": "profile",
+				"origin": "plugin",
+				"plugin": "okfit",
 				"scaffold": {
 					"file": "fixtures/{slug}.md",
 					"options": [
@@ -376,7 +380,8 @@
 						"values": null
 					}
 				],
-				"origin": "profile",
+				"origin": "plugin",
+				"plugin": "okfit",
 				"scaffold": {
 					"file": "flows/{slug}.md",
 					"options": [
@@ -407,7 +412,8 @@
 				"required": null,
 				"require_verified": null,
 				"fields": [],
-				"origin": "profile",
+				"origin": "plugin",
+				"plugin": "okfit",
 				"scaffold": {
 					"file": "glossary/{slug}.md",
 					"options": [
@@ -451,7 +457,8 @@
 						"values": null
 					}
 				],
-				"origin": "profile",
+				"origin": "plugin",
+				"plugin": "okfit",
 				"scaffold": {
 					"file": "gotchas/{slug}.md",
 					"options": [
@@ -497,7 +504,8 @@
 						"values": null
 					}
 				],
-				"origin": "profile",
+				"origin": "plugin",
+				"plugin": "okfit",
 				"scaffold": {
 					"file": "incidents/{slug}.md",
 					"options": [
@@ -575,7 +583,8 @@
 						]
 					}
 				],
-				"origin": "profile",
+				"origin": "plugin",
+				"plugin": "okfit",
 				"scaffold": {
 					"file": "interfaces/{slug}.md",
 					"options": [
@@ -645,7 +654,8 @@
 						"values": null
 					}
 				],
-				"origin": "profile",
+				"origin": "plugin",
+				"plugin": "okfit",
 				"scaffold": {
 					"file": "invariants/{slug}.md",
 					"options": [
@@ -683,7 +693,8 @@
 						"values": null
 					}
 				],
-				"origin": "profile",
+				"origin": "plugin",
+				"plugin": "okfit",
 				"scaffold": {
 					"file": "limitations/{slug}.md",
 					"options": [
@@ -769,7 +780,8 @@
 						"values": null
 					}
 				],
-				"origin": "profile",
+				"origin": "plugin",
+				"plugin": "okfit",
 				"scaffold": {
 					"file": "measurements/{slug}.md",
 					"options": [
@@ -861,7 +873,8 @@
 						"values": null
 					}
 				],
-				"origin": "profile",
+				"origin": "plugin",
+				"plugin": "okfit",
 				"scaffold": {
 					"file": "modules/{slug}.md",
 					"options": [
@@ -971,7 +984,8 @@
 				"required": null,
 				"require_verified": null,
 				"fields": [],
-				"origin": "profile",
+				"origin": "plugin",
+				"plugin": "okfit",
 				"scaffold": {
 					"file": "project.md",
 					"options": [
@@ -1062,7 +1076,8 @@
 						"values": null
 					}
 				],
-				"origin": "profile",
+				"origin": "plugin",
+				"plugin": "okfit",
 				"scaffold": {
 					"file": "publications/{slug}.md",
 					"options": [
@@ -1129,7 +1144,8 @@
 				],
 				"require_verified": null,
 				"fields": [],
-				"origin": "profile",
+				"origin": "plugin",
+				"plugin": "okfit",
 				"scaffold": {
 					"file": "references/{slug}.md",
 					"options": [
@@ -1169,7 +1185,8 @@
 						"values": null
 					}
 				],
-				"origin": "profile",
+				"origin": "plugin",
+				"plugin": "okfit",
 				"scaffold": {
 					"file": "roadmaps/{slug}.md",
 					"options": [
@@ -1225,7 +1242,8 @@
 						"values": null
 					}
 				],
-				"origin": "profile",
+				"origin": "plugin",
+				"plugin": "okfit",
 				"scaffold": {
 					"file": "runbooks/{slug}.md",
 					"options": [
@@ -1365,7 +1383,8 @@
 						"values": null
 					}
 				],
-				"origin": "profile",
+				"origin": "plugin",
+				"plugin": "okfit",
 				"scaffold": {
 					"file": "surfaces/{slug}.md",
 					"options": [
@@ -1497,72 +1516,86 @@
 			{
 				"name": "architecture",
 				"description": "Concerns the shape of the system rather than one module.",
-				"origin": "profile"
+				"origin": "plugin",
+				"plugin": "okfit"
 			},
 			{
 				"name": "bundle",
 				"description": "Concerns install weight and reachability: tree-shaking, subpath entrypoints, and dependency edges declined for their cost.",
-				"origin": "profile"
+				"origin": "plugin",
+				"plugin": "okfit"
 			},
 			{
 				"name": "ci",
 				"description": "Concerns the unattended path: what runs without a human present, and how it fails.",
-				"origin": "profile"
+				"origin": "plugin",
+				"plugin": "okfit"
 			},
 			{
 				"name": "compat",
 				"description": "Concerns compatibility across versions of the runtime, the package manager, or a dependency, and portability across agent hosts, runtimes, and operating systems.",
-				"origin": "profile"
+				"origin": "plugin",
+				"plugin": "okfit"
 			},
 			{
 				"name": "config",
 				"description": "Concerns the project's own user-facing configuration: file format, discovery and resolution, schema validation, defaults, and drift between config and behavior.",
-				"origin": "profile"
+				"origin": "plugin",
+				"plugin": "okfit"
 			},
 			{
 				"name": "deps",
 				"description": "Concerns how third-party dependencies are declared, pinned, and distributed.",
-				"origin": "profile"
+				"origin": "plugin",
+				"plugin": "okfit"
 			},
 			{
 				"name": "docs",
 				"description": "Concerns the documentation itself: provenance, rot, re-derivation, and what a claim would take to falsify.",
-				"origin": "profile"
+				"origin": "plugin",
+				"plugin": "okfit"
 			},
 			{
 				"name": "dx",
 				"description": "Concerns the experience of the people and agents who author, build, and debug the code.",
-				"origin": "profile"
+				"origin": "plugin",
+				"plugin": "okfit"
 			},
 			{
 				"name": "github",
 				"description": "Concerns the GitHub platform surface: the REST and GraphQL APIs, Apps and installation tokens, Actions, Packages, check runs, and pull request conventions.",
-				"origin": "profile"
+				"origin": "plugin",
+				"plugin": "okfit"
 			},
 			{
 				"name": "observability",
 				"description": "Concerns how the system reports on itself: events, metrics, logs, sinks, and artifacts.",
-				"origin": "profile"
+				"origin": "plugin",
+				"plugin": "okfit"
 			},
 			{
 				"name": "performance",
 				"description": "Concerns speed, memory, or resource cost and the trade-offs made for them.",
-				"origin": "profile"
+				"origin": "plugin",
+				"plugin": "okfit"
 			},
 			{
 				"name": "release",
 				"description": "Concerns how changes ship: versioning, changelogs, publishing, and tagging.",
-				"origin": "profile"
+				"origin": "plugin",
+				"plugin": "okfit"
 			},
 			{
 				"name": "security",
 				"description": "Concerns trust boundaries, secrets, permissions, or attack surface.",
-				"origin": "profile"
+				"origin": "plugin",
+				"plugin": "okfit"
 			},
 			{
 				"name": "testing",
 				"description": "Concerns how the system is verified: strategy, fixtures, and coverage policy.",
-				"origin": "profile"
+				"origin": "plugin",
+				"plugin": "okfit"
 			}
 		],
 		"style": {
@@ -1574,7 +1607,9 @@
 				"Avoid \"due to the fact that\": write \"because\".",
 				"Avoid \"in order to\": write \"to\".",
 				"Avoid \"simply\": leave it out."
-			]
+			],
+			"origin": "plugin",
+			"plugin": "okfit"
 		},
 		"markdown_rules": [
 			{
@@ -2191,7 +2226,7 @@
 				"source": "core.lint",
 				"default": "info",
 				"severity": "info",
-				"description": "A module named by [markdown.custom_rules.<id>] was not imported, because [profiles] allow_code is not true, the user has not granted the repository or the module changed since, the checkout that holds it is not trusted, or a file is owned by another user. Default \"info\"."
+				"description": "A module named by [markdown.custom_rules.<id>] was not imported, because plugins are off: `load_plugins` is false in some config, or the host runs no code. Default \"info\"."
 			},
 			{
 				"code": "markdown-rules-unloadable",
@@ -2218,6 +2253,46 @@
 				"description": "A .md file is not a concept (no frontmatter, or no type) and matches no glob in [bundle] non_concepts. An okfit opinion, not OKF conformance (§3.2 allows such files). Silent when non_concepts is absent. Default \"warn\"."
 			},
 			{
+				"code": "okfit/project-missing",
+				"owner": "okfit",
+				"source": "profile",
+				"default": "error",
+				"severity": "error",
+				"description": "The bundle has no Project concept."
+			},
+			{
+				"code": "okfit/project-multiple",
+				"owner": "okfit",
+				"source": "profile",
+				"default": "error",
+				"severity": "error",
+				"description": "The bundle has more than one Project concept."
+			},
+			{
+				"code": "okfit/project-not-at-root",
+				"owner": "okfit",
+				"source": "profile",
+				"default": "error",
+				"severity": "error",
+				"description": "A Project concept is not at the bundle root."
+			},
+			{
+				"code": "okfit/publication-drift",
+				"owner": "okfit",
+				"source": "profile",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A Publication's rendered page no longer matches the concepts it renders."
+			},
+			{
+				"code": "okfit/publication-orphan",
+				"owner": "okfit",
+				"source": "profile",
+				"default": "error",
+				"severity": "error",
+				"description": "A Publication names a source that no longer exists."
+			},
+			{
 				"code": "override-unmatched",
 				"owner": "core",
 				"source": "core.lint",
@@ -2234,36 +2309,44 @@
 				"description": "The name of a file or a directory in the bundle holds a character a reader cannot see (a zero-width space, a direction override, a joiner, a control character), so it can look the same as another name. A directory is reported once, not once per file in it. Default \"warn\"."
 			},
 			{
+				"code": "plugin-contract-unsupported",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A plugin declared in [plugins] was written for a plugin contract this okfit does not support, so it was not loaded. Default \"error\"."
+			},
+			{
+				"code": "plugin-definition-clash",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "Two sources define the same type or tag for the bundle: its profile and a plugin's `types` or `tags` list, or the lists of two plugins. The profile's definition is used, else that of the plugin whose name sorts first. Default \"warn\"."
+			},
+			{
+				"code": "plugin-not-loaded",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "A plugin declared in [plugins] was not loaded because plugins may not run here. The finding says why, and the checks that need the plugin do not run. Default \"info\"."
+			},
+			{
+				"code": "plugin-unloadable",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A plugin declared in [plugins] could not be loaded: it is not installed, is another version than the declared one, lies outside the repository, or its module failed or is no plugin of that name. Default \"error\"."
+			},
+			{
 				"code": "private-concept-named",
 				"owner": "core",
 				"source": "core.lint",
 				"default": "warn",
 				"severity": "warning",
 				"description": "A CLAUDE.md, AGENTS.md or README.md of the project, outside every bundle and checkout, names a concept of a bundle the config marks `private = true`. The finding never says which concept. Default \"warn\"."
-			},
-			{
-				"code": "profile-code-skipped",
-				"owner": "core",
-				"source": "core.lint",
-				"default": "info",
-				"severity": "info",
-				"description": "A profile named by [bundle.profile] path or package has code that did not run, because [profiles] allow_code is not true, the checkout that holds the bundle is not trusted, or a file it comes from is owned by another user. The finding says why and how many declared checks did not run. Default \"info\"."
-			},
-			{
-				"code": "profile-contract-unsupported",
-				"owner": "core",
-				"source": "core.lint",
-				"default": "error",
-				"severity": "error",
-				"description": "A profile named by [bundle.profile] path or package was written for a profile contract this okfit does not support, so the bundle validates against the defaults. Default \"error\"."
-			},
-			{
-				"code": "profile-unloadable",
-				"owner": "core",
-				"source": "core.lint",
-				"default": "error",
-				"severity": "error",
-				"description": "A profile named by [bundle.profile] path or package could not be loaded (not found, outside the project, too large, not a valid manifest, or its code module failed), so the bundle validates against the defaults. Default \"error\"."
 			},
 			{
 				"code": "read-changed",
@@ -2424,46 +2507,6 @@
 				"default": "warn",
 				"severity": "warning",
 				"description": "A section holds fewer words than the min_words its shape declares for it. Nothing is reported for a section that holds nothing at all, which shape-section-content covers. Default \"warn\"."
-			},
-			{
-				"code": "software-project/project-missing",
-				"owner": "software-project",
-				"source": "profile",
-				"default": "error",
-				"severity": "error",
-				"description": "The bundle has no Project concept."
-			},
-			{
-				"code": "software-project/project-multiple",
-				"owner": "software-project",
-				"source": "profile",
-				"default": "error",
-				"severity": "error",
-				"description": "The bundle has more than one Project concept."
-			},
-			{
-				"code": "software-project/project-not-at-root",
-				"owner": "software-project",
-				"source": "profile",
-				"default": "error",
-				"severity": "error",
-				"description": "A Project concept is not at the bundle root."
-			},
-			{
-				"code": "software-project/publication-drift",
-				"owner": "software-project",
-				"source": "profile",
-				"default": "warn",
-				"severity": "warning",
-				"description": "A Publication's rendered page no longer matches the concepts it renders."
-			},
-			{
-				"code": "software-project/publication-orphan",
-				"owner": "software-project",
-				"source": "profile",
-				"default": "error",
-				"severity": "error",
-				"description": "A Publication names a source that no longer exists."
 			},
 			{
 				"code": "source-resource-missing",
@@ -3290,13 +3333,13 @@
 				"requires": []
 			},
 			{
-				"id": "software-project/project",
+				"id": "okfit/project",
 				"source": "profile",
 				"scope": "bundle",
 				"codes": [
-					"software-project/project-missing",
-					"software-project/project-multiple",
-					"software-project/project-not-at-root"
+					"okfit/project-missing",
+					"okfit/project-multiple",
+					"okfit/project-not-at-root"
 				],
 				"kind": "memoized",
 				"severity": "error",
@@ -3304,12 +3347,12 @@
 				"requires": []
 			},
 			{
-				"id": "software-project/publications",
+				"id": "okfit/publications",
 				"source": "profile",
 				"scope": "bundle",
 				"codes": [
-					"software-project/publication-drift",
-					"software-project/publication-orphan"
+					"okfit/publication-drift",
+					"okfit/publication-orphan"
 				],
 				"kind": "memoized",
 				"severity": "mixed",
@@ -3332,10 +3375,10 @@
 				"reason": "the Betterleaks SDK is not installed",
 				"config": null
 			},
-			"profile_code": {
-				"may_run": false,
-				"decided_by": "config-unset",
-				"covers": "project"
+			"plugins": {
+				"declared": 0,
+				"loaded": 0,
+				"off": null
 			},
 			"hooks": {
 				"turned_off_by_okfit_hooks": false

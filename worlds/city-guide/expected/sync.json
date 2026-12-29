@@ -1,0 +1,23 @@
+{
+	"command": "okfit sync --yes",
+	"exit": 0,
+	"stdout": [
+		"generated:",
+		"  unchanged hotels/the-heron-house",
+		"  unchanged restaurants/crumb-and-ladle",
+		"  unchanged restaurants/the-copper-pike",
+		"  unchanged restaurants/the-late-ember",
+		"  unchanged sights/clockmakers-stair",
+		"  unchanged sights/the-glass-ferry",
+		"index:",
+		"  unchanged index.md",
+		"  unchanged hotels/index.md",
+		"  unchanged restaurants/index.md",
+		"  unchanged sights/index.md",
+		"log:",
+		"  unchanged log.md",
+		"wrote 0, migrated 0, unchanged 11, skipped 0"
+	],
+	"stderr": [],
+	"changes": []
+}

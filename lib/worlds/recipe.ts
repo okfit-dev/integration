@@ -19,6 +19,13 @@ export interface Recipe {
 	readonly commit: string;
 	/** The instant every program is told it is. */
 	readonly now: string;
+	/** Whether the project's own npm packages are installed, from its lockfile and without their scripts. */
+	readonly packages: boolean;
+	/**
+	 * okfit commands run one after another before everything else, by the name of their report. They may fill okfit's
+	 * cache, which the commands after them share, and must leave the project as it is.
+	 */
+	readonly setup: Readonly<Record<string, ReadonlyArray<string>>>;
 	/** okfit commands that must leave the project as it is, by the name of their report. */
 	readonly reads: Readonly<Record<string, ReadonlyArray<string>>>;
 	/** okfit commands that change files, each run in a copy of its own, by the name of their report. */
@@ -48,7 +55,18 @@ const isStrings = (value: unknown): value is ReadonlyArray<string> =>
 export const decodeRecipe = (input: unknown): Recipe => {
 	const problems: Array<string> = [];
 	if (!isRecord(input)) throw new Error("a recipe is a JSON object");
-	const known = new Set(["description", "repository", "branch", "commit", "now", "reads", "writes", "tools"]);
+	const known = new Set([
+		"description",
+		"repository",
+		"branch",
+		"commit",
+		"now",
+		"packages",
+		"setup",
+		"reads",
+		"writes",
+		"tools",
+	]);
 	for (const key of Object.keys(input)) if (!known.has(key)) problems.push(`unknown key "${key}"`);
 	for (const key of ["description", "repository", "branch", "commit", "now"]) {
 		if (typeof input[key] !== "string" || input[key] === "") problems.push(`"${key}" must be a string`);
@@ -60,13 +78,16 @@ export const decodeRecipe = (input: unknown): Recipe => {
 		problems.push('"commit" must be a full commit hash');
 	}
 	if (typeof input.now === "string" && Number.isNaN(Date.parse(input.now))) problems.push('"now" must be an instant');
+	if (input.packages !== undefined && typeof input.packages !== "boolean") {
+		problems.push('"packages" must be true or false');
+	}
 	const names = new Set<string>();
 	const name = (key: string): void => {
 		if (!NAME.test(key)) problems.push(`"${key}" is not a report name`);
 		if (names.has(key)) problems.push(`"${key}" names two reports`);
 		names.add(key);
 	};
-	for (const table of ["reads", "writes"]) {
+	for (const table of ["setup", "reads", "writes"]) {
 		const commands = input[table] ?? {};
 		if (!isRecord(commands)) {
 			problems.push(`"${table}" must be a table of commands`);
@@ -91,7 +112,7 @@ export const decodeRecipe = (input: unknown): Recipe => {
 		}
 	}
 	if (problems.length > 0) throw new Error(problems.join("; "));
-	return { reads: {}, writes: {}, tools: {}, ...input } as unknown as Recipe;
+	return { packages: false, setup: {}, reads: {}, writes: {}, tools: {}, ...input } as unknown as Recipe;
 };
 
 const readJson = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));

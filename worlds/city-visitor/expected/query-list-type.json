@@ -1,0 +1,123 @@
+{
+	"command": "okfit query list --type Restaurant --format json",
+	"exit": 0,
+	"stdout": {
+		"schema": 1,
+		"okfit_version": "<version>",
+		"engine_version": "<version>",
+		"distribution": "<version>",
+		"total": 4,
+		"items": [
+			{
+				"id": "restaurants/paper-moon-noodles",
+				"type": "Restaurant",
+				"title": "Paper Moon Noodles",
+				"description": "A counter with twelve seats that serves noodle soup until two in the morning.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"takeaway"
+				],
+				"path": "restaurants/paper-moon-noodles.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "port-ellery"
+			},
+			{
+				"id": "restaurants/the-salt-ladder",
+				"type": "Restaurant",
+				"title": "The Salt Ladder",
+				"description": "A seafood kitchen in a former rope store on the docks.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"step-free"
+				],
+				"path": "restaurants/the-salt-ladder.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "port-ellery"
+			},
+			{
+				"id": "restaurants/ember-and-ash",
+				"type": "Restaurant",
+				"title": "Ember and Ash",
+				"description": "A dining room where every dish is cooked over a wood fire.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [],
+				"path": "restaurants/ember-and-ash.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "calder-falls"
+			},
+			{
+				"id": "restaurants/millstone-bakery",
+				"type": "Restaurant",
+				"title": "Millstone Bakery",
+				"description": "A bakery and lunch room that grinds its own flour.",
+				"status": "stable",
+				"raw_status": null,
+				"tags": [
+					"kid-friendly",
+					"takeaway"
+				],
+				"path": "restaurants/millstone-bakery.md",
+				"tier": "unverified",
+				"integrity": "none",
+				"cited": "none",
+				"stale": false,
+				"staleness": "unknown",
+				"bundle": "calder-falls"
+			}
+		],
+		"bundles": [
+			{
+				"name": "trip",
+				"path": "trip",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 5,
+				"okf_version": "0.3",
+				"profile": null
+			},
+			{
+				"name": "port-ellery",
+				"path": "node_modules/@okfit/city-guides/guides/port-ellery",
+				"access": "read",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 5,
+				"okf_version": "0.3",
+				"profile": "city-guides/city-guide"
+			},
+			{
+				"name": "calder-falls",
+				"path": "node_modules/@okfit/city-guides/guides/calder-falls",
+				"access": "read",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 5,
+				"okf_version": "0.3",
+				"profile": "city-guides/city-guide"
+			}
+		],
+		"config_sources": [
+			{
+				"path": "<project>/okfit.toml",
+				"tier": "project"
+			}
+		]
+	},
+	"stderr": []
+}

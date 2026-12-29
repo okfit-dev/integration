@@ -1,0 +1,12 @@
+{
+	"command": "okfit lint",
+	"exit": 1,
+	"stdout": [
+		"restaurants/the-late-ember.md:9:16 error field-value-unknown Value \"old-quay\" for \"neighbourhood\" is not one of: lakeside, market-hill, mill-end",
+		"restaurants/the-late-ember.md:19:1 warning shape-section-content Section \"Description\" is empty"
+	],
+	"stderr": [
+		"secrets: not checked (the Betterleaks SDK is not installed)",
+		"1 errors, 1 warnings, 0 info in 6 concepts (tarn-hollow)"
+	]
+}

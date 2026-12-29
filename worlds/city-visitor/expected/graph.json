@@ -1,0 +1,282 @@
+{
+	"command": "okfit graph --format json",
+	"exit": 0,
+	"stdout": {
+		"schema": 1,
+		"okfit_version": "<version>",
+		"engine_version": "<version>",
+		"producer": "okfit",
+		"distribution": "<version>",
+		"okf_version": null,
+		"root": "<project>",
+		"profile": null,
+		"summary": {
+			"nodes": 15,
+			"edges": 8
+		},
+		"nodes": [
+			{
+				"id": "bookings/signal-house",
+				"kind": "concept",
+				"bundle": "trip"
+			},
+			{
+				"id": "bookings/the-ropewalk",
+				"kind": "concept",
+				"bundle": "trip"
+			},
+			{
+				"id": "days/friday",
+				"kind": "concept",
+				"bundle": "trip"
+			},
+			{
+				"id": "days/saturday",
+				"kind": "concept",
+				"bundle": "trip"
+			},
+			{
+				"id": "days/sunday",
+				"kind": "concept",
+				"bundle": "trip"
+			},
+			{
+				"id": "hotels/the-ropewalk",
+				"kind": "concept",
+				"bundle": "port-ellery"
+			},
+			{
+				"id": "restaurants/paper-moon-noodles",
+				"kind": "concept",
+				"bundle": "port-ellery"
+			},
+			{
+				"id": "restaurants/the-salt-ladder",
+				"kind": "concept",
+				"bundle": "port-ellery"
+			},
+			{
+				"id": "sights/harbour-light",
+				"kind": "concept",
+				"bundle": "port-ellery"
+			},
+			{
+				"id": "sights/lantern-market",
+				"kind": "concept",
+				"bundle": "port-ellery"
+			},
+			{
+				"id": "hotels/signal-house",
+				"kind": "concept",
+				"bundle": "calder-falls"
+			},
+			{
+				"id": "restaurants/ember-and-ash",
+				"kind": "concept",
+				"bundle": "calder-falls"
+			},
+			{
+				"id": "restaurants/millstone-bakery",
+				"kind": "concept",
+				"bundle": "calder-falls"
+			},
+			{
+				"id": "sights/the-veil",
+				"kind": "concept",
+				"bundle": "calder-falls"
+			},
+			{
+				"id": "sights/wheelhouse-museum",
+				"kind": "concept",
+				"bundle": "calder-falls"
+			}
+		],
+		"edges": [
+			{
+				"from": "bookings/signal-house",
+				"to": "days/saturday",
+				"source": "body",
+				"raw": "../days/saturday.md",
+				"bundle": "trip"
+			},
+			{
+				"from": "bookings/the-ropewalk",
+				"to": "days/friday",
+				"source": "body",
+				"raw": "../days/friday.md",
+				"bundle": "trip"
+			},
+			{
+				"from": "days/saturday",
+				"to": "bookings/signal-house",
+				"source": "body",
+				"raw": "../bookings/signal-house.md",
+				"bundle": "trip"
+			},
+			{
+				"from": "hotels/the-ropewalk",
+				"to": "sights/harbour-light",
+				"source": "body",
+				"raw": "../sights/harbour-light.md",
+				"bundle": "port-ellery"
+			},
+			{
+				"from": "hotels/the-ropewalk",
+				"to": "restaurants/paper-moon-noodles",
+				"source": "body",
+				"raw": "../restaurants/paper-moon-noodles.md",
+				"bundle": "port-ellery"
+			},
+			{
+				"from": "sights/harbour-light",
+				"to": "restaurants/the-salt-ladder",
+				"source": "body",
+				"raw": "../restaurants/the-salt-ladder.md",
+				"bundle": "port-ellery"
+			},
+			{
+				"from": "hotels/signal-house",
+				"to": "restaurants/ember-and-ash",
+				"source": "body",
+				"raw": "../restaurants/ember-and-ash.md",
+				"bundle": "calder-falls"
+			},
+			{
+				"from": "hotels/signal-house",
+				"to": "sights/the-veil",
+				"source": "body",
+				"raw": "../sights/the-veil.md",
+				"bundle": "calder-falls"
+			}
+		],
+		"cross_edges": [
+			{
+				"from": {
+					"bundle": "trip",
+					"id": "bookings/signal-house"
+				},
+				"to": {
+					"bundle": "calder-falls",
+					"id": "hotels/signal-house"
+				},
+				"via": "reference"
+			},
+			{
+				"from": {
+					"bundle": "trip",
+					"id": "bookings/the-ropewalk"
+				},
+				"to": {
+					"bundle": "port-ellery",
+					"id": "hotels/the-ropewalk"
+				},
+				"via": "reference"
+			},
+			{
+				"from": {
+					"bundle": "trip",
+					"id": "days/friday"
+				},
+				"to": {
+					"bundle": "port-ellery",
+					"id": "hotels/the-ropewalk"
+				},
+				"via": "reference"
+			},
+			{
+				"from": {
+					"bundle": "trip",
+					"id": "days/friday"
+				},
+				"to": {
+					"bundle": "port-ellery",
+					"id": "restaurants/paper-moon-noodles"
+				},
+				"via": "reference"
+			},
+			{
+				"from": {
+					"bundle": "trip",
+					"id": "days/friday"
+				},
+				"to": {
+					"bundle": "port-ellery",
+					"id": "sights/lantern-market"
+				},
+				"via": "reference"
+			},
+			{
+				"from": {
+					"bundle": "trip",
+					"id": "days/saturday"
+				},
+				"to": {
+					"bundle": "calder-falls",
+					"id": "sights/the-veil"
+				},
+				"via": "reference"
+			},
+			{
+				"from": {
+					"bundle": "trip",
+					"id": "days/saturday"
+				},
+				"to": {
+					"bundle": "calder-falls",
+					"id": "sights/wheelhouse-museum"
+				},
+				"via": "reference"
+			},
+			{
+				"from": {
+					"bundle": "trip",
+					"id": "days/sunday"
+				},
+				"to": {
+					"bundle": "calder-falls",
+					"id": "restaurants/millstone-bakery"
+				},
+				"via": "reference"
+			}
+		],
+		"bundles": [
+			{
+				"name": "trip",
+				"path": "trip",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 5,
+				"okf_version": "0.3",
+				"profile": null
+			},
+			{
+				"name": "port-ellery",
+				"path": "node_modules/@okfit/city-guides/guides/port-ellery",
+				"access": "read",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 5,
+				"okf_version": "0.3",
+				"profile": "city-guides/city-guide"
+			},
+			{
+				"name": "calder-falls",
+				"path": "node_modules/@okfit/city-guides/guides/calder-falls",
+				"access": "read",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 5,
+				"okf_version": "0.3",
+				"profile": "city-guides/city-guide"
+			}
+		],
+		"config_sources": [
+			{
+				"path": "<project>/okfit.toml",
+				"tier": "project"
+			}
+		]
+	},
+	"stderr": []
+}

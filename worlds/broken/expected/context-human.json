@@ -17,7 +17,7 @@
 		"  references  present  read-write  references",
 		"security:",
 		"  secrets: not checked (the Betterleaks SDK is not installed; built-in rules)",
-		"  profile code: held (config-unset)",
+		"  plugins: none declared",
 		"  plugin hooks: not turned off by OKFIT_HOOKS (a hook's own switch is not read)",
 		"  local config: none",
 		"  conformance  present  read-write  own; secrets: not checked (the Betterleaks SDK is not installed); own Betterleaks config: project; text given as written: concepts, index, vocabulary, messages",

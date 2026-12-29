@@ -1,0 +1,1468 @@
+{
+	"command": "okfit context --format json",
+	"exit": 0,
+	"stdout": {
+		"schema": 1,
+		"config_schema_version": "1.0",
+		"cli_version": "<version>",
+		"project_root": "<project>",
+		"bundle_root": "<project>/trip",
+		"config_path": "<project>/okfit.toml",
+		"profile": null,
+		"profile_requested": "none",
+		"profile_plugin": null,
+		"profile_description": null,
+		"plugins": [
+			{
+				"name": "city-guides",
+				"origin": "package",
+				"declared_as": "@okfit/city-guides",
+				"version": "0.1.0",
+				"state": "loaded",
+				"reason": null
+			}
+		],
+		"index_path": "<project>/trip/index.md",
+		"index_exists": true,
+		"actors": {
+			"agent": "okfit/claude-code"
+		},
+		"types": [
+			{
+				"name": "Booking",
+				"description": "Something reserved, and what it depends on.",
+				"guidance": null,
+				"required": null,
+				"require_verified": null,
+				"fields": [],
+				"origin": "project",
+				"plugin": null,
+				"scaffold": {
+					"file": "{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [],
+				"shape": null
+			},
+			{
+				"name": "Day",
+				"description": "One day of the trip: where we are and what we plan to do.",
+				"guidance": null,
+				"required": null,
+				"require_verified": null,
+				"fields": [],
+				"origin": "project",
+				"plugin": null,
+				"scaffold": {
+					"file": "{slug}.md",
+					"options": [
+						{
+							"name": "title",
+							"description": "The concept's title.",
+							"required": true,
+							"kind": null,
+							"values": null
+						},
+						{
+							"name": "description",
+							"description": "One sentence on what the concept covers.",
+							"required": true,
+							"kind": null,
+							"values": null
+						}
+					]
+				},
+				"scaffold_error": null,
+				"pending": [],
+				"shape": null
+			}
+		],
+		"tags": [],
+		"markdown_rules": [
+			{
+				"code": "markdown/no-invisible-characters",
+				"key": "no_invisible_characters",
+				"name": null,
+				"description": "No invisible or look-alike characters",
+				"severity": "warning"
+			}
+		],
+		"codes": [
+			{
+				"code": "actor-email",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "An actor in generated.by, verified[].by, x-okfit-integrity.verified.by or [actors].humans contains \"@\", so an email address or domain is stored in the bundle or its config. Use a human:<id> without the domain. Default \"warn\"."
+			},
+			{
+				"code": "actor-prefix-unknown",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "An actor in generated.by, verified[].by or sources[].author uses a scheme other than human, team, process or a producer shape; it is accepted and read as non-human. Default \"info\"."
+			},
+			{
+				"code": "broken-links",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A link in a concept's body or a path field in its frontmatter does not resolve, or names a #heading its target concept does not have. Default \"warn\"."
+			},
+			{
+				"code": "bundle-config-invalid",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A mounted bundle's own okfit.toml is missing or fails to decode, or a checkout's bundle (or its okfit.toml) is a link that leaves the checkout, so the bundle cannot be validated. Default \"error\"."
+			},
+			{
+				"code": "checkout-unsettled",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A checkout okfit submits from has work left over: a move of the checkout that did not finish, a pull request that needs a person, or a record of them that cannot be read. It is read from this machine alone. Default \"warn\"."
+			},
+			{
+				"code": "cited-concept-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "off",
+				"severity": "off",
+				"description": "A concept cites another by its id in a code span (`decisions/some-name`, with or without `.md`) and the bundle has no such file. Only a span that is exactly an id counts, and only when its first segment is a top-level directory of the bundle that holds concepts. The text of a link is broken-links' to judge. Default \"off\"."
+			},
+			{
+				"code": "computation-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "An Attested Computation has no computation: no computation key, and nothing in its Computation section that the bundle's OKF version reads as one (under 0.3 the first fenced block, §10.3; under 0.2 the text of a top-level section), so it is not attestable. Default \"warn\"."
+			},
+			{
+				"code": "computation-runtime-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A referenced computation's runtime is not available. Default \"error\"."
+			},
+			{
+				"code": "config-local-tracked",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "The local config file (okfit.local.toml and its two other spellings) is tracked by git, so it is no longer private to one checkout. Default \"warn\"."
+			},
+			{
+				"code": "config-misplaced-key",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A config key sits in the wrong file: a consumer-only table such as [checkouts] in a mounted bundle's own okfit.toml. The key is ignored and the message names the right file. Default \"warn\"."
+			},
+			{
+				"code": "config-okf-version-stale",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "The config sets okf_version and the bundle-root index.md declares a different one; the index decides how the bundle reads, so the config value is stale. Default \"warn\"."
+			},
+			{
+				"code": "config-unknown-key",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "The config file holds a key okfit ignores: one it does not know, at the top level or inside a table, or a [lint.<namespace>] table or key that sets nothing under the bundle's profile. Default \"warn\"."
+			},
+			{
+				"code": "entry-ignored",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "An entry or mapping the spec defines (a sources, verified or parameters entry, generated) lacks a REQUIRED key or has one okfit cannot read, so it is ignored (OKF 0.3 §11.2 rule 3). Default \"warn\"."
+			},
+			{
+				"code": "family-invalid",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "okfit's own x-okfit-integrity family does not match its shape. Default \"error\"."
+			},
+			{
+				"code": "field-value-unknown",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A frontmatter field's value is not one of its declared values. Default \"error\"."
+			},
+			{
+				"code": "footnote-source-unknown",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A footnote's source does not resolve. Default \"warn\"."
+			},
+			{
+				"code": "footnote-undefined",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A footnote reference has no matching definition line in the body. Default \"warn\"."
+			},
+			{
+				"code": "frontmatter-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A .md file other than index.md or log.md has no frontmatter, so it is not a concept and is skipped (OKF 0.3 §3.2). Default \"warn\"."
+			},
+			{
+				"code": "generated-at-drift",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A committed concept's generated.at is missing or does not match its last body-changing commit, and is not otherwise authoritative (issue #19: a stamp recorded during the unchanged-body run survives a squash/rebase merge). Default \"warn\"."
+			},
+			{
+				"code": "generated-at-future",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A concept's generated.at is more than 5 minutes later than now, so no verification can count yet (OKF 0.3 §5.3) and okfit verify refuses it; run okfit sync, which re-stamps it to now (commit any edits to it first). Default \"warn\"."
+			},
+			{
+				"code": "generated-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A concept has no readable generated block (none, one written without a readable generated.by, or only a legacy timestamp) while actors.agent is configured; okfit sync creates one that is unwritten or a plain null, and the others need a hand edit (issue #73). Default \"warn\"; silent when actors.agent is unset."
+			},
+			{
+				"code": "hard-wrapped-paragraph",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "off",
+				"severity": "off",
+				"description": "A paragraph or list item is written over several source lines that its reader sees as one. Any Markdown file is judged, a concept or not, and the files `[markdown] files` names too. `okfit lint --fix` joins the lines where that leaves the rendered text as it is. It says nothing of how long a line is. Default \"off\"."
+			},
+			{
+				"code": "index-metadata-invalid",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "The bundle-root index.md frontmatter carries an okf_version that is not a quoted <major>.<minor> string, or a title, description or license that is not a string; the value is read best-effort. Default \"warn\"."
+			},
+			{
+				"code": "legacy-timestamp",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "A concept uses the legacy timestamp field instead of generated.at. Default \"info\"."
+			},
+			{
+				"code": "log-frontmatter",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "log.md carries frontmatter, which the spec reserves against. Default \"warn\"."
+			},
+			{
+				"code": "markdown-rules-skipped",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "A module named by [markdown.custom_rules.<id>] was not imported, because plugins are off: `load_plugins` is false in some config, or the host runs no code. Default \"info\"."
+			},
+			{
+				"code": "markdown-rules-unloadable",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A module named by [markdown.custom_rules.<id>] did not load, so none of its rules run: it is missing or outside the project, it threw or did not finish importing, it changed while it was loading, it exports no rule, or a rule has the name of a built-in rule or of another module's. Default \"error\"."
+			},
+			{
+				"code": "missing-index",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A concept-holding directory has no index.md file in the bundle (an index.md that exists but fails to load is reported by its own error instead). Default \"warn\"."
+			},
+			{
+				"code": "non-concept-unlisted",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A .md file is not a concept (no frontmatter, or no type) and matches no glob in [bundle] non_concepts. An okfit opinion, not OKF conformance (§3.2 allows such files). Silent when non_concepts is absent. Default \"warn\"."
+			},
+			{
+				"code": "override-unmatched",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A glob in the `files` of an [overrides.<id>] matches no file, or the override has neither `files` nor `kinds`, so it applies to nothing. A glob is judged against the files of the bundle, so one written for a file outside the bundle is reported too. An override that comes from the profile alone is not reported. Default \"warn\"."
+			},
+			{
+				"code": "path-hidden-character",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "The name of a file or a directory in the bundle holds a character a reader cannot see (a zero-width space, a direction override, a joiner, a control character), so it can look the same as another name. A directory is reported once, not once per file in it. Default \"warn\"."
+			},
+			{
+				"code": "plugin-contract-unsupported",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A plugin declared in [plugins] was written for a plugin contract this okfit does not support, so it was not loaded. Default \"error\"."
+			},
+			{
+				"code": "plugin-definition-clash",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "Two sources define the same type or tag for the bundle: its profile and a plugin's `types` or `tags` list, or the lists of two plugins. The profile's definition is used, else that of the plugin whose name sorts first. Default \"warn\"."
+			},
+			{
+				"code": "plugin-not-loaded",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "A plugin declared in [plugins] was not loaded because plugins may not run here. The finding says why, and the checks that need the plugin do not run. Default \"info\"."
+			},
+			{
+				"code": "plugin-unloadable",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A plugin declared in [plugins] could not be loaded: it is not installed, is another version than the declared one, lies outside the repository, or its module failed or is no plugin of that name. Default \"error\"."
+			},
+			{
+				"code": "private-concept-named",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A CLAUDE.md, AGENTS.md or README.md of the project, outside every bundle and checkout, names a concept of a bundle the config marks `private = true`. The finding never says which concept. Default \"warn\"."
+			},
+			{
+				"code": "read-changed",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A file in the bundle was replaced while it was being read, so it was left out of this load; reading again may succeed. Output derived from the changed file is held back: its own stamp, and the indexes and log that would list it. Default \"warn\"."
+			},
+			{
+				"code": "reference-local-only",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "A named reference resolves only through a checkout declared in the ignored local config file, so a clean clone cannot check it. Default \"info\"."
+			},
+			{
+				"code": "reference-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A named reference resolves to a mounted checkout or the consumer's own repository, but the path it names does not exist there. Default \"warn\"."
+			},
+			{
+				"code": "reference-not-mounted",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "A named reference resolves to a declared repository, but no checkout of it is present here, so the target is not checked. Default \"info\"."
+			},
+			{
+				"code": "reference-undeclared",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A link or a Publication's render source uses a name:path form whose name no [references.<name>] declares, so it is not resolved. A render source is reported even when the bundle declares no references. Default \"warn\"."
+			},
+			{
+				"code": "require-verified-unmet",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A concept whose type sets require_verified = true carries no verified entry and is not a draft. Default \"error\"."
+			},
+			{
+				"code": "required-key-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A concept is missing a frontmatter key its type or concepts.required requires. Default \"error\"."
+			},
+			{
+				"code": "resource-changed",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "A file that a resource or sources[].resource names is no longer what it was when a human last verified the concept: its digest differs from the one under x-okfit-integrity.verified.resources. Reported only while that verification still covers the concept's own content, and never for a file okfit could not read. A signal to read the file again, not drift. Default \"info\"."
+			},
+			{
+				"code": "resource-ignored",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A resource or sources[].resource path names a file that exists locally but is gitignored, so every other checkout sees it missing (issue #279). Skipped outside a git repository and under --skip-provenance. Default \"error\"."
+			},
+			{
+				"code": "resource-outside-project",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "A resource value resolves outside the project root, directly or through a symlink, so okfit never reads, stats or asks git about the target (okfit's repository check, not OKF). Default \"info\"."
+			},
+			{
+				"code": "resource-untracked",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A resource or sources[].resource path names a file that exists locally but git does not track yet; not raised once the file is staged (issue #279). Skipped outside a git repository and under --skip-provenance. Default \"warn\"."
+			},
+			{
+				"code": "scaffold-invalid",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A type's scaffold cannot be built: a template or an option names an option the scaffold does not take, so okfit new cannot make that type. Default \"warn\"."
+			},
+			{
+				"code": "secret-detected",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "Betterleaks found a secret in a file, by the rules of the project's .config/betterleaks.toml or betterleaks.toml, else its built-in ones. The finding names the rule and the place, never the value. No okfit-disable comment can suppress it: use Betterleaks's own allow marker or config. Default \"error\"."
+			},
+			{
+				"code": "shape-lead-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A concept's type declares lead = \"required\" in its shape, and no text sits under the title before the first section. Default \"warn\"."
+			},
+			{
+				"code": "shape-section-content",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A section its type's shape declares is empty, holds none of a kind of block its shape requires (a numbered list, a table, a code block), or holds fewer links than its shape requires. Its subsections count as its content. Default \"warn\"."
+			},
+			{
+				"code": "shape-section-duplicate",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A second heading of a section its type's shape declares; the first one is the section. Default \"warn\"."
+			},
+			{
+				"code": "shape-section-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A concept's type declares a section in its shape ([types.<Name>.shape]) that is required, and the body has no heading for it. Default \"warn\"."
+			},
+			{
+				"code": "shape-section-order",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "A section sits out of the relative order its type's shape declares in `order`. Default \"info\"."
+			},
+			{
+				"code": "shape-section-unexpected",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "A section its type's shape does not declare, where the shape sets extra_sections = \"forbid\". Default \"info\"."
+			},
+			{
+				"code": "shape-section-words",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A section holds fewer words than the min_words its shape declares for it. Nothing is reported for a section that holds nothing at all, which shape-section-content covers. Default \"warn\"."
+			},
+			{
+				"code": "source-resource-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A resource or sources[].resource path resolves neither in the bundle nor on disk relative to the concept (issue #106). Default \"warn\"."
+			},
+			{
+				"code": "stale",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "info",
+				"severity": "info",
+				"description": "A concept is past its stale_after instant. Default \"info\"."
+			},
+			{
+				"code": "status-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "off",
+				"severity": "off",
+				"description": "A concept carries neither status nor verified, so it silently reads as stable (issue #110). Off by default because the spec reads an absent status as stable; the software-project profile raises it to \"warn\"."
+			},
+			{
+				"code": "style-avoid",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "off",
+				"severity": "off",
+				"description": "A concept uses a phrase the bundle's writing style avoids, as whole words outside code. The phrases are those of the `[styles.<name>]` that `[bundle] style` selects, which also sets the level; with none selected nothing is reported whatever this key says. Default \"off\"."
+			},
+			{
+				"code": "style-sentence-length",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "off",
+				"severity": "off",
+				"description": "A sentence of a concept holds more words than the `max_words` of the bundle's writing style. Headings, tables, code blocks and blockquotes are not measured. The level comes from the selected style as for style-avoid. Default \"off\"."
+			},
+			{
+				"code": "superseded-by-orphan",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A concept carries superseded_by but its status is not deprecated; superseded_by has a meaning only with status: deprecated (OKF 0.3 §5.4). Default \"warn\"."
+			},
+			{
+				"code": "superseded-by-unresolved",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A deprecated concept's superseded_by resolves to an asset, an external value or the concept itself rather than a replacement concept (OKF 0.3 §5.4). A missing target is reported by broken-links. Default \"warn\"."
+			},
+			{
+				"code": "suppression-invalid",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "An okfit-disable or okfit-enable comment names no code, an unknown one, or one that no comment can suppress (a conformance error, a detected secret, or a finding about a comment). Default \"warn\"."
+			},
+			{
+				"code": "suppression-unused",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A code named by an okfit-disable comment suppressed no finding. A code whose level is \"off\" for the file, or whose check did not run, is not reported. Default \"warn\"."
+			},
+			{
+				"code": "surface-unmatched",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A Surface's resource glob matches no file or directory; legitimate in a brand-new monorepo, so it only warns. Default \"warn\"."
+			},
+			{
+				"code": "symlink-escape",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A file or directory in the bundle is a symbolic link whose target lies outside the bundle root or cannot be resolved (a missing target, a link loop, an unreadable target); it is not read, nothing under it is walked, and it is not part of the bundle. Pruned directory names such as node_modules are not checked, and hidden ones only when hidden files are included (OKF 0.3 §3.2). Default \"warn\"."
+			},
+			{
+				"code": "type-missing",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A .md file's frontmatter has no non-empty string type, so it is not a concept and is skipped (OKF 0.3 §3.2). Default \"warn\"."
+			},
+			{
+				"code": "unknown-type",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "error",
+				"severity": "error",
+				"description": "A concept's type is not one of the config's declared [types.<Name>]. Default \"error\", off when no types are declared."
+			},
+			{
+				"code": "value-malformed",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A defined value okfit cannot read in its defined shape (wrong type, unparsable timestamp, malformed optional key) is read as absent; a malformed stale_after reads as malformed, never fresh (OKF 0.3 §5.5, §11.2). Default \"warn\"."
+			},
+			{
+				"code": "value-unknown",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A defined key carries a value outside its vocabulary (today: status); the value is kept and the concept is not read as current knowledge (OKF 0.3 §5.4, §11.2 rule 4). Default \"warn\"."
+			},
+			{
+				"code": "verified-actor-unknown",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A human verified[].by or x-okfit-integrity.verified.by matches no entry of a non-empty [actors].humans. Silent when the list is empty. Default \"warn\"."
+			},
+			{
+				"code": "verified-before-change",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A concept has verification events, but the ones at or after generated.at give a lower trust tier than all of them would: the content changed after it was verified (OKF 0.3 §5.3, \"verified before the last change\"). Draft, deprecated and unknown-status concepts are exempt. Default \"warn\"."
+			},
+			{
+				"code": "verified-drift",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A concept's latest human verification no longer covers its current content: the body or authored frontmatter changed since, the binding (x-okfit-integrity.verified) is missing, a later human entry is unbound, or the bound verifier is not in a non-empty [actors].humans. Draft and deprecated concepts are exempt, since okfit verify refuses them. A signal to re-verify, not a gate. Default \"warn\"."
+			},
+			{
+				"code": "walk-unreadable",
+				"owner": "core",
+				"source": "core.lint",
+				"default": "warn",
+				"severity": "warning",
+				"description": "A directory in the bundle could not be read while walking, or a .md file is not a regular file (a FIFO, a socket or a device), so it was left out. Default \"warn\"."
+			}
+		],
+		"trust": null,
+		"bundles": [
+			{
+				"name": "trip",
+				"path": "trip",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"description": "The plan of a long weekend in Port Ellery and Calder Falls.",
+				"purpose": null
+			},
+			{
+				"name": "port-ellery",
+				"path": "node_modules/@okfit/city-guides/guides/port-ellery",
+				"access": "read",
+				"read_only_by": [
+					"[bundles.port-ellery]"
+				],
+				"state": "present",
+				"declared_in": "project",
+				"description": "A guide to Port Ellery, a harbour city on a cold northern coast. The city is invented, and so is everything in it.",
+				"purpose": null
+			},
+			{
+				"name": "calder-falls",
+				"path": "node_modules/@okfit/city-guides/guides/calder-falls",
+				"access": "read",
+				"read_only_by": [
+					"[bundles.calder-falls]"
+				],
+				"state": "present",
+				"declared_in": "project",
+				"description": "A guide to Calder Falls, a river city in a steep wooded valley. The city is invented, and so is everything in it.",
+				"purpose": null
+			}
+		],
+		"config_sources": [
+			{
+				"path": "<project>/okfit.toml",
+				"tier": "project"
+			}
+		],
+		"checks": [
+			{
+				"id": "load-walk",
+				"source": "core.lint",
+				"scope": "bundle",
+				"codes": [
+					"walk-unreadable",
+					"symlink-escape",
+					"read-changed"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "load-document",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"family-invalid",
+					"computation-runtime-missing",
+					"log-frontmatter",
+					"legacy-timestamp",
+					"index-metadata-invalid",
+					"value-malformed",
+					"value-unknown",
+					"frontmatter-missing",
+					"type-missing",
+					"entry-ignored"
+				],
+				"kind": "memoized",
+				"severity": "mixed",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "config-unknown-key",
+				"source": "core.lint",
+				"scope": "bundle",
+				"codes": [
+					"config-unknown-key"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "config-okf-version-stale",
+				"source": "core.lint",
+				"scope": "bundle",
+				"codes": [
+					"config-okf-version-stale"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "override-unmatched",
+				"source": "core.lint",
+				"scope": "bundle",
+				"codes": [
+					"override-unmatched"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "scaffold-invalid",
+				"source": "core.lint",
+				"scope": "bundle",
+				"codes": [
+					"scaffold-invalid"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "unknown-type",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"unknown-type"
+				],
+				"kind": "memoized",
+				"severity": "error",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "required-key-missing",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"required-key-missing"
+				],
+				"kind": "memoized",
+				"severity": "error",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "field-value-unknown",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"field-value-unknown"
+				],
+				"kind": "memoized",
+				"severity": "error",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "require-verified-unmet",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"require-verified-unmet"
+				],
+				"kind": "memoized",
+				"severity": "error",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "verified-before-change",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"verified-before-change"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "status-missing",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"status-missing"
+				],
+				"kind": "memoized",
+				"severity": "off",
+				"status": "disabled-by-config",
+				"requires": []
+			},
+			{
+				"id": "non-concept-unlisted",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"non-concept-unlisted"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "generated-missing",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"generated-missing"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "computation-missing",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"computation-missing"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "generated-at-future",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"generated-at-future"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "actor-prefix-unknown",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"actor-prefix-unknown"
+				],
+				"kind": "memoized",
+				"severity": "info",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "actor-email-config",
+				"source": "core.lint",
+				"scope": "bundle",
+				"codes": [
+					"actor-email"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "actor-email-document",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"actor-email"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "verified-actor-unknown",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"verified-actor-unknown"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "footnote-source-unknown",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"footnote-source-unknown"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "footnote-undefined",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"footnote-undefined"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "broken-links",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"broken-links"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "superseded-by-orphan",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"superseded-by-orphan"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "superseded-by-unresolved",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"superseded-by-unresolved"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "missing-index",
+				"source": "core.lint",
+				"scope": "bundle",
+				"codes": [
+					"missing-index"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "path-hidden-character",
+				"source": "core.lint",
+				"scope": "bundle",
+				"codes": [
+					"path-hidden-character"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "stale",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"stale"
+				],
+				"kind": "memoized",
+				"severity": "info",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "shape",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"shape-section-missing",
+					"shape-section-order",
+					"shape-section-content",
+					"shape-section-unexpected",
+					"shape-section-duplicate",
+					"shape-lead-missing"
+				],
+				"kind": "memoized",
+				"severity": "mixed",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "shape-words",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"shape-section-words"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "style-avoid",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"style-avoid"
+				],
+				"kind": "memoized",
+				"severity": "off",
+				"status": "disabled-by-config",
+				"requires": []
+			},
+			{
+				"id": "style-sentence-length",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"style-sentence-length"
+				],
+				"kind": "memoized",
+				"severity": "off",
+				"status": "disabled-by-config",
+				"requires": []
+			},
+			{
+				"id": "hard-wrapped-paragraph",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"hard-wrapped-paragraph"
+				],
+				"kind": "memoized",
+				"severity": "off",
+				"status": "disabled-by-config",
+				"requires": []
+			},
+			{
+				"id": "cited-concept-missing",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"cited-concept-missing"
+				],
+				"kind": "memoized",
+				"severity": "off",
+				"status": "disabled-by-config",
+				"requires": []
+			},
+			{
+				"id": "suppressions",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"suppression-unused",
+					"suppression-invalid"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "generated-at-drift-body",
+				"source": "profile",
+				"scope": "document",
+				"codes": [
+					"generated-at-drift"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "generated-at-drift-git",
+				"source": "profile",
+				"scope": "document",
+				"codes": [
+					"generated-at-drift"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": [
+					"git",
+					"disk"
+				]
+			},
+			{
+				"id": "verified-drift",
+				"source": "profile",
+				"scope": "document",
+				"codes": [
+					"verified-drift"
+				],
+				"kind": "memoized",
+				"severity": "warning",
+				"status": "implemented",
+				"requires": []
+			},
+			{
+				"id": "resources",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"source-resource-missing",
+					"resource-outside-project"
+				],
+				"kind": "memoized",
+				"severity": "mixed",
+				"status": "implemented",
+				"requires": [
+					"disk"
+				]
+			},
+			{
+				"id": "untracked",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"resource-ignored",
+					"resource-untracked"
+				],
+				"kind": "memoized",
+				"severity": "mixed",
+				"status": "implemented",
+				"requires": [
+					"git",
+					"disk"
+				]
+			},
+			{
+				"id": "surfaces",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"surface-unmatched",
+					"resource-outside-project"
+				],
+				"kind": "memoized",
+				"severity": "mixed",
+				"status": "implemented",
+				"requires": [
+					"disk"
+				]
+			},
+			{
+				"id": "references",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"reference-undeclared",
+					"reference-not-mounted",
+					"reference-missing",
+					"reference-local-only"
+				],
+				"kind": "memoized",
+				"severity": "mixed",
+				"status": "implemented",
+				"requires": [
+					"disk"
+				]
+			},
+			{
+				"id": "cited-code",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"resource-changed"
+				],
+				"kind": "memoized",
+				"severity": "info",
+				"status": "implemented",
+				"requires": [
+					"disk"
+				]
+			},
+			{
+				"id": "secrets",
+				"source": "core.lint",
+				"scope": "document",
+				"codes": [
+					"secret-detected"
+				],
+				"kind": "memoized",
+				"severity": "error",
+				"status": "unavailable",
+				"reason": "the Betterleaks SDK is not installed",
+				"requires": [
+					"secrets"
+				]
+			},
+			{
+				"id": "markdown",
+				"source": "markdown",
+				"scope": "document",
+				"codes": [
+					"markdown/heading-increment",
+					"markdown/heading-style",
+					"markdown/ul-style",
+					"markdown/list-indent",
+					"markdown/ul-indent",
+					"markdown/no-trailing-spaces",
+					"markdown/no-hard-tabs",
+					"markdown/no-reversed-links",
+					"markdown/no-multiple-blanks",
+					"markdown/line-length",
+					"markdown/commands-show-output",
+					"markdown/no-missing-space-atx",
+					"markdown/no-multiple-space-atx",
+					"markdown/no-missing-space-closed-atx",
+					"markdown/no-multiple-space-closed-atx",
+					"markdown/blanks-around-headings",
+					"markdown/heading-start-left",
+					"markdown/no-duplicate-heading",
+					"markdown/single-title",
+					"markdown/no-trailing-punctuation",
+					"markdown/no-multiple-space-blockquote",
+					"markdown/no-blanks-blockquote",
+					"markdown/ol-prefix",
+					"markdown/list-marker-space",
+					"markdown/blanks-around-fences",
+					"markdown/blanks-around-lists",
+					"markdown/no-inline-html",
+					"markdown/no-bare-urls",
+					"markdown/hr-style",
+					"markdown/no-emphasis-as-heading",
+					"markdown/no-space-in-emphasis",
+					"markdown/no-space-in-code",
+					"markdown/no-space-in-links",
+					"markdown/fenced-code-language",
+					"markdown/first-line-heading",
+					"markdown/no-empty-links",
+					"markdown/required-headings",
+					"markdown/proper-names",
+					"markdown/no-alt-text",
+					"markdown/code-block-style",
+					"markdown/single-trailing-newline",
+					"markdown/code-fence-style",
+					"markdown/emphasis-style",
+					"markdown/strong-style",
+					"markdown/link-fragments",
+					"markdown/reference-links-images",
+					"markdown/link-image-reference-definitions",
+					"markdown/link-image-style",
+					"markdown/table-pipe-style",
+					"markdown/table-column-count",
+					"markdown/blanks-around-tables",
+					"markdown/descriptive-link-text",
+					"markdown/table-column-style",
+					"markdown/no-invisible-characters"
+				],
+				"kind": "memoized",
+				"severity": "mixed",
+				"status": "implemented",
+				"requires": []
+			}
+		],
+		"config_states": [
+			{
+				"path": "<project>/okfit.toml",
+				"tier": "project",
+				"state": "committed",
+				"reason": null
+			}
+		],
+		"security": {
+			"schema": 1,
+			"secrets": {
+				"state": "unavailable",
+				"reason": "the Betterleaks SDK is not installed",
+				"config": null
+			},
+			"plugins": {
+				"declared": 3,
+				"loaded": 3,
+				"off": null
+			},
+			"hooks": {
+				"turned_off_by_okfit_hooks": false
+			},
+			"local_config": {
+				"exists": false,
+				"tracked": null
+			},
+			"bundles": [
+				{
+					"name": "trip",
+					"state": "present",
+					"access": "read-write",
+					"trust": "own",
+					"secrets": {
+						"state": "not-checked",
+						"reason": "the Betterleaks SDK is not installed"
+					},
+					"own_secrets_config": "project",
+					"unfiltered_text": [
+						"concepts",
+						"index",
+						"vocabulary",
+						"messages"
+					]
+				},
+				{
+					"name": "port-ellery",
+					"state": "present",
+					"access": "read",
+					"trust": "own",
+					"secrets": {
+						"state": "not-checked",
+						"reason": "the Betterleaks SDK is not installed"
+					},
+					"own_secrets_config": "none",
+					"unfiltered_text": [
+						"concepts",
+						"index",
+						"vocabulary",
+						"messages"
+					]
+				},
+				{
+					"name": "calder-falls",
+					"state": "present",
+					"access": "read",
+					"trust": "own",
+					"secrets": {
+						"state": "not-checked",
+						"reason": "the Betterleaks SDK is not installed"
+					},
+					"own_secrets_config": "none",
+					"unfiltered_text": [
+						"concepts",
+						"index",
+						"vocabulary",
+						"messages"
+					]
+				}
+			]
+		}
+	},
+	"stderr": []
+}

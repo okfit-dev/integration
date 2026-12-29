@@ -1,0 +1,33 @@
+{
+	"command": "okfit mv bookings/signal-house bookings/saturday-night",
+	"exit": 0,
+	"stdout": [
+		"moved bookings/signal-house -> bookings/saturday-night",
+		"  rewrote bookings/saturday-night.md (0 references)",
+		"  rewrote days/saturday.md (1 reference)",
+		"next: okfit sync"
+	],
+	"stderr": [],
+	"changes": [
+		"diff --git a/trip/bookings/signal-house.md b/trip/bookings/saturday-night.md",
+		"similarity index 100%",
+		"rename from trip/bookings/signal-house.md",
+		"rename to trip/bookings/saturday-night.md",
+		"diff --git a/trip/days/saturday.md b/trip/days/saturday.md",
+		"index 21f0920..12b71d3 100644",
+		"--- a/trip/days/saturday.md",
+		"+++ b/trip/days/saturday.md",
+		"@@ -8,9 +8,9 @@ generated:",
+		"   at: 2026-12-29T18:00:00Z",
+		" x-okfit-integrity:",
+		"   generated:",
+		"-    body: ffd037ca58516cde",
+		"+    body: 0c0f26e441ef8b85",
+		" ---",
+		" ",
+		" # Saturday",
+		" ",
+		"-The bus leaves at nine. We walk [The Veil](calder-falls:sights/the-veil.md) before lunch and take the [Wheelhouse Museum](calder-falls:sights/wheelhouse-museum.md) if it rains. The night is at [Signal House](../bookings/signal-house.md).",
+		"+The bus leaves at nine. We walk [The Veil](calder-falls:sights/the-veil.md) before lunch and take the [Wheelhouse Museum](calder-falls:sights/wheelhouse-museum.md) if it rains. The night is at [Signal House](../bookings/saturday-night.md)."
+	]
+}

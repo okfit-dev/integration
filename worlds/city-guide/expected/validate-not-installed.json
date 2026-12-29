@@ -1,0 +1,12 @@
+{
+	"command": "okfit validate",
+	"exit": 1,
+	"stdout": [
+		"<project>/okfit.toml error plugin-unloadable [plugins.city-guides] package \"@okfit/city-guides\": the package is not installed: run `okfit plugins install`, or add it to the project with the project's package manager",
+		"restaurants/the-late-ember.md:9:16 error field-value-unknown Value \"old-quay\" for \"neighbourhood\" is not one of: lakeside, market-hill, mill-end"
+	],
+	"stderr": [
+		"secrets: not checked (the Betterleaks SDK is not installed)",
+		"2 errors, 0 warnings, 0 info in 6 concepts (tarn-hollow)"
+	]
+}

@@ -1,0 +1,15 @@
+{
+	"command": "okfit query list",
+	"exit": 0,
+	"stdout": [
+		"hotels/the-heron-house  stable  unverified  Hotel  The Heron House",
+		"restaurants/crumb-and-ladle  stable  unverified  Restaurant  Crumb and Ladle",
+		"restaurants/the-copper-pike  stable  unverified  Restaurant  The Copper Pike",
+		"restaurants/the-late-ember  draft  unverified  Restaurant  The Late Ember",
+		"sights/clockmakers-stair  stable  unverified  Sightseeing  Clockmakers' Stair",
+		"sights/the-glass-ferry  stable  unverified  Sightseeing  The Glass Ferry"
+	],
+	"stderr": [
+		"6 concepts in tarn-hollow"
+	]
+}

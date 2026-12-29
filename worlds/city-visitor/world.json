@@ -1,0 +1,73 @@
+{
+	"description": "A trip that mounts two guides from a package in node_modules, runs their plugin and links to their pages.",
+	"repository": "okfit-dev/integration",
+	"branch": "world/city-visitor",
+	"commit": "cf29e429358df1c9de6bb8a651bf5819bedbf444",
+	"now": "2026-12-30T00:00:00Z",
+	"packages": true,
+	"reads": {
+		"validate": ["validate", "--format", "json"],
+		"validate-human": ["validate"],
+		"validate-one-bundle": ["validate", "--bundle", "port-ellery"],
+		"lint-human": ["lint"],
+		"context": ["context", "--format", "json"],
+		"context-human": ["context"],
+		"bundles-human": ["bundles"],
+		"plugins-install": ["plugins", "install"],
+		"query-list-human": ["query", "list"],
+		"query-list-type": ["query", "list", "--type", "Restaurant", "--format", "json"],
+		"query-get": ["query", "get", "hotels/the-ropewalk", "--bundle", "port-ellery", "--format", "json"],
+		"query-neighbors": ["query", "neighbors", "days/friday", "--format", "json"],
+		"graph": ["graph", "--format", "json"]
+	},
+	"writes": {
+		"new": ["new", "Day", "--set", "title=Monday", "--set", "description=Back at work."],
+		"new-read-only": [
+			"new",
+			"Hotel",
+			"--bundle",
+			"port-ellery",
+			"--set",
+			"title=The Annex",
+			"--set",
+			"description=A second house.",
+			"--set",
+			"neighbourhood=old-town",
+			"--set",
+			"price-range=budget"
+		],
+		"sync": ["sync", "--yes"],
+		"mv": ["mv", "bookings/signal-house", "bookings/saturday-night"]
+	},
+	"tools": {
+		"mcp-list-bundles": {
+			"tool": "list_bundles",
+			"arguments": {}
+		},
+		"mcp-describe-vocabulary": {
+			"tool": "describe_vocabulary",
+			"arguments": {
+				"bundle": "port-ellery"
+			}
+		},
+		"mcp-get-concept": {
+			"tool": "get_concept",
+			"arguments": {
+				"id": "hotels/the-ropewalk",
+				"bundle": "port-ellery"
+			}
+		},
+		"mcp-concept-neighbors": {
+			"tool": "concept_neighbors",
+			"arguments": {
+				"id": "days/friday"
+			}
+		},
+		"mcp-validate-bundle": {
+			"tool": "validate_bundle",
+			"arguments": {
+				"all": true
+			}
+		}
+	}
+}

@@ -1,0 +1,67 @@
+{
+	"command": "okfit query get restaurants/the-copper-pike --format json",
+	"exit": 0,
+	"stdout": {
+		"schema": 1,
+		"okfit_version": "<version>",
+		"engine_version": "<version>",
+		"distribution": "<version>",
+		"concept": {
+			"id": "restaurants/the-copper-pike",
+			"type": "Restaurant",
+			"title": "The Copper Pike",
+			"description": "A lake-fish kitchen in a boathouse on the promenade.",
+			"status": "stable",
+			"raw_status": null,
+			"tags": [],
+			"path": "restaurants/the-copper-pike.md",
+			"tier": "unverified",
+			"integrity": "none",
+			"cited": "none",
+			"stale": false,
+			"staleness": "unknown",
+			"bundle": "tarn-hollow",
+			"drift": null,
+			"cited_changed": [],
+			"replacement": null,
+			"frontmatter": {
+				"type": "Restaurant",
+				"title": "The Copper Pike",
+				"description": "A lake-fish kitchen in a boathouse on the promenade.",
+				"status": "stable",
+				"generated": {
+					"by": "okfit/claude-code",
+					"at": "2026-12-29T18:00:00Z"
+				},
+				"neighbourhood": "lakeside",
+				"price-range": "moderate",
+				"cuisine": "seafood",
+				"x-okfit-integrity": {
+					"generated": {
+						"body": "6836467d5b98fe64"
+					}
+				}
+			},
+			"links": []
+		},
+		"bundles": [
+			{
+				"name": "tarn-hollow",
+				"path": "tarn-hollow",
+				"access": "read-write",
+				"state": "present",
+				"declared_in": "project",
+				"concepts": 6,
+				"okf_version": "0.3",
+				"profile": "city-guides/city-guide"
+			}
+		],
+		"config_sources": [
+			{
+				"path": "<project>/okfit.toml",
+				"tier": "project"
+			}
+		]
+	},
+	"stderr": []
+}

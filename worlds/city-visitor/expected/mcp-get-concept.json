@@ -1,0 +1,66 @@
+{
+	"content": [
+		{
+			"type": "text",
+			"text": "<structuredContent>"
+		}
+	],
+	"structuredContent": {
+		"ok": true,
+		"bundle": "port-ellery",
+		"project_root": "<project>",
+		"bundle_root": "<project>/node_modules/@okfit/city-guides/guides/port-ellery",
+		"id": "hotels/the-ropewalk",
+		"type": "Hotel",
+		"title": "The Ropewalk",
+		"description": "A small hotel on the town wall with views over the docks.",
+		"status": "stable",
+		"raw_status": null,
+		"tags": [],
+		"path": "hotels/the-ropewalk.md",
+		"frontmatter": {
+			"type": "Hotel",
+			"title": "The Ropewalk",
+			"description": "A small hotel on the town wall with views over the docks.",
+			"status": "stable",
+			"generated": {
+				"by": "okfit/claude-code",
+				"at": "2026-12-28T19:46:26Z"
+			},
+			"neighbourhood": "old-town",
+			"price-range": "moderate",
+			"x-okfit-integrity": {
+				"generated": {
+					"body": "e83827cc754ef3af"
+				}
+			}
+		},
+		"raw": "---\ntype: Hotel\ntitle: The Ropewalk\ndescription: A small hotel on the town wall with views over the docks.\nstatus: stable\ngenerated:\n  by: okfit/claude-code\n  at: 2026-12-28T19:46:26Z\nneighbourhood: old-town\nprice-range: moderate\nx-okfit-integrity:\n  generated:\n    body: e83827cc754ef3af\n---\n\n# The Ropewalk\n\n## Description\n\nEighteen rooms fill a narrow stone house on the town wall. The front rooms look over the docks and hear the gulls at dawn, and the back rooms are quiet. There is no lift, and the top floor is four flights up.\n\n## Nearby\n\n- [Harbour Light](../sights/harbour-light.md) is a 25 minute walk, downhill on the way out.\n- [Paper Moon Noodles](../restaurants/paper-moon-noodles.md) is ten minutes away and open late.\n",
+		"links": [
+			{
+				"to": "sights/harbour-light",
+				"kind": "concept",
+				"source": "body"
+			},
+			{
+				"to": "restaurants/paper-moon-noodles",
+				"kind": "concept",
+				"source": "body"
+			}
+		],
+		"tier": "unverified",
+		"integrity": "none",
+		"stale": false,
+		"staleness": "unknown",
+		"cited": "none",
+		"cited_changed": [],
+		"drift": null,
+		"replacement": null,
+		"secrets": {
+			"checked": false,
+			"masked": 0,
+			"reason": "the Betterleaks SDK is not installed"
+		}
+	},
+	"isError": false
+}

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, it } from "node:test";
@@ -21,7 +21,15 @@ const file = (name: string, text: string): string => {
 /** Prints where, when and as whom it runs, and writes a file when told to. */
 const cli = file(
 	"cli.mjs",
-	`import { writeFileSync } from "node:fs";
+	`import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+const steps = join(process.env.HOME, "steps");
+if (process.argv[2] === "step") appendFileSync(steps, process.argv[3]);
+if (process.argv[2] === "seen") {
+	console.log(existsSync(steps) ? readFileSync(steps, "utf8") : "nothing");
+	console.log(existsSync("node_modules/dep/package.json") ? "installed" : "not installed");
+	process.exit(0);
+}
 if (process.argv[2] === "write") writeFileSync("new.md", "new\\n");
 console.log(JSON.stringify({ cwd: process.cwd(), now: process.env.OKFIT_NOW, secret: process.env.WORLDS_TEST ?? null }));
 process.exitCode = 3;
@@ -56,6 +64,8 @@ const recipe: Recipe = {
 	branch: "main",
 	commit: git("rev-parse", "HEAD"),
 	now: "2026-12-28T00:00:00.000Z",
+	packages: false,
+	setup: {},
 	reads: { read: ["read"] },
 	writes: { write: ["write"] },
 	tools: {},
@@ -73,8 +83,50 @@ describe("runWorld", () => {
 		assert.ok(write.changes.includes("+new"));
 		assert.deepEqual(reports.get("mcp-tools.json"), { method: "tools/list", now: recipe.now });
 	});
-	it("fails when a command listed as a read changes a file", async () => {
+	it("fails when a command listed as a read or as setup changes a file", async () => {
 		await assert.rejects(runWorld({ ...recipe, reads: { read: ["write"] } }, source, build), /changed files/);
+		await assert.rejects(runWorld({ ...recipe, setup: { set: ["write"] } }, source, build), /changed files/);
+	});
+	it("runs the setup in order before everything else, and reports it", async () => {
+		const setup = { before: ["seen"], first: ["step", "1"], second: ["step", "2"] };
+		const reports = await runWorld(
+			{ ...recipe, setup, reads: { read: ["seen"] }, writes: { write: ["seen"] } },
+			source,
+			build,
+		);
+		const stdout = (name: string): unknown => (reports.get(name) as { stdout: unknown }).stdout;
+		assert.deepEqual(stdout("before.json"), ["nothing", "not installed"]);
+		assert.deepEqual(stdout("read.json"), ["12", "not installed"]);
+		assert.deepEqual(stdout("write.json"), ["12", "not installed"]);
+		assert.ok(reports.has("first.json") && reports.has("second.json"));
+	});
+	it("installs the project's packages in every copy of it", async () => {
+		writeFileSync(join(source, ".gitignore"), "node_modules/\n");
+		mkdirSync(join(source, "dep"));
+		writeFileSync(join(source, "dep", "package.json"), '{ "name": "dep", "version": "1.0.0" }\n');
+		writeFileSync(join(source, "package.json"), '{ "name": "p", "dependencies": { "dep": "file:dep" } }\n');
+		execFileSync("npm", ["install", "--package-lock-only", "--no-audit", "--no-fund"], {
+			cwd: source,
+			stdio: "ignore",
+		});
+		git("add", "--all");
+		git("commit", "--quiet", "--no-verify", "-m", "two");
+		const reports = await runWorld(
+			{
+				...recipe,
+				commit: git("rev-parse", "HEAD"),
+				packages: true,
+				setup: { set: ["seen"] },
+				reads: { read: ["seen"] },
+				writes: { write: ["seen"] },
+			},
+			source,
+			build,
+		);
+		for (const name of ["set.json", "read.json", "write.json"]) {
+			assert.deepEqual((reports.get(name) as { stdout: unknown }).stdout, ["nothing", "installed"], name);
+		}
+		assert.deepEqual((reports.get("write.json") as { changes: unknown }).changes, []);
 	});
 });
 

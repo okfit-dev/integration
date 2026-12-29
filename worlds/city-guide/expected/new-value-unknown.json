@@ -1,0 +1,9 @@
+{
+	"command": "okfit new Restaurant --set title=The Bell --set description=A pub by the lake. --set neighbourhood=old-quay --set price-range=budget --set cuisine=grill",
+	"exit": 64,
+	"stdout": [],
+	"stderr": [
+		"error: Cannot make a Restaurant: the option \"neighbourhood\" is \"old-quay\", which is not one of \"lakeside\", \"market-hill\", \"mill-end\""
+	],
+	"changes": []
+}
