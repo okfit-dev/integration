@@ -11,27 +11,30 @@
 		"project_root": "<project>",
 		"bundle_root": "<project>/tarn-hollow",
 		"config_path": "<project>/okfit.toml",
-		"profile": null,
+		"profile": "city-guides/city-guide",
 		"profile_requested": "city-guides/city-guide",
-		"profile_plugin": null,
-		"profile_description": null,
+		"profile_plugin": "city-guides",
+		"profile_description": "A guide to one city: where to eat, what to see and where to stay.",
 		"plugins": [
 			{
 				"name": "city-guides",
 				"origin": "package",
 				"declared_as": "@okfit/city-guides",
 				"version": "0.1.0",
-				"state": "refused",
-				"reason": "the package is not installed: add it to the project with the project's package manager"
+				"state": "loaded",
+				"reason": null
 			}
 		],
 		"agent": "okfit/claude-code",
 		"types": [
 			{
 				"name": "Hotel",
-				"description": null,
-				"guidance": null,
-				"required": null,
+				"description": "A place to stay.",
+				"guidance": "One per place. Say what the rooms are like and what is near. Link to the restaurants and sights a guest can walk to.",
+				"required": [
+					"neighbourhood",
+					"price-range"
+				],
 				"require_verified": null,
 				"fields": [
 					{
@@ -52,12 +55,31 @@
 								"description": "The old paper mills where the river leaves the lake."
 							}
 						]
+					},
+					{
+						"name": "price-range",
+						"description": "What a double room costs for one night.",
+						"kind": null,
+						"values": [
+							{
+								"name": "budget",
+								"description": "Under 90 a night."
+							},
+							{
+								"name": "moderate",
+								"description": "90 to 180 a night."
+							},
+							{
+								"name": "expensive",
+								"description": "Over 180 a night."
+							}
+						]
 					}
 				],
-				"origin": "project",
-				"plugin": null,
+				"origin": "both",
+				"plugin": "city-guides",
 				"scaffold": {
-					"file": "{slug}.md",
+					"file": "hotels/{slug}.md",
 					"options": [
 						{
 							"name": "title",
@@ -72,20 +94,123 @@
 							"required": true,
 							"kind": null,
 							"values": null
+						},
+						{
+							"name": "neighbourhood",
+							"description": "The part of Tarn Hollow it is in.",
+							"required": true,
+							"kind": null,
+							"values": [
+								{
+									"name": "lakeside",
+									"description": "The promenade, the ferry steps and the boathouses."
+								},
+								{
+									"name": "market-hill",
+									"description": "The square at the top of the town and the lanes below it."
+								},
+								{
+									"name": "mill-end",
+									"description": "The old paper mills where the river leaves the lake."
+								}
+							]
+						},
+						{
+							"name": "price-range",
+							"description": "What a double room costs for one night.",
+							"required": true,
+							"kind": null,
+							"values": [
+								{
+									"name": "budget",
+									"description": "Under 90 a night."
+								},
+								{
+									"name": "moderate",
+									"description": "90 to 180 a night."
+								},
+								{
+									"name": "expensive",
+									"description": "Over 180 a night."
+								}
+							]
 						}
 					]
 				},
 				"scaffold_error": null,
 				"pending": [],
-				"shape": null
+				"shape": {
+					"lead": "optional",
+					"extra_sections": "allow",
+					"order": [
+						"description",
+						"nearby"
+					],
+					"sections": [
+						{
+							"id": "description",
+							"heading": "Description",
+							"aliases": [],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": 25,
+							"role": null
+						},
+						{
+							"id": "nearby",
+							"heading": "Nearby",
+							"aliases": [],
+							"required": false,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 1,
+							"min_words": null,
+							"role": null
+						}
+					],
+					"notes": []
+				}
 			},
 			{
 				"name": "Restaurant",
-				"description": null,
-				"guidance": null,
-				"required": null,
+				"description": "A place to eat.",
+				"guidance": "One per place. Say what it is like to eat there and who it suits. Give facts a visitor can act on, not praise.",
+				"required": [
+					"neighbourhood",
+					"price-range",
+					"cuisine"
+				],
 				"require_verified": null,
 				"fields": [
+					{
+						"name": "cuisine",
+						"description": "The main kind of food it serves.",
+						"kind": null,
+						"values": [
+							{
+								"name": "bakery",
+								"description": "Bread, pastry and light meals."
+							},
+							{
+								"name": "grill",
+								"description": "Food cooked over fire or coals."
+							},
+							{
+								"name": "noodles",
+								"description": "Noodle soups and stir-fried noodles."
+							},
+							{
+								"name": "seafood",
+								"description": "Mostly fish and shellfish."
+							},
+							{
+								"name": "vegetarian",
+								"description": "No meat or fish."
+							}
+						]
+					},
 					{
 						"name": "neighbourhood",
 						"description": "The part of Tarn Hollow it is in.",
@@ -104,12 +229,31 @@
 								"description": "The old paper mills where the river leaves the lake."
 							}
 						]
+					},
+					{
+						"name": "price-range",
+						"description": "What a main dish costs.",
+						"kind": null,
+						"values": [
+							{
+								"name": "budget",
+								"description": "Under 15 for a main dish."
+							},
+							{
+								"name": "moderate",
+								"description": "15 to 30 for a main dish."
+							},
+							{
+								"name": "expensive",
+								"description": "Over 30 for a main dish."
+							}
+						]
 					}
 				],
-				"origin": "project",
-				"plugin": null,
+				"origin": "both",
+				"plugin": "city-guides",
 				"scaffold": {
-					"file": "{slug}.md",
+					"file": "restaurants/{slug}.md",
 					"options": [
 						{
 							"name": "title",
@@ -124,18 +268,122 @@
 							"required": true,
 							"kind": null,
 							"values": null
+						},
+						{
+							"name": "neighbourhood",
+							"description": "The part of Tarn Hollow it is in.",
+							"required": true,
+							"kind": null,
+							"values": [
+								{
+									"name": "lakeside",
+									"description": "The promenade, the ferry steps and the boathouses."
+								},
+								{
+									"name": "market-hill",
+									"description": "The square at the top of the town and the lanes below it."
+								},
+								{
+									"name": "mill-end",
+									"description": "The old paper mills where the river leaves the lake."
+								}
+							]
+						},
+						{
+							"name": "price-range",
+							"description": "What a main dish costs.",
+							"required": true,
+							"kind": null,
+							"values": [
+								{
+									"name": "budget",
+									"description": "Under 15 for a main dish."
+								},
+								{
+									"name": "moderate",
+									"description": "15 to 30 for a main dish."
+								},
+								{
+									"name": "expensive",
+									"description": "Over 30 for a main dish."
+								}
+							]
+						},
+						{
+							"name": "cuisine",
+							"description": "The main kind of food it serves.",
+							"required": true,
+							"kind": null,
+							"values": [
+								{
+									"name": "bakery",
+									"description": "Bread, pastry and light meals."
+								},
+								{
+									"name": "grill",
+									"description": "Food cooked over fire or coals."
+								},
+								{
+									"name": "noodles",
+									"description": "Noodle soups and stir-fried noodles."
+								},
+								{
+									"name": "seafood",
+									"description": "Mostly fish and shellfish."
+								},
+								{
+									"name": "vegetarian",
+									"description": "No meat or fish."
+								}
+							]
 						}
 					]
 				},
 				"scaffold_error": null,
 				"pending": [],
-				"shape": null
+				"shape": {
+					"lead": "optional",
+					"extra_sections": "allow",
+					"order": [
+						"description",
+						"menu"
+					],
+					"sections": [
+						{
+							"id": "description",
+							"heading": "Description",
+							"aliases": [],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": 25,
+							"role": null
+						},
+						{
+							"id": "menu",
+							"heading": "Menu",
+							"aliases": [],
+							"required": false,
+							"allow_empty": false,
+							"contains": [
+								"list"
+							],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						}
+					],
+					"notes": []
+				}
 			},
 			{
 				"name": "Sightseeing",
-				"description": null,
-				"guidance": null,
-				"required": null,
+				"description": "A place to see or a thing to do.",
+				"guidance": "One per place. Say what a visitor sees and how long it takes. Put tickets, clothing and access under Prepare for your trip.",
+				"required": [
+					"neighbourhood"
+				],
 				"require_verified": null,
 				"fields": [
 					{
@@ -158,10 +406,10 @@
 						]
 					}
 				],
-				"origin": "project",
-				"plugin": null,
+				"origin": "both",
+				"plugin": "city-guides",
 				"scaffold": {
-					"file": "{slug}.md",
+					"file": "sights/{slug}.md",
 					"options": [
 						{
 							"name": "title",
@@ -176,15 +424,92 @@
 							"required": true,
 							"kind": null,
 							"values": null
+						},
+						{
+							"name": "neighbourhood",
+							"description": "The part of Tarn Hollow it is in.",
+							"required": true,
+							"kind": null,
+							"values": [
+								{
+									"name": "lakeside",
+									"description": "The promenade, the ferry steps and the boathouses."
+								},
+								{
+									"name": "market-hill",
+									"description": "The square at the top of the town and the lanes below it."
+								},
+								{
+									"name": "mill-end",
+									"description": "The old paper mills where the river leaves the lake."
+								}
+							]
 						}
 					]
 				},
 				"scaffold_error": null,
 				"pending": [],
-				"shape": null
+				"shape": {
+					"lead": "optional",
+					"extra_sections": "allow",
+					"order": [
+						"description",
+						"prepare"
+					],
+					"sections": [
+						{
+							"id": "description",
+							"heading": "Description",
+							"aliases": [],
+							"required": true,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": 25,
+							"role": null
+						},
+						{
+							"id": "prepare",
+							"heading": "Prepare for your trip",
+							"aliases": [],
+							"required": false,
+							"allow_empty": false,
+							"contains": [],
+							"min_links": 0,
+							"min_words": null,
+							"role": null
+						}
+					],
+					"notes": []
+				}
 			}
 		],
-		"tags": [],
+		"tags": [
+			{
+				"name": "kid-friendly",
+				"description": "Suits a visit with children.",
+				"origin": "plugin",
+				"plugin": "city-guides"
+			},
+			{
+				"name": "outdoor",
+				"description": "Mostly outside, so the weather matters.",
+				"origin": "plugin",
+				"plugin": "city-guides"
+			},
+			{
+				"name": "step-free",
+				"description": "Can be reached and used without steps.",
+				"origin": "plugin",
+				"plugin": "city-guides"
+			},
+			{
+				"name": "takeaway",
+				"description": "Food can be taken away.",
+				"origin": "plugin",
+				"plugin": "city-guides"
+			}
+		],
 		"markdown_rules": [
 			{
 				"code": "markdown/no-invisible-characters",
@@ -1438,12 +1763,6 @@
 				"tier": "project",
 				"state": "committed",
 				"reason": null
-			},
-			{
-				"path": "<project>/node_modules/@okfit/city-guides/package.json",
-				"tier": "plugin",
-				"state": "rejected",
-				"reason": "[plugins.city-guides] package \"@okfit/city-guides\": the package is not installed: add it to the project with the project's package manager"
 			}
 		]
 	},

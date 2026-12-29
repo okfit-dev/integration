@@ -13,7 +13,7 @@
 		"distribution": "<version>",
 		"okf_version": "0.3",
 		"root": "<project>/tarn-hollow",
-		"profile": null,
+		"profile": "city-guides/city-guide",
 		"bundles": [
 			{
 				"name": "tarn-hollow",
@@ -23,7 +23,7 @@
 				"declared_in": "project",
 				"concepts": 6,
 				"okf_version": "0.3",
-				"profile": null,
+				"profile": "city-guides/city-guide",
 				"secrets": {
 					"checked": false,
 					"reason": "the Betterleaks SDK is not installed",
@@ -40,22 +40,14 @@
 		"exit_code": 1,
 		"summary": {
 			"conformance_errors": 0,
-			"lint_errors": 2,
-			"lint_warnings": 0,
+			"lint_errors": 1,
+			"lint_warnings": 1,
 			"lint_info": 0,
 			"profile_errors": 0,
 			"migration_findings": 0,
 			"concepts": 6
 		},
 		"diagnostics": [
-			{
-				"source": "core.lint",
-				"file": "<project>/okfit.toml",
-				"code": "plugin-unloadable",
-				"severity": "error",
-				"message": "[plugins.city-guides] package \"@okfit/city-guides\": the package is not installed: add it to the project with the project's package manager",
-				"bundle": "tarn-hollow"
-			},
 			{
 				"source": "core.lint",
 				"file": "restaurants/the-late-ember.md",
@@ -67,6 +59,20 @@
 					"length": 8,
 					"line": 8,
 					"character": 15
+				},
+				"bundle": "tarn-hollow"
+			},
+			{
+				"source": "core.lint",
+				"file": "restaurants/the-late-ember.md",
+				"code": "shape-section-content",
+				"severity": "warning",
+				"message": "Section \"Description\" is empty",
+				"range": {
+					"offset": 326,
+					"length": 14,
+					"line": 18,
+					"character": 0
 				},
 				"bundle": "tarn-hollow"
 			}
