@@ -1,0 +1,7 @@
+{
+	"name": "city-visitor",
+	"private": true,
+	"devDependencies": {
+		"@okfit/city-guides": "0.1.0"
+	}
+}

@@ -1,0 +1,34 @@
+# The guides are written with this plugin. okfit runs a plugin of a mounted bundle only when this project declares it too.
+[plugins.city-guides]
+package = "@okfit/city-guides"
+
+[bundle]
+path = "trip"
+profile = "none"
+non_concepts = ["README.md"]
+
+[bundles.port-ellery]
+path = "node_modules/@okfit/city-guides/guides/port-ellery"
+access = "read"
+
+[bundles.calder-falls]
+path = "node_modules/@okfit/city-guides/guides/calder-falls"
+access = "read"
+
+# What `port-ellery:` and `calder-falls:` mean in a link: the guides, in this repository's own node_modules.
+[references.port-ellery]
+repo = "okfit-dev/integration"
+path = "node_modules/@okfit/city-guides/guides/port-ellery"
+
+[references.calder-falls]
+repo = "okfit-dev/integration"
+path = "node_modules/@okfit/city-guides/guides/calder-falls"
+
+[actors]
+agent = "okfit/claude-code"
+
+[types.Day]
+description = "One day of the trip: where we are and what we plan to do."
+
+[types.Booking]
+description = "Something reserved, and what it depends on."
