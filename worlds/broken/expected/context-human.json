@@ -28,6 +28,7 @@
 		"  references  present  read-write  own; secrets: not checked (the Betterleaks SDK is not installed); own Betterleaks config: none; text given as written: concepts, index, vocabulary, messages",
 		"check style-avoid: disabled-by-config",
 		"check style-sentence-length: disabled-by-config",
+		"check style-paragraph-length: disabled-by-config",
 		"check secrets: unavailable (the Betterleaks SDK is not installed)",
 		"checks: 42 implemented",
 		"",

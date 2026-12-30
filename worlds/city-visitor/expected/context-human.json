@@ -30,6 +30,7 @@
 		"check status-missing: disabled-by-config",
 		"check style-avoid: disabled-by-config",
 		"check style-sentence-length: disabled-by-config",
+		"check style-paragraph-length: disabled-by-config",
 		"check hard-wrapped-paragraph: disabled-by-config",
 		"check cited-concept-missing: disabled-by-config",
 		"check secrets: unavailable (the Betterleaks SDK is not installed)",

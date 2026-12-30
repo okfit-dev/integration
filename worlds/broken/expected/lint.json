@@ -1634,7 +1634,7 @@
 				"file": "a.md",
 				"code": "style-sentence-length",
 				"severity": "info",
-				"message": "Sentence has 50 words; the limit is 40",
+				"message": "Sentence has 50 words; the limit is 40 (okfit/sentence-length)",
 				"range": {
 					"offset": 80,
 					"length": 224,
@@ -1648,7 +1648,7 @@
 				"file": "a.md",
 				"code": "style-avoid",
 				"severity": "warning",
-				"message": "\"in order to\": write \"to\"",
+				"message": "\"in order to\": write \"to\" (okfit/to)",
 				"range": {
 					"offset": 312,
 					"length": 11,
