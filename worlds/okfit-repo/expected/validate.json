@@ -37,8 +37,8 @@
 		"summary": {
 			"conformance_errors": 0,
 			"lint_errors": 0,
-			"lint_warnings": 9,
-			"lint_info": 8,
+			"lint_warnings": 40,
+			"lint_info": 247,
 			"profile_errors": 0,
 			"migration_findings": 0,
 			"concepts": 151
@@ -130,6 +130,748 @@
 			},
 			{
 				"source": "core.lint",
+				"file": "decisions/bundle-access.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 4035,
+					"length": 9,
+					"line": 78,
+					"character": 77
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundle-access.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 9 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 7841,
+					"length": 59,
+					"line": 119,
+					"character": 1026
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundle-access.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 10950,
+					"length": 7,
+					"line": 131,
+					"character": 250
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundle-access.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 13421,
+					"length": 7,
+					"line": 145,
+					"character": 209
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundle-access.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 14051,
+					"length": 7,
+					"line": 155,
+					"character": 164
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 13 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 16827,
+					"length": 627,
+					"line": 279,
+					"character": 70
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 17034,
+					"length": 7,
+					"line": 282,
+					"character": 15
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 18459,
+					"length": 7,
+					"line": 301,
+					"character": 23
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 18942,
+					"length": 7,
+					"line": 308,
+					"character": 32
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 20768,
+					"length": 7,
+					"line": 323,
+					"character": 723
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 18 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 20911,
+					"length": 1069,
+					"line": 323,
+					"character": 866
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 21681,
+					"length": 7,
+					"line": 323,
+					"character": 1636
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 22098,
+					"length": 7,
+					"line": 325,
+					"character": 116
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 9 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 23903,
+					"length": 88,
+					"line": 335,
+					"character": 937
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 23948,
+					"length": 7,
+					"line": 335,
+					"character": 982
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 24319,
+					"length": 7,
+					"line": 337,
+					"character": 326
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 24862,
+					"length": 7,
+					"line": 339,
+					"character": 470
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 29587,
+					"length": 7,
+					"line": 405,
+					"character": 66
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 30611,
+					"length": 7,
+					"line": 418,
+					"character": 82
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 30790,
+					"length": 7,
+					"line": 420,
+					"character": 87
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 31677,
+					"length": 7,
+					"line": 432,
+					"character": 27
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 18 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 32300,
+					"length": 1102,
+					"line": 439,
+					"character": 45
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 34144,
+					"length": 7,
+					"line": 462,
+					"character": 17
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 11 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 34598,
+					"length": 474,
+					"line": 467,
+					"character": 17
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 34628,
+					"length": 7,
+					"line": 467,
+					"character": 47
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 34831,
+					"length": 7,
+					"line": 469,
+					"character": 74
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 35665,
+					"length": 7,
+					"line": 480,
+					"character": 51
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 36381,
+					"length": 7,
+					"line": 490,
+					"character": 10
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 9 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 37490,
+					"length": 166,
+					"line": 506,
+					"character": 0
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 38173,
+					"length": 7,
+					"line": 514,
+					"character": 115
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 45959,
+					"length": 7,
+					"line": 590,
+					"character": 14
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-settle-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 46888,
+					"length": 7,
+					"line": 601,
+					"character": 8
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-submit-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 10319,
+					"length": 7,
+					"line": 166,
+					"character": 40
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/bundles-submit-flow.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 16983,
+					"length": 7,
+					"line": 249,
+					"character": 14
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/cited-code-changed-signal.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 3269,
+					"length": 7,
+					"line": 60,
+					"character": 96
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/cli-exit-codes.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 11 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 2938,
+					"length": 683,
+					"line": 59,
+					"character": 11
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/comparable-version.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 5476,
+					"length": 7,
+					"line": 118,
+					"character": 53
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/config-authority.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 5253,
+					"length": 7,
+					"line": 75,
+					"character": 25
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/config-discovery.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 7482,
+					"length": 7,
+					"line": 148,
+					"character": 37
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/engine-check-contract.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 14286,
+					"length": 7,
+					"line": 208,
+					"character": 46
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/engine-check-contract.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 18950,
+					"length": 7,
+					"line": 252,
+					"character": 46
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/engine-check-contract.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 19046,
+					"length": 7,
+					"line": 253,
+					"character": 64
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/engine-check-contract.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 29563,
+					"length": 8,
+					"line": 384,
+					"character": 58
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/engine-front-end-split.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 3835,
+					"length": 7,
+					"line": 87,
+					"character": 71
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/engine-front-end-split.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 4821,
+					"length": 7,
+					"line": 107,
+					"character": 6
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/fixes-on-diagnostics.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 1344,
+					"length": 8,
+					"line": 35,
+					"character": 10
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/fixes-on-diagnostics.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 2534,
+					"length": 7,
+					"line": 49,
+					"character": 38
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/fixes-on-diagnostics.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 2582,
+					"length": 8,
+					"line": 51,
+					"character": 7
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/fixes-on-diagnostics.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 4840,
+					"length": 7,
+					"line": 70,
+					"character": 129
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/fixes-on-diagnostics.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 6751,
+					"length": 7,
+					"line": 88,
+					"character": 19
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/frontmatter-edits.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 2732,
+					"length": 7,
+					"line": 59,
+					"character": 46
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/generated-at-source.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 15 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 3598,
+					"length": 701,
+					"line": 72,
+					"character": 71
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/lsp-keeps-last-good-config.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 13 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 5920,
+					"length": 643,
+					"line": 76,
+					"character": 1095
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
 				"file": "decisions/lsp-one-bundle-per-document.md",
 				"code": "verified-before-change",
 				"severity": "warning",
@@ -153,6 +895,90 @@
 					"length": 90,
 					"line": 38,
 					"character": 0
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/lsp-one-bundle-per-document.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 2704,
+					"length": 8,
+					"line": 55,
+					"character": 200
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/lsp-one-bundle-per-document.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 7098,
+					"length": 7,
+					"line": 123,
+					"character": 26
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/lsp-reference-transport.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 5573,
+					"length": 7,
+					"line": 110,
+					"character": 31
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/mcp-effect-native-legacy-era.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 1604,
+					"length": 7,
+					"line": 45,
+					"character": 35
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/mcp-effect-native-legacy-era.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 2767,
+					"length": 7,
+					"line": 67,
+					"character": 63
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/mcp-effect-native-legacy-era.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"e.g.\": write \"for example\" (okfit/for-example)",
+				"range": {
+					"offset": 3209,
+					"length": 4,
+					"line": 74,
+					"character": 4
 				},
 				"bundle": "okf"
 			},
@@ -186,6 +1012,202 @@
 			},
 			{
 				"source": "core.lint",
+				"file": "decisions/mcp-writes-only-safe-fixes.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 4285,
+					"length": 7,
+					"line": 72,
+					"character": 519
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/migration-is-a-report.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 3611,
+					"length": 7,
+					"line": 70,
+					"character": 56
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/migration-is-a-report.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 4491,
+					"length": 7,
+					"line": 83,
+					"character": 50
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/migration-is-a-report.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 10 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 7410,
+					"length": 374,
+					"line": 100,
+					"character": 1782
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/migration-is-a-report.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 9 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 9242,
+					"length": 453,
+					"line": 125,
+					"character": 16
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/non-concept-markdown-is-skipped.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 1599,
+					"length": 8,
+					"line": 51,
+					"character": 7
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/non-concept-markdown-is-skipped.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 10 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 4055,
+					"length": 147,
+					"line": 89,
+					"character": 62
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/non-concept-markdown-is-skipped.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 4299,
+					"length": 8,
+					"line": 93,
+					"character": 19
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/okfit-keys-carry-x-okfit-prefix.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 9 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 4202,
+					"length": 257,
+					"line": 81,
+					"character": 74
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/per-bundle-project-root.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 10 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 7190,
+					"length": 255,
+					"line": 114,
+					"character": 52
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/plugin-shared-bins.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 2148,
+					"length": 7,
+					"line": 54,
+					"character": 51
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/posttooluse-hook-scope.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 5172,
+					"length": 8,
+					"line": 108,
+					"character": 8
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/private-bundles.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 4130,
+					"length": 7,
+					"line": 65,
+					"character": 25
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/profile-code-grants.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 4777,
+					"length": 8,
+					"line": 75,
+					"character": 16
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
 				"file": "decisions/profile-code-trust.md",
 				"code": "shape-section-missing",
 				"severity": "warning",
@@ -195,6 +1217,34 @@
 					"length": 80,
 					"line": 37,
 					"character": 0
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/profile-code-trust.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 2882,
+					"length": 7,
+					"line": 60,
+					"character": 77
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/profile-code-trust.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 13424,
+					"length": 8,
+					"line": 172,
+					"character": 15
 				},
 				"bundle": "okf"
 			},
@@ -228,6 +1278,300 @@
 			},
 			{
 				"source": "core.lint",
+				"file": "decisions/profile-shapes.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 1902,
+					"length": 7,
+					"line": 46,
+					"character": 106
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/profile-shapes.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 4015,
+					"length": 7,
+					"line": 76,
+					"character": 39
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/profile-shapes.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 4977,
+					"length": 7,
+					"line": 89,
+					"character": 18
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/profiles-body-sha256-detects-real-drift.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 4583,
+					"length": 7,
+					"line": 92,
+					"character": 3
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/profiles-body-sha256-detects-real-drift.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 6592,
+					"length": 7,
+					"line": 125,
+					"character": 62
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/profiles-human-actor-resolution.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 2145,
+					"length": 7,
+					"line": 60,
+					"character": 36
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/profiles-vocabulary-round-three.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 2300,
+					"length": 7,
+					"line": 54,
+					"character": 63
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/profiles-vocabulary-round-two.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 2076,
+					"length": 7,
+					"line": 52,
+					"character": 35
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/repository-scope.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 1724,
+					"length": 8,
+					"line": 48,
+					"character": 14
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/repository-scope.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 2479,
+					"length": 7,
+					"line": 57,
+					"character": 22
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/repository-scope.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 3391,
+					"length": 7,
+					"line": 65,
+					"character": 235
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/repository-scope.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 6543,
+					"length": 7,
+					"line": 94,
+					"character": 375
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/repository-scope.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 6816,
+					"length": 7,
+					"line": 97,
+					"character": 91
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/secrets-through-betterleaks.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 3566,
+					"length": 7,
+					"line": 61,
+					"character": 108
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/secrets-through-betterleaks.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 3707,
+					"length": 9,
+					"line": 62,
+					"character": 124
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/suppressions.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 1718,
+					"length": 8,
+					"line": 39,
+					"character": 21
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/suppressions.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 5005,
+					"length": 7,
+					"line": 86,
+					"character": 35
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/sync-log-days.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 1095,
+					"length": 7,
+					"line": 34,
+					"character": 24
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/sync-staged-stamps.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 3227,
+					"length": 7,
+					"line": 71,
+					"character": 65
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/sync-staged-stamps.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 9 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 3286,
+					"length": 216,
+					"line": 72,
+					"character": 51
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "decisions/tool-kit-ranges.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 3608,
+					"length": 7,
+					"line": 78,
+					"character": 39
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
 				"file": "decisions/topical-concept-names.md",
 				"code": "shape-section-missing",
 				"severity": "warning",
@@ -242,6 +1586,944 @@
 			},
 			{
 				"source": "core.lint",
+				"file": "decisions/verification-binds-content.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 4134,
+					"length": 7,
+					"line": 89,
+					"character": 65
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"and/or\": write \"or\" (okfit/or)",
+				"range": {
+					"offset": 3468,
+					"length": 6,
+					"line": 117,
+					"character": 41
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 20 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 26170,
+					"length": 1630,
+					"line": 260,
+					"character": 1372
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 11 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 29936,
+					"length": 398,
+					"line": 264,
+					"character": 1156
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 30904,
+					"length": 7,
+					"line": 273,
+					"character": 91
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 9 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 32089,
+					"length": 171,
+					"line": 273,
+					"character": 1276
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 32638,
+					"length": 7,
+					"line": 275,
+					"character": 376
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 13 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 33229,
+					"length": 831,
+					"line": 275,
+					"character": 967
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 24 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 35108,
+					"length": 2162,
+					"line": 279,
+					"character": 1031
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 22 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 38371,
+					"length": 1617,
+					"line": 281,
+					"character": 1099
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 43153,
+					"length": 7,
+					"line": 294,
+					"character": 773
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 12 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 44725,
+					"length": 439,
+					"line": 304,
+					"character": 1119
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 47278,
+					"length": 8,
+					"line": 325,
+					"character": 114
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 49099,
+					"length": 8,
+					"line": 329,
+					"character": 1153
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 9 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 52114,
+					"length": 139,
+					"line": 342,
+					"character": 1090
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 16 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 54942,
+					"length": 977,
+					"line": 354,
+					"character": 1176
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 29 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 62851,
+					"length": 3115,
+					"line": 395,
+					"character": 1552
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 27 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 69174,
+					"length": 2596,
+					"line": 413,
+					"character": 1295
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 10 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 72666,
+					"length": 201,
+					"line": 415,
+					"character": 894
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 25 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 81754,
+					"length": 2381,
+					"line": 469,
+					"character": 1439
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 35 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 86744,
+					"length": 4023,
+					"line": 483,
+					"character": 1092
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 90714,
+					"length": 7,
+					"line": 483,
+					"character": 5062
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 30 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 94179,
+					"length": 3081,
+					"line": 513,
+					"character": 1117
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 20 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 98398,
+					"length": 1458,
+					"line": 515,
+					"character": 1136
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 100668,
+					"length": 7,
+					"line": 519,
+					"character": 795
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 11 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 109424,
+					"length": 306,
+					"line": 581,
+					"character": 1070
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 113986,
+					"length": 7,
+					"line": 613,
+					"character": 678
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 9 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 114063,
+					"length": 159,
+					"line": 613,
+					"character": 755
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 115334,
+					"length": 7,
+					"line": 615,
+					"character": 1110
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 13 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 115440,
+					"length": 647,
+					"line": 615,
+					"character": 1216
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 10 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 117844,
+					"length": 252,
+					"line": 619,
+					"character": 1314
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 118412,
+					"length": 7,
+					"line": 623,
+					"character": 123
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 10 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 124975,
+					"length": 259,
+					"line": 654,
+					"character": 1128
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 32 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 126384,
+					"length": 3193,
+					"line": 658,
+					"character": 1132
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 130362,
+					"length": 8,
+					"line": 667,
+					"character": 322
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 135171,
+					"length": 7,
+					"line": 708,
+					"character": 94
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 9 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 143695,
+					"length": 74,
+					"line": 762,
+					"character": 1128
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 12 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 144790,
+					"length": 307,
+					"line": 764,
+					"character": 1019
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 165843,
+					"length": 7,
+					"line": 882,
+					"character": 854
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 169202,
+					"length": 7,
+					"line": 895,
+					"character": 683
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 169453,
+					"length": 7,
+					"line": 895,
+					"character": 934
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 169921,
+					"length": 7,
+					"line": 895,
+					"character": 1402
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 12 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 173926,
+					"length": 536,
+					"line": 913,
+					"character": 876
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 14 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 182040,
+					"length": 618,
+					"line": 955,
+					"character": 1338
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/cli-commands.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 18 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 187761,
+					"length": 1906,
+					"line": 968,
+					"character": 1712
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/integrity-frontmatter.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 5495,
+					"length": 7,
+					"line": 111,
+					"character": 54
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-config-schema.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 12 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 4742,
+					"length": 506,
+					"line": 128,
+					"character": 67
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-config-schema.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 18532,
+					"length": 7,
+					"line": 260,
+					"character": 333
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-config-schema.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 22793,
+					"length": 7,
+					"line": 336,
+					"character": 114
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-config-schema.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 24529,
+					"length": 8,
+					"line": 366,
+					"character": 20
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-config-schema.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 26053,
+					"length": 8,
+					"line": 383,
+					"character": 30
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-config-schema.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 30296,
+					"length": 8,
+					"line": 435,
+					"character": 292
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-config-schema.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 42 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 34925,
+					"length": 6415,
+					"line": 446,
+					"character": 839
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-config-schema.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 36327,
+					"length": 7,
+					"line": 448,
+					"character": 367
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-config-schema.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 36429,
+					"length": 7,
+					"line": 448,
+					"character": 469
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-config-schema.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 39060,
+					"length": 8,
+					"line": 452,
+					"character": 130
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-config-schema.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 43887,
+					"length": 7,
+					"line": 483,
+					"character": 76
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-config-schema.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 44409,
+					"length": 7,
+					"line": 488,
+					"character": 375
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-config-schema.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 10 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 47960,
+					"length": 149,
+					"line": 516,
+					"character": 0
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-config-schema.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 26 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 51304,
+					"length": 3994,
+					"line": 553,
+					"character": 1
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-config-schema.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 56294,
+					"length": 7,
+					"line": 582,
+					"character": 109
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-config-schema.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 12 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 61637,
+					"length": 718,
+					"line": 656,
+					"character": 19
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-mcp.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 9 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 22949,
+					"length": 104,
+					"line": 104,
+					"character": 1577
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-mcp.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 23769,
+					"length": 7,
+					"line": 106,
+					"character": 714
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-mcp.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 9 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 24131,
+					"length": 83,
+					"line": 106,
+					"character": 1076
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-mcp.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 34697,
+					"length": 7,
+					"line": 189,
+					"character": 20
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/okfit-mcp.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 39957,
+					"length": 7,
+					"line": 278,
+					"character": 72
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
 				"file": "interfaces/plugin-hooks-contract.md",
 				"code": "verified-before-change",
 				"severity": "warning",
@@ -251,6 +2533,1462 @@
 					"length": 48,
 					"line": 55,
 					"character": 3
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 8081,
+					"length": 7,
+					"line": 148,
+					"character": 37
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"and/or\": write \"or\" (okfit/or)",
+				"range": {
+					"offset": 10349,
+					"length": 6,
+					"line": 177,
+					"character": 42
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 12668,
+					"length": 7,
+					"line": 205,
+					"character": 83
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 16 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 13749,
+					"length": 2098,
+					"line": 207,
+					"character": 1030
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 15168,
+					"length": 7,
+					"line": 218,
+					"character": 314
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 15 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 29052,
+					"length": 1312,
+					"line": 362,
+					"character": 64
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 31707,
+					"length": 7,
+					"line": 387,
+					"character": 555
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 36250,
+					"length": 7,
+					"line": 456,
+					"character": 72
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 10 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 38732,
+					"length": 229,
+					"line": 488,
+					"character": 10
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 41536,
+					"length": 7,
+					"line": 524,
+					"character": 69
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 10 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 41864,
+					"length": 241,
+					"line": 528,
+					"character": 24
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 10 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 43789,
+					"length": 184,
+					"line": 548,
+					"character": 63
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 10 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 46740,
+					"length": 645,
+					"line": 573,
+					"character": 173
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 53474,
+					"length": 7,
+					"line": 628,
+					"character": 313
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 11 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 57644,
+					"length": 456,
+					"line": 681,
+					"character": 34
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 58071,
+					"length": 7,
+					"line": 686,
+					"character": 51
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 62407,
+					"length": 7,
+					"line": 733,
+					"character": 57
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 14 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 65865,
+					"length": 1003,
+					"line": 777,
+					"character": 3
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 66286,
+					"length": 7,
+					"line": 779,
+					"character": 83
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/plugin-hooks-contract.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 70795,
+					"length": 7,
+					"line": 813,
+					"character": 193
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/telemetry.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 10 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 9439,
+					"length": 781,
+					"line": 134,
+					"character": 1140
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/telemetry.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 10 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 11434,
+					"length": 316,
+					"line": 138,
+					"character": 869
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "interfaces/telemetry.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 24528,
+					"length": 7,
+					"line": 190,
+					"character": 682
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "limitations/guard-unread-expansions.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 1353,
+					"length": 7,
+					"line": 32,
+					"character": 60
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "limitations/markdown-rule-patterns.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 855,
+					"length": 8,
+					"line": 22,
+					"character": 28
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "limitations/markdown-rule-patterns.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 912,
+					"length": 8,
+					"line": 26,
+					"character": 2
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "limitations/secrets-on-macos.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 1419,
+					"length": 7,
+					"line": 37,
+					"character": 144
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/ai-plugins.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 5705,
+					"length": 7,
+					"line": 99,
+					"character": 49
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/ai-plugins.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 17 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 9240,
+					"length": 2070,
+					"line": 147,
+					"character": 14
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/ai-plugins.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 14699,
+					"length": 8,
+					"line": 217,
+					"character": 66
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/cli.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 7829,
+					"length": 7,
+					"line": 119,
+					"character": 78
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/core.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 2750,
+					"length": 8,
+					"line": 53,
+					"character": 110
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/core.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 12 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 3956,
+					"length": 872,
+					"line": 63,
+					"character": 48
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/core.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 6395,
+					"length": 7,
+					"line": 100,
+					"character": 14
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/core.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 11 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 8461,
+					"length": 553,
+					"line": 118,
+					"character": 743
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/core.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 12014,
+					"length": 7,
+					"line": 168,
+					"character": 43
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/core.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 9 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 22021,
+					"length": 89,
+					"line": 304,
+					"character": 1
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/core.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 23581,
+					"length": 7,
+					"line": 322,
+					"character": 87
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/core.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 30892,
+					"length": 8,
+					"line": 395,
+					"character": 2
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/core.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 34146,
+					"length": 7,
+					"line": 430,
+					"character": 40
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 11 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 6710,
+					"length": 462,
+					"line": 103,
+					"character": 1284
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 9 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 12920,
+					"length": 61,
+					"line": 135,
+					"character": 1175
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 16 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 15650,
+					"length": 1216,
+					"line": 139,
+					"character": 1276
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 11 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 18831,
+					"length": 220,
+					"line": 145,
+					"character": 1214
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 9 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 20911,
+					"length": 123,
+					"line": 152,
+					"character": 1235
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 11 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 22609,
+					"length": 586,
+					"line": 165,
+					"character": 1011
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 27 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 24168,
+					"length": 3039,
+					"line": 167,
+					"character": 971
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 49 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 29978,
+					"length": 6059,
+					"line": 173,
+					"character": 1168
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 9 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 37238,
+					"length": 102,
+					"line": 177,
+					"character": 1174
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 21 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 40897,
+					"length": 1737,
+					"line": 204,
+					"character": 944
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 42240,
+					"length": 7,
+					"line": 204,
+					"character": 2287
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 42593,
+					"length": 7,
+					"line": 204,
+					"character": 2640
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 11 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 45643,
+					"length": 241,
+					"line": 212,
+					"character": 1500
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 24 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 53321,
+					"length": 2227,
+					"line": 238,
+					"character": 1303
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 21 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 56730,
+					"length": 2440,
+					"line": 240,
+					"character": 1180
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 18 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 60520,
+					"length": 1213,
+					"line": 242,
+					"character": 1348
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 10 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 65392,
+					"length": 148,
+					"line": 269,
+					"character": 1595
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 34 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 70387,
+					"length": 4528,
+					"line": 308,
+					"character": 1375
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 10 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 77533,
+					"length": 322,
+					"line": 316,
+					"character": 1030
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 12 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 84887,
+					"length": 426,
+					"line": 347,
+					"character": 1033
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 10 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 92236,
+					"length": 253,
+					"line": 431,
+					"character": 1099
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 9 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 96244,
+					"length": 163,
+					"line": 465,
+					"character": 1167
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 18 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 98982,
+					"length": 1599,
+					"line": 473,
+					"character": 1207
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 16 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 105063,
+					"length": 841,
+					"line": 510,
+					"character": 1501
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 13 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 109133,
+					"length": 648,
+					"line": 523,
+					"character": 1257
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 113439,
+					"length": 8,
+					"line": 538,
+					"character": 115
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 123060,
+					"length": 8,
+					"line": 586,
+					"character": 1036
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 28 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 123221,
+					"length": 3027,
+					"line": 586,
+					"character": 1197
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/engine.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 126201,
+					"length": 7,
+					"line": 586,
+					"character": 4177
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/lsp.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 1116,
+					"length": 7,
+					"line": 31,
+					"character": 135
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/lsp.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 16 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 5262,
+					"length": 1052,
+					"line": 93,
+					"character": 8
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/lsp.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 14 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 9974,
+					"length": 1364,
+					"line": 128,
+					"character": 67
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/lsp.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 12 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 13301,
+					"length": 672,
+					"line": 160,
+					"character": 82
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/lsp.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 18 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 15183,
+					"length": 3754,
+					"line": 179,
+					"character": 30
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/lsp.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 19911,
+					"length": 7,
+					"line": 217,
+					"character": 972
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/lsp.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 9 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 27013,
+					"length": 120,
+					"line": 324,
+					"character": 54
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/lsp.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 27394,
+					"length": 7,
+					"line": 330,
+					"character": 15
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/lsp.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 11 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 28345,
+					"length": 472,
+					"line": 340,
+					"character": 148
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/lsp.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 30015,
+					"length": 7,
+					"line": 361,
+					"character": 60
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/lsp.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 30308,
+					"length": 7,
+					"line": 365,
+					"character": 4
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/lsp.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 11 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 30716,
+					"length": 447,
+					"line": 369,
+					"character": 60
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/lsp.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 10 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 33146,
+					"length": 151,
+					"line": 380,
+					"character": 771
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/lsp.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 33189,
+					"length": 7,
+					"line": 380,
+					"character": 814
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/lsp.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 33741,
+					"length": 7,
+					"line": 382,
+					"character": 442
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/lsp.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 41951,
+					"length": 7,
+					"line": 486,
+					"character": 22
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/lsp.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 42385,
+					"length": 7,
+					"line": 492,
+					"character": 7
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/mcp.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 2016,
+					"length": 7,
+					"line": 48,
+					"character": 42
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/mcp.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 2369,
+					"length": 7,
+					"line": 53,
+					"character": 25
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/mcp.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 16 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 3251,
+					"length": 1608,
+					"line": 62,
+					"character": 54
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/profiles.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 8122,
+					"length": 7,
+					"line": 129,
+					"character": 57
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/profiles.md",
+				"code": "style-paragraph-length",
+				"severity": "info",
+				"message": "Paragraph has 17 sentences; the limit is 8 (okfit/paragraph-length)",
+				"range": {
+					"offset": 10384,
+					"length": 1810,
+					"line": 162,
+					"character": 62
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/vscode-extension.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 2531,
+					"length": 7,
+					"line": 55,
+					"character": 17
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/vscode-extension.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 3568,
+					"length": 7,
+					"line": 70,
+					"character": 14
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/vscode-extension.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 4749,
+					"length": 9,
+					"line": 86,
+					"character": 80
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/vscode-extension.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 7544,
+					"length": 7,
+					"line": 121,
+					"character": 39
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/vscode-extension.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 8079,
+					"length": 7,
+					"line": 130,
+					"character": 17
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/vscode-extension.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 13273,
+					"length": 7,
+					"line": 213,
+					"character": 53
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/vscode-extension.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 17769,
+					"length": 7,
+					"line": 272,
+					"character": 42
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/vscode-extension.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 18759,
+					"length": 7,
+					"line": 282,
+					"character": 76
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/vscode-extension.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 22748,
+					"length": 7,
+					"line": 326,
+					"character": 25
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/vscode-extension.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 23659,
+					"length": 8,
+					"line": 340,
+					"character": 8
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/workspace.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 4076,
+					"length": 7,
+					"line": 95,
+					"character": 49
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "modules/workspace.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 7061,
+					"length": 8,
+					"line": 127,
+					"character": 75
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "project.md",
+				"code": "style-avoid",
+				"severity": "warning",
+				"message": "\"markdown\": write \"Markdown\" (okfit/markdown)",
+				"range": {
+					"offset": 529,
+					"length": 8,
+					"line": 22,
+					"character": 18
 				},
 				"bundle": "okf"
 			},
@@ -279,6 +4017,48 @@
 					"length": 20,
 					"line": 6,
 					"character": 13
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "roadmaps/lsp-server-and-vscode-extension.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 9680,
+					"length": 7,
+					"line": 184,
+					"character": 37
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "roadmaps/lsp-server-and-vscode-extension.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 10156,
+					"length": 7,
+					"line": 191,
+					"character": 23
+				},
+				"bundle": "okf"
+			},
+			{
+				"source": "core.lint",
+				"file": "roadmaps/lsp-server-and-vscode-extension.md",
+				"code": "style-avoid",
+				"severity": "info",
+				"message": "\", since\": write \"because\" for a reason; after a comma, \"since\" is not clear (okfit/since-for-because)",
+				"range": {
+					"offset": 16486,
+					"length": 7,
+					"line": 284,
+					"character": 46
 				},
 				"bundle": "okf"
 			}

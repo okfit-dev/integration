@@ -423,7 +423,7 @@
 		{
 			"name": "describe_vocabulary",
 			"title": "Describe okfit vocabulary",
-			"description": "Returns one bundle's resolved okfit configuration: roots, profile, plugins and which of them loaded, agent actor, every concept type (its origin, how a new concept is scaffolded, its pending keys, its body sections) and tag, codes, markdown rules, docs_presets, checks (severity and status, never when last run) and config_states. Call this first, before filtering or writing any concept.",
+			"description": "Returns one bundle's okfit configuration: roots, profile, plugins and which of them loaded, agent actor, every concept type (its origin, how a new concept is scaffolded, its pending keys, its body sections) and tag, its writing style, codes, markdown rules, docs_presets, checks (severity and status, never when last run) and config_states. Call this first, before filtering or writing any concept.",
 			"inputSchema": {
 				"type": "object",
 				"properties": {
@@ -1002,6 +1002,92 @@
 									],
 									"additionalProperties": true
 								}
+							},
+							"style": {
+								"type": "object",
+								"properties": {
+									"name": {
+										"type": "string"
+									},
+									"description": {
+										"anyOf": [
+											{
+												"type": "string"
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"limits": {
+										"type": "array",
+										"items": {
+											"type": "string"
+										}
+									},
+									"groups": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string"
+												},
+												"title": {
+													"type": "string"
+												},
+												"rules": {
+													"type": "integer",
+													"minimum": -9007199254740991,
+													"maximum": 9007199254740991
+												}
+											},
+											"required": [
+												"id",
+												"title",
+												"rules"
+											],
+											"additionalProperties": true
+										}
+									},
+									"rules": {
+										"type": "integer",
+										"minimum": -9007199254740991,
+										"maximum": 9007199254740991
+									},
+									"lookup": {
+										"type": "string"
+									},
+									"origin": {
+										"type": "string",
+										"enum": [
+											"plugin",
+											"project",
+											"both"
+										]
+									},
+									"plugin": {
+										"anyOf": [
+											{
+												"type": "string"
+											},
+											{
+												"type": "null"
+											}
+										]
+									}
+								},
+								"required": [
+									"name",
+									"description",
+									"limits",
+									"groups",
+									"rules",
+									"lookup",
+									"origin",
+									"plugin"
+								],
+								"additionalProperties": true
 							},
 							"markdown_rules": {
 								"type": "array",
@@ -1724,6 +1810,1546 @@
 			},
 			"annotations": {
 				"title": "Describe okfit vocabulary",
+				"readOnlyHint": true,
+				"destructiveHint": false,
+				"idempotentHint": true,
+				"openWorldHint": false
+			}
+		},
+		{
+			"name": "find_style_rules",
+			"title": "Find writing-style rules",
+			"description": "Looks up the writing-style rules of a bundle, while you write. With nothing: its style, the groups and their rules. With name: one rule, group or style (its id, or its bare name): guidance, what it checks, examples, related rules. With word: every rule that prefers, replaces or reports that word or phrase.",
+			"inputSchema": {
+				"type": "object",
+				"properties": {
+					"bundle": {
+						"type": "string",
+						"description": "A bundle name from list_bundles; default the project's own bundle, or the only present one"
+					},
+					"name": {
+						"type": "string",
+						"description": "A rule, a group or a style: its id, <plugin>/<name>, or its bare name"
+					},
+					"word": {
+						"type": "string",
+						"description": "A word or a whole phrase of at most 200 characters, in any letter case; not together with name"
+					}
+				},
+				"additionalProperties": false
+			},
+			"outputSchema": {
+				"type": "object",
+				"anyOf": [
+					{
+						"type": "object",
+						"properties": {
+							"ok": {
+								"type": "boolean",
+								"enum": [
+									true
+								],
+								"description": "true: the call succeeded."
+							},
+							"bundle": {
+								"type": "string"
+							},
+							"project_root": {
+								"type": "string"
+							},
+							"bundle_root": {
+								"type": "string"
+							},
+							"schema": {
+								"type": "number",
+								"enum": [
+									1
+								]
+							},
+							"selected": {
+								"anyOf": [
+									{
+										"type": "string"
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"style": {
+								"anyOf": [
+									{
+										"type": "object",
+										"properties": {
+											"name": {
+												"type": "string"
+											},
+											"description": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											}
+										},
+										"required": [
+											"name",
+											"description"
+										],
+										"additionalProperties": true
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"styles": {
+								"type": "array",
+								"items": {
+									"type": "string"
+								}
+							},
+							"note": {
+								"anyOf": [
+									{
+										"type": "string"
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"overview": {
+								"type": "object",
+								"properties": {
+									"groups": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string"
+												},
+												"title": {
+													"type": "string"
+												},
+												"description": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
+												},
+												"rules": {
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"id": {
+																"type": "string"
+															},
+															"title": {
+																"type": "string"
+															},
+															"in_style": {
+																"type": "boolean"
+															}
+														},
+														"required": [
+															"id",
+															"title",
+															"in_style"
+														],
+														"additionalProperties": true
+													}
+												}
+											},
+											"required": [
+												"id",
+												"title",
+												"description",
+												"rules"
+											],
+											"additionalProperties": true
+										}
+									},
+									"rules": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string"
+												},
+												"title": {
+													"type": "string"
+												}
+											},
+											"required": [
+												"id",
+												"title"
+											],
+											"additionalProperties": true
+										}
+									}
+								},
+								"required": [
+									"groups",
+									"rules"
+								],
+								"additionalProperties": true
+							},
+							"rule": {
+								"type": "object",
+								"properties": {
+									"id": {
+										"type": "string"
+									},
+									"title": {
+										"type": "string"
+									},
+									"guidance": {
+										"type": "string"
+									},
+									"why": {
+										"anyOf": [
+											{
+												"type": "string"
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"group": {
+										"anyOf": [
+											{
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string"
+													},
+													"title": {
+														"type": "string"
+													}
+												},
+												"required": [
+													"id",
+													"title"
+												],
+												"additionalProperties": true
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"level": {
+										"anyOf": [
+											{
+												"type": "string",
+												"enum": [
+													"info",
+													"warn"
+												],
+												"title": "Level",
+												"description": "The severity of the rule's findings. Absent: `info` for a check of a length, `warn` for every other rule. `[lint]` and an override can still change it."
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"check": {
+										"anyOf": [
+											{
+												"type": "object",
+												"properties": {
+													"kind": {
+														"type": "string",
+														"enum": [
+															"sentence-length"
+														]
+													},
+													"max_words": {
+														"type": "integer",
+														"minimum": -9007199254740991,
+														"maximum": 9007199254740991
+													}
+												},
+												"required": [
+													"kind",
+													"max_words"
+												],
+												"additionalProperties": true
+											},
+											{
+												"type": "object",
+												"properties": {
+													"kind": {
+														"type": "string",
+														"enum": [
+															"paragraph-length"
+														]
+													},
+													"max_sentences": {
+														"type": "integer",
+														"minimum": -9007199254740991,
+														"maximum": 9007199254740991
+													}
+												},
+												"required": [
+													"kind",
+													"max_sentences"
+												],
+												"additionalProperties": true
+											},
+											{
+												"type": "object",
+												"properties": {
+													"kind": {
+														"type": "string",
+														"enum": [
+															"word"
+														]
+													},
+													"word": {
+														"type": "string"
+													},
+													"part": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"meaning": {
+														"anyOf": [
+															{
+																"type": "string"
+															},
+															{
+																"type": "null"
+															}
+														]
+													},
+													"exact_case": {
+														"type": "boolean"
+													},
+													"replaces": {
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"text": {
+																	"type": "string"
+																},
+																"mode": {
+																	"type": "string",
+																	"enum": [
+																		"report",
+																		"advise"
+																	]
+																}
+															},
+															"required": [
+																"text",
+																"mode"
+															],
+															"additionalProperties": true
+														}
+													},
+													"except": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													},
+													"patterns": {
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"pattern": {
+																	"type": "string"
+																},
+																"say": {
+																	"type": "string"
+																}
+															},
+															"required": [
+																"pattern",
+																"say"
+															],
+															"additionalProperties": true
+														}
+													}
+												},
+												"required": [
+													"kind",
+													"word",
+													"part",
+													"meaning",
+													"exact_case",
+													"replaces",
+													"except",
+													"patterns"
+												],
+												"additionalProperties": true
+											},
+											{
+												"type": "object",
+												"properties": {
+													"kind": {
+														"type": "string",
+														"enum": [
+															"pattern"
+														]
+													},
+													"except": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													},
+													"patterns": {
+														"type": "array",
+														"items": {
+															"type": "object",
+															"properties": {
+																"pattern": {
+																	"type": "string"
+																},
+																"say": {
+																	"type": "string"
+																}
+															},
+															"required": [
+																"pattern",
+																"say"
+															],
+															"additionalProperties": true
+														}
+													}
+												},
+												"required": [
+													"kind",
+													"except",
+													"patterns"
+												],
+												"additionalProperties": true
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"examples": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"properties": {
+												"bad": {
+													"type": "string"
+												},
+												"good": {
+													"type": "string"
+												},
+												"note": {
+													"anyOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "null"
+														}
+													]
+												}
+											},
+											"required": [
+												"bad",
+												"good",
+												"note"
+											],
+											"additionalProperties": true
+										}
+									},
+									"related": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string"
+												},
+												"title": {
+													"type": "string"
+												}
+											},
+											"required": [
+												"id",
+												"title"
+											],
+											"additionalProperties": true
+										}
+									},
+									"contrasts": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string"
+												},
+												"title": {
+													"type": "string"
+												}
+											},
+											"required": [
+												"id",
+												"title"
+											],
+											"additionalProperties": true
+										}
+									},
+									"styles": {
+										"type": "array",
+										"items": {
+											"type": "string"
+										}
+									},
+									"in_style": {
+										"type": "boolean"
+									}
+								},
+								"required": [
+									"id",
+									"title",
+									"guidance",
+									"why",
+									"group",
+									"level",
+									"check",
+									"examples",
+									"related",
+									"contrasts",
+									"styles",
+									"in_style"
+								],
+								"additionalProperties": true
+							},
+							"group": {
+								"type": "object",
+								"properties": {
+									"id": {
+										"type": "string"
+									},
+									"title": {
+										"type": "string"
+									},
+									"description": {
+										"anyOf": [
+											{
+												"type": "string"
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"rules": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string"
+												},
+												"title": {
+													"type": "string"
+												},
+												"in_style": {
+													"type": "boolean"
+												}
+											},
+											"required": [
+												"id",
+												"title",
+												"in_style"
+											],
+											"additionalProperties": true
+										}
+									}
+								},
+								"required": [
+									"id",
+									"title",
+									"description",
+									"rules"
+								],
+								"additionalProperties": true
+							},
+							"named_style": {
+								"type": "object",
+								"properties": {
+									"name": {
+										"type": "string"
+									},
+									"description": {
+										"anyOf": [
+											{
+												"type": "string"
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"selected": {
+										"type": "boolean"
+									},
+									"usable": {
+										"type": "boolean"
+									}
+								},
+								"required": [
+									"name",
+									"description",
+									"selected",
+									"usable"
+								],
+								"additionalProperties": true
+							},
+							"word": {
+								"type": "object",
+								"properties": {
+									"text": {
+										"type": "string"
+									},
+									"hits": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"properties": {
+												"text": {
+													"type": "string"
+												},
+												"use": {
+													"type": "string",
+													"enum": [
+														"preferred",
+														"replaced",
+														"found",
+														"mentioned"
+													]
+												},
+												"mode": {
+													"anyOf": [
+														{
+															"type": "string",
+															"enum": [
+																"report",
+																"advise"
+															]
+														},
+														{
+															"type": "null"
+														}
+													]
+												},
+												"findings": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												"rule": {
+													"type": "object",
+													"properties": {
+														"id": {
+															"type": "string"
+														},
+														"title": {
+															"type": "string"
+														},
+														"guidance": {
+															"type": "string"
+														},
+														"why": {
+															"anyOf": [
+																{
+																	"type": "string"
+																},
+																{
+																	"type": "null"
+																}
+															]
+														},
+														"group": {
+															"anyOf": [
+																{
+																	"type": "object",
+																	"properties": {
+																		"id": {
+																			"type": "string"
+																		},
+																		"title": {
+																			"type": "string"
+																		}
+																	},
+																	"required": [
+																		"id",
+																		"title"
+																	],
+																	"additionalProperties": true
+																},
+																{
+																	"type": "null"
+																}
+															]
+														},
+														"level": {
+															"anyOf": [
+																{
+																	"type": "string",
+																	"enum": [
+																		"info",
+																		"warn"
+																	],
+																	"title": "Level",
+																	"description": "The severity of the rule's findings. Absent: `info` for a check of a length, `warn` for every other rule. `[lint]` and an override can still change it."
+																},
+																{
+																	"type": "null"
+																}
+															]
+														},
+														"check": {
+															"anyOf": [
+																{
+																	"type": "object",
+																	"properties": {
+																		"kind": {
+																			"type": "string",
+																			"enum": [
+																				"sentence-length"
+																			]
+																		},
+																		"max_words": {
+																			"type": "integer",
+																			"minimum": -9007199254740991,
+																			"maximum": 9007199254740991
+																		}
+																	},
+																	"required": [
+																		"kind",
+																		"max_words"
+																	],
+																	"additionalProperties": true
+																},
+																{
+																	"type": "object",
+																	"properties": {
+																		"kind": {
+																			"type": "string",
+																			"enum": [
+																				"paragraph-length"
+																			]
+																		},
+																		"max_sentences": {
+																			"type": "integer",
+																			"minimum": -9007199254740991,
+																			"maximum": 9007199254740991
+																		}
+																	},
+																	"required": [
+																		"kind",
+																		"max_sentences"
+																	],
+																	"additionalProperties": true
+																},
+																{
+																	"type": "object",
+																	"properties": {
+																		"kind": {
+																			"type": "string",
+																			"enum": [
+																				"word"
+																			]
+																		},
+																		"word": {
+																			"type": "string"
+																		},
+																		"part": {
+																			"anyOf": [
+																				{
+																					"type": "string"
+																				},
+																				{
+																					"type": "null"
+																				}
+																			]
+																		},
+																		"meaning": {
+																			"anyOf": [
+																				{
+																					"type": "string"
+																				},
+																				{
+																					"type": "null"
+																				}
+																			]
+																		},
+																		"exact_case": {
+																			"type": "boolean"
+																		},
+																		"replaces": {
+																			"type": "array",
+																			"items": {
+																				"type": "object",
+																				"properties": {
+																					"text": {
+																						"type": "string"
+																					},
+																					"mode": {
+																						"type": "string",
+																						"enum": [
+																							"report",
+																							"advise"
+																						]
+																					}
+																				},
+																				"required": [
+																					"text",
+																					"mode"
+																				],
+																				"additionalProperties": true
+																			}
+																		},
+																		"except": {
+																			"type": "array",
+																			"items": {
+																				"type": "string"
+																			}
+																		},
+																		"patterns": {
+																			"type": "array",
+																			"items": {
+																				"type": "object",
+																				"properties": {
+																					"pattern": {
+																						"type": "string"
+																					},
+																					"say": {
+																						"type": "string"
+																					}
+																				},
+																				"required": [
+																					"pattern",
+																					"say"
+																				],
+																				"additionalProperties": true
+																			}
+																		}
+																	},
+																	"required": [
+																		"kind",
+																		"word",
+																		"part",
+																		"meaning",
+																		"exact_case",
+																		"replaces",
+																		"except",
+																		"patterns"
+																	],
+																	"additionalProperties": true
+																},
+																{
+																	"type": "object",
+																	"properties": {
+																		"kind": {
+																			"type": "string",
+																			"enum": [
+																				"pattern"
+																			]
+																		},
+																		"except": {
+																			"type": "array",
+																			"items": {
+																				"type": "string"
+																			}
+																		},
+																		"patterns": {
+																			"type": "array",
+																			"items": {
+																				"type": "object",
+																				"properties": {
+																					"pattern": {
+																						"type": "string"
+																					},
+																					"say": {
+																						"type": "string"
+																					}
+																				},
+																				"required": [
+																					"pattern",
+																					"say"
+																				],
+																				"additionalProperties": true
+																			}
+																		}
+																	},
+																	"required": [
+																		"kind",
+																		"except",
+																		"patterns"
+																	],
+																	"additionalProperties": true
+																},
+																{
+																	"type": "null"
+																}
+															]
+														},
+														"examples": {
+															"type": "array",
+															"items": {
+																"type": "object",
+																"properties": {
+																	"bad": {
+																		"type": "string"
+																	},
+																	"good": {
+																		"type": "string"
+																	},
+																	"note": {
+																		"anyOf": [
+																			{
+																				"type": "string"
+																			},
+																			{
+																				"type": "null"
+																			}
+																		]
+																	}
+																},
+																"required": [
+																	"bad",
+																	"good",
+																	"note"
+																],
+																"additionalProperties": true
+															}
+														},
+														"related": {
+															"type": "array",
+															"items": {
+																"type": "object",
+																"properties": {
+																	"id": {
+																		"type": "string"
+																	},
+																	"title": {
+																		"type": "string"
+																	}
+																},
+																"required": [
+																	"id",
+																	"title"
+																],
+																"additionalProperties": true
+															}
+														},
+														"contrasts": {
+															"type": "array",
+															"items": {
+																"type": "object",
+																"properties": {
+																	"id": {
+																		"type": "string"
+																	},
+																	"title": {
+																		"type": "string"
+																	}
+																},
+																"required": [
+																	"id",
+																	"title"
+																],
+																"additionalProperties": true
+															}
+														},
+														"styles": {
+															"type": "array",
+															"items": {
+																"type": "string"
+															}
+														},
+														"in_style": {
+															"type": "boolean"
+														}
+													},
+													"required": [
+														"id",
+														"title",
+														"guidance",
+														"why",
+														"group",
+														"level",
+														"check",
+														"examples",
+														"related",
+														"contrasts",
+														"styles",
+														"in_style"
+													],
+													"additionalProperties": true
+												}
+											},
+											"required": [
+												"text",
+												"use",
+												"mode",
+												"findings",
+												"rule"
+											],
+											"additionalProperties": true
+										}
+									},
+									"note": {
+										"anyOf": [
+											{
+												"type": "string"
+											},
+											{
+												"type": "null"
+											}
+										]
+									}
+								},
+								"required": [
+									"text",
+									"hits",
+									"note"
+								],
+								"additionalProperties": true
+							},
+							"examples": {
+								"type": "object",
+								"properties": {
+									"rules": {
+										"type": "integer",
+										"minimum": -9007199254740991,
+										"maximum": 9007199254740991
+									},
+									"failures": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"properties": {
+												"rule": {
+													"type": "string"
+												},
+												"example": {
+													"type": "integer",
+													"minimum": -9007199254740991,
+													"maximum": 9007199254740991
+												},
+												"kind": {
+													"type": "string",
+													"enum": [
+														"bad",
+														"good"
+													]
+												},
+												"text": {
+													"type": "string"
+												},
+												"found": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												}
+											},
+											"required": [
+												"rule",
+												"example",
+												"kind",
+												"text",
+												"found"
+											],
+											"additionalProperties": true
+										}
+									},
+									"without": {
+										"type": "array",
+										"items": {
+											"type": "string"
+										}
+									},
+									"advice_only": {
+										"type": "array",
+										"items": {
+											"type": "string"
+										}
+									}
+								},
+								"required": [
+									"rules",
+									"failures",
+									"without",
+									"advice_only"
+								],
+								"additionalProperties": true
+							}
+						},
+						"required": [
+							"ok",
+							"bundle",
+							"project_root",
+							"bundle_root",
+							"schema",
+							"selected",
+							"style",
+							"styles",
+							"note"
+						],
+						"additionalProperties": true
+					},
+					{
+						"$ref": "#/$defs/FindStyleRulesError"
+					}
+				],
+				"$defs": {
+					"FindStyleRulesError": {
+						"type": "object",
+						"properties": {
+							"ok": {
+								"type": "boolean",
+								"enum": [
+									false
+								],
+								"description": "false: the call hit an expected error, described in error."
+							},
+							"error": {
+								"anyOf": [
+									{
+										"type": "object",
+										"properties": {
+											"_tag": {
+												"type": "string",
+												"enum": [
+													"StyleNameError"
+												],
+												"description": "The error's tag: the value to branch on."
+											},
+											"message": {
+												"type": "string",
+												"description": "What went wrong, as one plain sentence."
+											},
+											"remediation": {
+												"type": "object",
+												"properties": {
+													"hint": {
+														"type": "string"
+													},
+													"suggestedTool": {
+														"type": "string"
+													},
+													"suggestedArgs": {
+														"type": "object"
+													}
+												},
+												"required": [
+													"hint"
+												],
+												"additionalProperties": true,
+												"description": "What to do next: a hint, and optionally the tool to call next and the arguments to call it with."
+											},
+											"name": {
+												"type": "string"
+											},
+											"reason": {
+												"type": "string",
+												"enum": [
+													"unknown",
+													"ambiguous"
+												]
+											},
+											"candidates": {
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											},
+											"project_root": {
+												"type": "string"
+											},
+											"bundle_root": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"_tag",
+											"message",
+											"remediation",
+											"name",
+											"reason",
+											"candidates",
+											"project_root",
+											"bundle_root"
+										],
+										"additionalProperties": true
+									},
+									{
+										"type": "object",
+										"properties": {
+											"_tag": {
+												"type": "string",
+												"enum": [
+													"BundleRequired"
+												],
+												"description": "The error's tag: the value to branch on."
+											},
+											"message": {
+												"type": "string",
+												"description": "What went wrong, as one plain sentence."
+											},
+											"remediation": {
+												"type": "object",
+												"properties": {
+													"hint": {
+														"type": "string"
+													},
+													"suggestedTool": {
+														"type": "string"
+													},
+													"suggestedArgs": {
+														"type": "object"
+													}
+												},
+												"required": [
+													"hint"
+												],
+												"additionalProperties": true,
+												"description": "What to do next: a hint, and optionally the tool to call next and the arguments to call it with."
+											},
+											"bundles": {
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											},
+											"project_root": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"_tag",
+											"message",
+											"remediation",
+											"bundles",
+											"project_root"
+										],
+										"additionalProperties": true
+									},
+									{
+										"type": "object",
+										"properties": {
+											"_tag": {
+												"type": "string",
+												"enum": [
+													"UnknownBundle"
+												],
+												"description": "The error's tag: the value to branch on."
+											},
+											"message": {
+												"type": "string",
+												"description": "What went wrong, as one plain sentence."
+											},
+											"remediation": {
+												"type": "object",
+												"properties": {
+													"hint": {
+														"type": "string"
+													},
+													"suggestedTool": {
+														"type": "string"
+													},
+													"suggestedArgs": {
+														"type": "object"
+													}
+												},
+												"required": [
+													"hint"
+												],
+												"additionalProperties": true,
+												"description": "What to do next: a hint, and optionally the tool to call next and the arguments to call it with."
+											},
+											"bundle": {
+												"type": "string"
+											},
+											"bundles": {
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											},
+											"project_root": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"_tag",
+											"message",
+											"remediation",
+											"bundle",
+											"bundles",
+											"project_root"
+										],
+										"additionalProperties": true
+									},
+									{
+										"type": "object",
+										"properties": {
+											"_tag": {
+												"type": "string",
+												"enum": [
+													"BundleNotMounted"
+												],
+												"description": "The error's tag: the value to branch on."
+											},
+											"message": {
+												"type": "string",
+												"description": "What went wrong, as one plain sentence."
+											},
+											"remediation": {
+												"type": "object",
+												"properties": {
+													"hint": {
+														"type": "string"
+													},
+													"suggestedTool": {
+														"type": "string"
+													},
+													"suggestedArgs": {
+														"type": "object"
+													}
+												},
+												"required": [
+													"hint"
+												],
+												"additionalProperties": true,
+												"description": "What to do next: a hint, and optionally the tool to call next and the arguments to call it with."
+											},
+											"bundle": {
+												"type": "string"
+											},
+											"checkout": {
+												"anyOf": [
+													{
+														"type": "string"
+													},
+													{
+														"type": "null"
+													}
+												]
+											},
+											"project_root": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"_tag",
+											"message",
+											"remediation",
+											"bundle",
+											"checkout",
+											"project_root"
+										],
+										"additionalProperties": true
+									},
+									{
+										"type": "object",
+										"properties": {
+											"_tag": {
+												"type": "string",
+												"enum": [
+													"BundleInvalid"
+												],
+												"description": "The error's tag: the value to branch on."
+											},
+											"message": {
+												"type": "string",
+												"description": "What went wrong, as one plain sentence."
+											},
+											"remediation": {
+												"type": "object",
+												"properties": {
+													"hint": {
+														"type": "string"
+													},
+													"suggestedTool": {
+														"type": "string"
+													},
+													"suggestedArgs": {
+														"type": "object"
+													}
+												},
+												"required": [
+													"hint"
+												],
+												"additionalProperties": true,
+												"description": "What to do next: a hint, and optionally the tool to call next and the arguments to call it with."
+											},
+											"bundle": {
+												"type": "string"
+											},
+											"issues": {
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											},
+											"project_root": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"_tag",
+											"message",
+											"remediation",
+											"bundle",
+											"issues",
+											"project_root"
+										],
+										"additionalProperties": true
+									},
+									{
+										"type": "object",
+										"properties": {
+											"_tag": {
+												"type": "string",
+												"enum": [
+													"NoBundles"
+												],
+												"description": "The error's tag: the value to branch on."
+											},
+											"message": {
+												"type": "string",
+												"description": "What went wrong, as one plain sentence."
+											},
+											"remediation": {
+												"type": "object",
+												"properties": {
+													"hint": {
+														"type": "string"
+													},
+													"suggestedTool": {
+														"type": "string"
+													},
+													"suggestedArgs": {
+														"type": "object"
+													}
+												},
+												"required": [
+													"hint"
+												],
+												"additionalProperties": true,
+												"description": "What to do next: a hint, and optionally the tool to call next and the arguments to call it with."
+											},
+											"bundles": {
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											},
+											"project_root": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"_tag",
+											"message",
+											"remediation",
+											"bundles",
+											"project_root"
+										],
+										"additionalProperties": true
+									},
+									{
+										"type": "object",
+										"properties": {
+											"_tag": {
+												"type": "string",
+												"enum": [
+													"ConflictingInputs"
+												],
+												"description": "The error's tag: the value to branch on."
+											},
+											"message": {
+												"type": "string",
+												"description": "What went wrong, as one plain sentence."
+											},
+											"remediation": {
+												"type": "object",
+												"properties": {
+													"hint": {
+														"type": "string"
+													},
+													"suggestedTool": {
+														"type": "string"
+													},
+													"suggestedArgs": {
+														"type": "object"
+													}
+												},
+												"required": [
+													"hint"
+												],
+												"additionalProperties": true,
+												"description": "What to do next: a hint, and optionally the tool to call next and the arguments to call it with."
+											},
+											"inputs": {
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											}
+										},
+										"required": [
+											"_tag",
+											"message",
+											"remediation",
+											"inputs"
+										],
+										"additionalProperties": true
+									}
+								],
+								"description": "The expected error. Branch on its _tag."
+							}
+						},
+						"required": [
+							"ok",
+							"error"
+						],
+						"additionalProperties": true,
+						"description": "An expected error the caller should branch on, returned in place of a result."
+					}
+				}
+			},
+			"annotations": {
+				"title": "Find writing-style rules",
 				"readOnlyHint": true,
 				"destructiveHint": false,
 				"idempotentHint": true,
